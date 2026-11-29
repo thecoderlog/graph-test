@@ -1,0 +1,83 @@
+{
+ "@odata.context": "https://kg31-search.search.windows.net/$metadata#Microsoft.WindowsAzure.Search.Core.Models.V2026_11_01_Preview.Agents.AgentRetrievalResponse",
+ "response": [
+  {
+   "content": [
+    {
+     "type": "text",
+     "text": "The companies that never mention Microsoft by name are:\n\n- Alphabet Inc.\n- Amazon.com, Inc.\n- Apple Inc.\n- Micron Technology, Inc.\n- Meta Platforms, Inc.\n\nThe reports for Advanced Micro Devices, NVIDIA, and Intel do mention Microsoft. [ref_id:0]"
+    }
+   ]
+  }
+ ],
+ "activity": [
+  {
+   "type": "modelQueryPlanning",
+   "id": 0,
+   "startedAt": "2026-11-27T12:52:44.5600523Z",
+   "completedAt": "2026-11-27T12:52:46.0240623Z",
+   "inputTokens": 1438,
+   "outputTokens": 107,
+   "elapsedMs": 1463,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "graphSearch",
+   "id": 1,
+   "startedAt": "2026-11-27T12:52:46.0241476Z",
+   "completedAt": "2026-11-27T12:52:52.0234446Z",
+   "knowledgeSourceName": "kg31-graph2-ks",
+   "queryTime": "2026-11-27T12:52:52.0232678Z",
+   "count": 142,
+   "elapsedMs": 5998,
+   "graphSearchArguments": {
+    "naturalLanguageQuery": "Across all eight companies' annual reports, identify which companies mention Microsoft by name and which companies never mention Microsoft by name. Treat exact company-name mentions such as Microsoft, Microsoft Corporation, or Microsoft Corp. as mentions, and compare all eight companies.",
+    "graphIndexName": "kg31-graph2-ks-graph-index",
+    "outcome": "Success",
+    "attempts": 1,
+    "inputTokens": 13636,
+    "outputTokens": 716,
+    "modelElapsedMs": 5565,
+    "modelName": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "modelAnswerSynthesis",
+   "id": 2,
+   "startedAt": "2026-11-27T12:52:52.0254887Z",
+   "completedAt": "2026-11-27T12:52:55.6662302Z",
+   "inputTokens": 4079,
+   "outputTokens": 370,
+   "elapsedMs": 3640,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "agenticReasoning",
+   "id": 3,
+   "startedAt": "2026-11-27T12:52:55.6668094Z",
+   "completedAt": "2026-11-27T12:52:55.6668094Z",
+   "reasoningTokens": 0,
+   "retrievalReasoningEffort": {
+    "kind": "low"
+   },
+   "logicalReasoningEffort": {
+    "kind": "low"
+   }
+  }
+ ],
+ "references": [
+  {
+   "type": "graphSearch",
+   "id": "0",
+   "activitySource": 1,
+   "graphIndexName": "kg31-graph2-ks-graph-index",
+   "sourceData": null
+  }
+ ]
+}

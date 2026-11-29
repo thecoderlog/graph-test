@@ -1,0 +1,83 @@
+{
+ "@odata.context": "https://kg31-search.search.windows.net/$metadata#Microsoft.WindowsAzure.Search.Core.Models.V2026_11_01_Preview.Agents.AgentRetrievalResponse",
+ "response": [
+  {
+   "content": [
+    {
+     "type": "text",
+     "text": "None of the other seven companies mention Huawei in their 10-Ks. The retrieved results show NVIDIA as the company associated with Huawei as a competitor, while the other companies\u2019 entries are marked \u201cnone.\u201d [ref_id:0]"
+    }
+   ]
+  }
+ ],
+ "activity": [
+  {
+   "type": "modelQueryPlanning",
+   "id": 0,
+   "startedAt": "2026-11-27T12:45:05.4296537Z",
+   "completedAt": "2026-11-27T12:45:06.9716172Z",
+   "inputTokens": 1333,
+   "outputTokens": 105,
+   "elapsedMs": 1541,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "graphSearch",
+   "id": 1,
+   "startedAt": "2026-11-27T12:45:06.9716913Z",
+   "completedAt": "2026-11-27T12:45:16.5322102Z",
+   "knowledgeSourceName": "kg31-graph2-ks",
+   "queryTime": "2026-11-27T12:45:16.5320988Z",
+   "count": 141,
+   "elapsedMs": 9560,
+   "graphSearchArguments": {
+    "naturalLanguageQuery": "Among the eight companies in this knowledge source, Nvidia names Huawei as a competitor. Which of the other seven companies mention Huawei anywhere in their 10-K annual report? Return each company and the relevant mention or indicate none.",
+    "graphIndexName": "kg31-graph2-ks-graph-index",
+    "outcome": "Success",
+    "attempts": 2,
+    "inputTokens": 28112,
+    "outputTokens": 1335,
+    "modelElapsedMs": 9058,
+    "modelName": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "modelAnswerSynthesis",
+   "id": 2,
+   "startedAt": "2026-11-27T12:45:16.5334874Z",
+   "completedAt": "2026-11-27T12:45:20.2730255Z",
+   "inputTokens": 3439,
+   "outputTokens": 335,
+   "elapsedMs": 3739,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "agenticReasoning",
+   "id": 3,
+   "startedAt": "2026-11-27T12:45:20.2736577Z",
+   "completedAt": "2026-11-27T12:45:20.2736577Z",
+   "reasoningTokens": 0,
+   "retrievalReasoningEffort": {
+    "kind": "low"
+   },
+   "logicalReasoningEffort": {
+    "kind": "low"
+   }
+  }
+ ],
+ "references": [
+  {
+   "type": "graphSearch",
+   "id": "0",
+   "activitySource": 1,
+   "graphIndexName": "kg31-graph2-ks-graph-index",
+   "sourceData": null
+  }
+ ]
+}

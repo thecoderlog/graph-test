@@ -1,0 +1,83 @@
+{
+ "@odata.context": "https://kg31-search.search.windows.net/$metadata#Microsoft.WindowsAzure.Search.Core.Models.V2026_11_01_Preview.Agents.AgentRetrievalResponse",
+ "response": [
+  {
+   "content": [
+    {
+     "type": "text",
+     "text": "The two companies that do **not** have their principal executive offices in California are:\n\n- **Amazon.com, Inc. \u2014 Seattle** [ref_id:0]\n- **Microsoft Corporation \u2014 Redmond, Washington** [ref_id:0]\n\nThe other six are listed in California: NVIDIA, AMD, and Intel in Santa Clara; Meta in Menlo Park; Apple in Cupertino; and Alphabet in Mountain View. [ref_id:0]"
+    }
+   ]
+  }
+ ],
+ "activity": [
+  {
+   "type": "modelQueryPlanning",
+   "id": 0,
+   "startedAt": "2026-11-27T13:02:47.5794903Z",
+   "completedAt": "2026-11-27T13:02:49.8840795Z",
+   "inputTokens": 1336,
+   "outputTokens": 96,
+   "elapsedMs": 2304,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "graphSearch",
+   "id": 1,
+   "startedAt": "2026-11-27T13:02:49.8841533Z",
+   "completedAt": "2026-11-27T13:02:53.5133004Z",
+   "knowledgeSourceName": "kg31-graph2-ks",
+   "queryTime": "2026-11-27T13:02:53.5131903Z",
+   "count": 11,
+   "elapsedMs": 3628,
+   "graphSearchArguments": {
+    "naturalLanguageQuery": "Among the eight companies covered by this knowledge source, identify each company's principal executive office location and determine which companies do not have their principal executive offices in California. Return all eight company names, their office locations, and highlight the non-California ones.",
+    "graphIndexName": "kg31-graph2-ks-graph-index",
+    "outcome": "Success",
+    "attempts": 1,
+    "inputTokens": 13636,
+    "outputTokens": 441,
+    "modelElapsedMs": 3481,
+    "modelName": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "modelAnswerSynthesis",
+   "id": 2,
+   "startedAt": "2026-11-27T13:02:53.5140092Z",
+   "completedAt": "2026-11-27T13:02:57.1249486Z",
+   "inputTokens": 1794,
+   "outputTokens": 325,
+   "elapsedMs": 3610,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "agenticReasoning",
+   "id": 3,
+   "startedAt": "2026-11-27T13:02:57.1252066Z",
+   "completedAt": "2026-11-27T13:02:57.1252066Z",
+   "reasoningTokens": 0,
+   "retrievalReasoningEffort": {
+    "kind": "low"
+   },
+   "logicalReasoningEffort": {
+    "kind": "low"
+   }
+  }
+ ],
+ "references": [
+  {
+   "type": "graphSearch",
+   "id": "0",
+   "activitySource": 1,
+   "graphIndexName": "kg31-graph2-ks-graph-index",
+   "sourceData": null
+  }
+ ]
+}

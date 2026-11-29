@@ -1,0 +1,298 @@
+{
+ "@odata.context": "https://kg31-search.search.windows.net/$metadata#Microsoft.WindowsAzure.Search.Core.Models.V2026_11_01_Preview.Agents.AgentRetrievalResponse",
+ "response": [
+  {
+   "content": [
+    {
+     "type": "text",
+     "text": "**Advanced Micro Devices, Inc. (AMD)** says it expects **not to pay dividends in the near future**. [ref_id:14]"
+    }
+   ]
+  }
+ ],
+ "activity": [
+  {
+   "type": "modelQueryPlanning",
+   "id": 0,
+   "startedAt": "2026-11-27T12:28:30.251118Z",
+   "completedAt": "2026-11-27T12:28:31.8081036Z",
+   "inputTokens": 1441,
+   "outputTokens": 151,
+   "elapsedMs": 1556,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "azureBlob",
+   "id": 2,
+   "startedAt": "2026-11-27T12:28:31.808292Z",
+   "completedAt": "2026-11-27T12:28:32.7881836Z",
+   "knowledgeSourceName": "kg31-rag2-ks",
+   "queryTime": "2026-11-27T12:28:32.1896673Z",
+   "count": 37,
+   "elapsedMs": 0,
+   "azureBlobArguments": {
+    "search": "Find statements in each of the eight annual reports saying the company does not expect to pay dividends in the near future, foreseeable future, or similar wording."
+   }
+  },
+  {
+   "type": "azureBlob",
+   "id": 3,
+   "startedAt": "2026-11-27T12:28:32.265662Z",
+   "completedAt": "2026-11-27T12:28:32.7881847Z",
+   "knowledgeSourceName": "kg31-rag2-ks",
+   "queryTime": "2026-11-27T12:28:32.7172665Z",
+   "count": 26,
+   "elapsedMs": 0,
+   "azureBlobArguments": {
+    "search": "dividends near future do not expect to pay annual report"
+   }
+  },
+  {
+   "type": "graphSearch",
+   "id": 1,
+   "startedAt": "2026-11-27T12:28:31.8082668Z",
+   "completedAt": "2026-11-27T12:28:34.1715125Z",
+   "knowledgeSourceName": "kg31-graph2-ks",
+   "queryTime": "2026-11-27T12:28:34.1713259Z",
+   "count": 1,
+   "elapsedMs": 2362,
+   "graphSearchArguments": {
+    "naturalLanguageQuery": "Among the eight companies in this annual-report dataset, which companies state that they do not expect to pay dividends in the near future or foreseeable future?",
+    "graphIndexName": "kg31-graph2-ks-graph-index",
+    "outcome": "Success",
+    "attempts": 1,
+    "inputTokens": 13603,
+    "outputTokens": 215,
+    "modelElapsedMs": 2239,
+    "modelName": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "modelAnswerSynthesis",
+   "id": 4,
+   "startedAt": "2026-11-27T12:28:34.1794245Z",
+   "completedAt": "2026-11-27T12:28:35.3433484Z",
+   "inputTokens": 11465,
+   "outputTokens": 70,
+   "elapsedMs": 1163,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "agenticReasoning",
+   "id": 5,
+   "startedAt": "2026-11-27T12:28:35.3455954Z",
+   "completedAt": "2026-11-27T12:28:35.3455954Z",
+   "reasoningTokens": 42789,
+   "retrievalReasoningEffort": {
+    "kind": "low"
+   },
+   "logicalReasoningEffort": {
+    "kind": "low"
+   }
+  }
+ ],
+ "references": [
+  {
+   "type": "azureBlob",
+   "id": "1",
+   "activitySource": 3,
+   "rerankerScore": 3.2131093,
+   "blobUrl": "https://yourstorage.blob.core.windows.net/filings2/amd-10k-2025-12-27.txt",
+   "citationUrl": "https://kg31-search.search.windows.net/indexes/kg31-rag2-ks-index/docs/c6b6369e1961_aHR0cHM6Ly9zdGtnMzE1YjZmM2EuYmxvYi5jb3JlLndpbmRvd3MubmV0L2ZpbGluZ3MyL2FtZC0xMGstMjAyNS0xMi0yNy50eHQ1_pages_218?$select=snippet%2Cuid%2Cblob_url&api-version=2026-11-01-preview&allowUnsafeKeys=true",
+   "sourceData": null
+  },
+  {
+   "type": "azureBlob",
+   "id": "4",
+   "activitySource": 3,
+   "rerankerScore": 3.08435,
+   "blobUrl": "https://yourstorage.blob.core.windows.net/filings2/amd-10k-2025-12-27.txt",
+   "citationUrl": "https://kg31-search.search.windows.net/indexes/kg31-rag2-ks-index/docs/c6b6369e1961_aHR0cHM6Ly9zdGtnMzE1YjZmM2EuYmxvYi5jb3JlLndpbmRvd3MubmV0L2ZpbGluZ3MyL2FtZC0xMGstMjAyNS0xMi0yNy50eHQ1_pages_217?$select=snippet%2Cuid%2Cblob_url&api-version=2026-11-01-preview&allowUnsafeKeys=true",
+   "sourceData": null
+  },
+  {
+   "type": "azureBlob",
+   "id": "6",
+   "activitySource": 3,
+   "rerankerScore": 2.7817662,
+   "blobUrl": "https://yourstorage.blob.core.windows.net/filings2/amd-10k-2025-12-27.txt",
+   "citationUrl": "https://kg31-search.search.windows.net/indexes/kg31-rag2-ks-index/docs/c6b6369e1961_aHR0cHM6Ly9zdGtnMzE1YjZmM2EuYmxvYi5jb3JlLndpbmRvd3MubmV0L2ZpbGluZ3MyL2FtZC0xMGstMjAyNS0xMi0yNy50eHQ1_pages_215?$select=snippet%2Cuid%2Cblob_url&api-version=2026-11-01-preview&allowUnsafeKeys=true",
+   "sourceData": null
+  },
+  {
+   "type": "azureBlob",
+   "id": "8",
+   "activitySource": 3,
+   "rerankerScore": 2.4569285,
+   "blobUrl": "https://yourstorage.blob.core.windows.net/filings2/alphabet-10k-2025-12-31.txt",
+   "citationUrl": "https://kg31-search.search.windows.net/indexes/kg31-rag2-ks-index/docs/b9e1b706768b_aHR0cHM6Ly9zdGtnMzE1YjZmM2EuYmxvYi5jb3JlLndpbmRvd3MubmV0L2ZpbGluZ3MyL2FscGhhYmV0LTEway0yMDI1LTEyLTMxLnR4dA2_pages_110?$select=snippet%2Cuid%2Cblob_url&api-version=2026-11-01-preview&allowUnsafeKeys=true",
+   "sourceData": null
+  },
+  {
+   "type": "azureBlob",
+   "id": "10",
+   "activitySource": 3,
+   "rerankerScore": 2.3179684,
+   "blobUrl": "https://yourstorage.blob.core.windows.net/filings2/meta-10k-2025-12-31.txt",
+   "citationUrl": "https://kg31-search.search.windows.net/indexes/kg31-rag2-ks-index/docs/eda84217202e_aHR0cHM6Ly9zdGtnMzE1YjZmM2EuYmxvYi5jb3JlLndpbmRvd3MubmV0L2ZpbGluZ3MyL21ldGEtMTBrLTIwMjUtMTItMzEudHh00_pages_108?$select=snippet%2Cuid%2Cblob_url&api-version=2026-11-01-preview&allowUnsafeKeys=true",
+   "sourceData": null
+  },
+  {
+   "type": "azureBlob",
+   "id": "12",
+   "activitySource": 3,
+   "rerankerScore": 2.2817738,
+   "blobUrl": "https://yourstorage.blob.core.windows.net/filings2/alphabet-10k-2025-12-31.txt",
+   "citationUrl": "https://kg31-search.search.windows.net/indexes/kg31-rag2-ks-index/docs/b9e1b706768b_aHR0cHM6Ly9zdGtnMzE1YjZmM2EuYmxvYi5jb3JlLndpbmRvd3MubmV0L2ZpbGluZ3MyL2FscGhhYmV0LTEway0yMDI1LTEyLTMxLnR4dA2_pages_111?$select=snippet%2Cuid%2Cblob_url&api-version=2026-11-01-preview&allowUnsafeKeys=true",
+   "sourceData": null
+  },
+  {
+   "type": "azureBlob",
+   "id": "14",
+   "activitySource": 3,
+   "rerankerScore": 2.155014,
+   "blobUrl": "https://yourstorage.blob.core.windows.net/filings2/amd-10k-2025-12-27.txt",
+   "citationUrl": "https://kg31-search.search.windows.net/indexes/kg31-rag2-ks-index/docs/c6b6369e1961_aHR0cHM6Ly9zdGtnMzE1YjZmM2EuYmxvYi5jb3JlLndpbmRvd3MubmV0L2ZpbGluZ3MyL2FtZC0xMGstMjAyNS0xMi0yNy50eHQ1_pages_5?$select=snippet%2Cuid%2Cblob_url&api-version=2026-11-01-preview&allowUnsafeKeys=true",
+   "sourceData": null
+  },
+  {
+   "type": "azureBlob",
+   "id": "16",
+   "activitySource": 3,
+   "rerankerScore": 2.036899,
+   "blobUrl": "https://yourstorage.blob.core.windows.net/filings2/alphabet-10k-2025-12-31.txt",
+   "citationUrl": "https://kg31-search.search.windows.net/indexes/kg31-rag2-ks-index/docs/b9e1b706768b_aHR0cHM6Ly9zdGtnMzE1YjZmM2EuYmxvYi5jb3JlLndpbmRvd3MubmV0L2ZpbGluZ3MyL2FscGhhYmV0LTEway0yMDI1LTEyLTMxLnR4dA2_pages_192?$select=snippet%2Cuid%2Cblob_url&api-version=2026-11-01-preview&allowUnsafeKeys=true",
+   "sourceData": null
+  },
+  {
+   "type": "azureBlob",
+   "id": "18",
+   "activitySource": 3,
+   "rerankerScore": 2.0237782,
+   "blobUrl": "https://yourstorage.blob.core.windows.net/filings2/meta-10k-2025-12-31.txt",
+   "citationUrl": "https://kg31-search.search.windows.net/indexes/kg31-rag2-ks-index/docs/eda84217202e_aHR0cHM6Ly9zdGtnMzE1YjZmM2EuYmxvYi5jb3JlLndpbmRvd3MubmV0L2ZpbGluZ3MyL21ldGEtMTBrLTIwMjUtMTItMzEudHh00_pages_187?$select=snippet%2Cuid%2Cblob_url&api-version=2026-11-01-preview&allowUnsafeKeys=true",
+   "sourceData": null
+  },
+  {
+   "type": "azureBlob",
+   "id": "20",
+   "activitySource": 3,
+   "rerankerScore": 1.7995667,
+   "blobUrl": "https://yourstorage.blob.core.windows.net/filings2/microsoft-10k-2026-06-30.txt",
+   "citationUrl": "https://kg31-search.search.windows.net/indexes/kg31-rag2-ks-index/docs/d3a22c388110_aHR0cHM6Ly9zdGtnMzE1YjZmM2EuYmxvYi5jb3JlLndpbmRvd3MubmV0L2ZpbGluZ3MyL21pY3Jvc29mdC0xMGstMjAyNi0wNi0zMC50eHQ1_pages_186?$select=snippet%2Cuid%2Cblob_url&api-version=2026-11-01-preview&allowUnsafeKeys=true",
+   "sourceData": null
+  },
+  {
+   "type": "azureBlob",
+   "id": "0",
+   "activitySource": 2,
+   "rerankerScore": 1.3986775,
+   "blobUrl": "https://yourstorage.blob.core.windows.net/filings2/alphabet-10k-2025-12-31.txt",
+   "citationUrl": "https://kg31-search.search.windows.net/indexes/kg31-rag2-ks-index/docs/b9e1b706768b_aHR0cHM6Ly9zdGtnMzE1YjZmM2EuYmxvYi5jb3JlLndpbmRvd3MubmV0L2ZpbGluZ3MyL2FscGhhYmV0LTEway0yMDI1LTEyLTMxLnR4dA2_pages_5?$select=snippet%2Cuid%2Cblob_url&api-version=2026-11-01-preview&allowUnsafeKeys=true",
+   "sourceData": null
+  },
+  {
+   "type": "azureBlob",
+   "id": "3",
+   "activitySource": 2,
+   "rerankerScore": 1.3433461,
+   "blobUrl": "https://yourstorage.blob.core.windows.net/filings2/apple-10k-2026-09-26.txt",
+   "citationUrl": "https://kg31-search.search.windows.net/indexes/kg31-rag2-ks-index/docs/c6b6369e1961_aHR0cHM6Ly9zdGtnMzE1YjZmM2EuYmxvYi5jb3JlLndpbmRvd3MubmV0L2ZpbGluZ3MyL2FwcGxlLTEway0yMDI2LTA5LTI2LnR4dA2_pages_4?$select=snippet%2Cuid%2Cblob_url&api-version=2026-11-01-preview&allowUnsafeKeys=true",
+   "sourceData": null
+  },
+  {
+   "type": "azureBlob",
+   "id": "5",
+   "activitySource": 2,
+   "rerankerScore": 1.2544422,
+   "blobUrl": "https://yourstorage.blob.core.windows.net/filings2/microsoft-10k-2026-06-30.txt",
+   "citationUrl": "https://kg31-search.search.windows.net/indexes/kg31-rag2-ks-index/docs/d3a22c388110_aHR0cHM6Ly9zdGtnMzE1YjZmM2EuYmxvYi5jb3JlLndpbmRvd3MubmV0L2ZpbGluZ3MyL21pY3Jvc29mdC0xMGstMjAyNi0wNi0zMC50eHQ1_pages_4?$select=snippet%2Cuid%2Cblob_url&api-version=2026-11-01-preview&allowUnsafeKeys=true",
+   "sourceData": null
+  },
+  {
+   "type": "azureBlob",
+   "id": "7",
+   "activitySource": 2,
+   "rerankerScore": 1.1890304,
+   "blobUrl": "https://yourstorage.blob.core.windows.net/filings2/meta-10k-2025-12-31.txt",
+   "citationUrl": "https://kg31-search.search.windows.net/indexes/kg31-rag2-ks-index/docs/eda84217202e_aHR0cHM6Ly9zdGtnMzE1YjZmM2EuYmxvYi5jb3JlLndpbmRvd3MubmV0L2ZpbGluZ3MyL21ldGEtMTBrLTIwMjUtMTItMzEudHh00_pages_75?$select=snippet%2Cuid%2Cblob_url&api-version=2026-11-01-preview&allowUnsafeKeys=true",
+   "sourceData": null
+  },
+  {
+   "type": "azureBlob",
+   "id": "9",
+   "activitySource": 2,
+   "rerankerScore": 1.114254,
+   "blobUrl": "https://yourstorage.blob.core.windows.net/filings2/amd-10k-2025-12-27.txt",
+   "citationUrl": "https://kg31-search.search.windows.net/indexes/kg31-rag2-ks-index/docs/c6b6369e1961_aHR0cHM6Ly9zdGtnMzE1YjZmM2EuYmxvYi5jb3JlLndpbmRvd3MubmV0L2ZpbGluZ3MyL2FtZC0xMGstMjAyNS0xMi0yNy50eHQ1_pages_4?$select=snippet%2Cuid%2Cblob_url&api-version=2026-11-01-preview&allowUnsafeKeys=true",
+   "sourceData": null
+  },
+  {
+   "type": "azureBlob",
+   "id": "11",
+   "activitySource": 2,
+   "rerankerScore": 1.1114894,
+   "blobUrl": "https://yourstorage.blob.core.windows.net/filings2/amazon-10k-2025-12-31.txt",
+   "citationUrl": "https://kg31-search.search.windows.net/indexes/kg31-rag2-ks-index/docs/b9e1b706768b_aHR0cHM6Ly9zdGtnMzE1YjZmM2EuYmxvYi5jb3JlLndpbmRvd3MubmV0L2ZpbGluZ3MyL2FtYXpvbi0xMGstMjAyNS0xMi0zMS50eHQ1_pages_57?$select=snippet%2Cuid%2Cblob_url&api-version=2026-11-01-preview&allowUnsafeKeys=true",
+   "sourceData": null
+  },
+  {
+   "type": "graphSearch",
+   "id": "2",
+   "activitySource": 1,
+   "graphIndexName": "kg31-graph2-ks-graph-index",
+   "sourceData": null
+  },
+  {
+   "type": "azureBlob",
+   "id": "13",
+   "activitySource": 2,
+   "rerankerScore": 0.99207747,
+   "blobUrl": "https://yourstorage.blob.core.windows.net/filings2/intel-10k-2025-12-27.txt",
+   "citationUrl": "https://kg31-search.search.windows.net/indexes/kg31-rag2-ks-index/docs/eda84217202e_aHR0cHM6Ly9zdGtnMzE1YjZmM2EuYmxvYi5jb3JlLndpbmRvd3MubmV0L2ZpbGluZ3MyL2ludGVsLTEway0yMDI1LTEyLTI3LnR4dA2_pages_4?$select=snippet%2Cuid%2Cblob_url&api-version=2026-11-01-preview&allowUnsafeKeys=true",
+   "sourceData": null
+  },
+  {
+   "type": "azureBlob",
+   "id": "15",
+   "activitySource": 2,
+   "rerankerScore": 0.9897727,
+   "blobUrl": "https://yourstorage.blob.core.windows.net/filings2/microsoft-10k-2026-06-30.txt",
+   "citationUrl": "https://kg31-search.search.windows.net/indexes/kg31-rag2-ks-index/docs/d3a22c388110_aHR0cHM6Ly9zdGtnMzE1YjZmM2EuYmxvYi5jb3JlLndpbmRvd3MubmV0L2ZpbGluZ3MyL21pY3Jvc29mdC0xMGstMjAyNi0wNi0zMC50eHQ1_pages_30?$select=snippet%2Cuid%2Cblob_url&api-version=2026-11-01-preview&allowUnsafeKeys=true",
+   "sourceData": null
+  },
+  {
+   "type": "azureBlob",
+   "id": "17",
+   "activitySource": 2,
+   "rerankerScore": 0.9733959,
+   "blobUrl": "https://yourstorage.blob.core.windows.net/filings2/nvidia-10k-2026-01-25.txt",
+   "citationUrl": "https://kg31-search.search.windows.net/indexes/kg31-rag2-ks-index/docs/d3a22c388110_aHR0cHM6Ly9zdGtnMzE1YjZmM2EuYmxvYi5jb3JlLndpbmRvd3MubmV0L2ZpbGluZ3MyL252aWRpYS0xMGstMjAyNi0wMS0yNS50eHQ1_pages_5?$select=snippet%2Cuid%2Cblob_url&api-version=2026-11-01-preview&allowUnsafeKeys=true",
+   "sourceData": null
+  },
+  {
+   "type": "azureBlob",
+   "id": "19",
+   "activitySource": 2,
+   "rerankerScore": 0.96639866,
+   "blobUrl": "https://yourstorage.blob.core.windows.net/filings2/nvidia-10k-2026-01-25.txt",
+   "citationUrl": "https://kg31-search.search.windows.net/indexes/kg31-rag2-ks-index/docs/d3a22c388110_aHR0cHM6Ly9zdGtnMzE1YjZmM2EuYmxvYi5jb3JlLndpbmRvd3MubmV0L2ZpbGluZ3MyL252aWRpYS0xMGstMjAyNi0wMS0yNS50eHQ1_pages_118?$select=snippet%2Cuid%2Cblob_url&api-version=2026-11-01-preview&allowUnsafeKeys=true",
+   "sourceData": null
+  },
+  {
+   "type": "azureBlob",
+   "id": "21",
+   "activitySource": 2,
+   "rerankerScore": 0.91714746,
+   "blobUrl": "https://yourstorage.blob.core.windows.net/filings2/meta-10k-2025-12-31.txt",
+   "citationUrl": "https://kg31-search.search.windows.net/indexes/kg31-rag2-ks-index/docs/eda84217202e_aHR0cHM6Ly9zdGtnMzE1YjZmM2EuYmxvYi5jb3JlLndpbmRvd3MubmV0L2ZpbGluZ3MyL21ldGEtMTBrLTIwMjUtMTItMzEudHh00_pages_4?$select=snippet%2Cuid%2Cblob_url&api-version=2026-11-01-preview&allowUnsafeKeys=true",
+   "sourceData": null
+  }
+ ]
+}

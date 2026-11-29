@@ -1,0 +1,203 @@
+{
+ "@odata.context": "https://kg31-search.search.windows.net/$metadata#Microsoft.WindowsAzure.Search.Core.Models.V2026_11_01_Preview.Agents.AgentRetrievalResponse",
+ "response": [
+  {
+   "content": [
+    {
+     "type": "text",
+     "text": "None of the other seven companies were found to mention Huawei in their annual reports. The dataset\u2019s graph returned only **NVIDIA Corporation**, with Huawei linked as a competitor. [ref_id:2]\n\nNVIDIA\u2019s filing explicitly names Huawei Technologies as a competitor, including among GPU, cloud-service, Arm-based CPU, and networking providers. [ref_id:1][ref_id:4]"
+    }
+   ]
+  }
+ ],
+ "activity": [
+  {
+   "type": "modelQueryPlanning",
+   "id": 0,
+   "startedAt": "2026-11-27T12:52:18.4341847Z",
+   "completedAt": "2026-11-27T12:52:20.2848067Z",
+   "inputTokens": 1442,
+   "outputTokens": 169,
+   "elapsedMs": 1850,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "graphSearch",
+   "id": 1,
+   "startedAt": "2026-11-27T12:52:20.2849033Z",
+   "completedAt": "2026-11-27T12:52:24.0027599Z",
+   "knowledgeSourceName": "kg31-graph2-ks",
+   "queryTime": "2026-11-27T12:52:24.0026567Z",
+   "count": 1,
+   "elapsedMs": 3717,
+   "graphSearchArguments": {
+    "naturalLanguageQuery": "Among the eight companies in this annual-report dataset, which companies mention Huawei, excluding Nvidia? Return the company names and the relevant Huawei mention for each.",
+    "graphIndexName": "kg31-graph2-ks-graph-index",
+    "outcome": "Success",
+    "attempts": 1,
+    "inputTokens": 13633,
+    "outputTokens": 370,
+    "modelElapsedMs": 3543,
+    "modelName": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "azureBlob",
+   "id": 2,
+   "startedAt": "2026-11-27T12:52:20.2849146Z",
+   "completedAt": "2026-11-27T12:52:40.9274175Z",
+   "knowledgeSourceName": "kg31-rag2-ks",
+   "queryTime": "2026-11-27T12:52:20.7270892Z",
+   "count": 4,
+   "elapsedMs": 0,
+   "azureBlobArguments": {
+    "search": "Huawei mention in each company's annual report, excluding Nvidia"
+   }
+  },
+  {
+   "type": "azureBlob",
+   "id": 3,
+   "startedAt": "2026-11-27T12:52:39.911704Z",
+   "completedAt": "2026-11-27T12:52:40.9274184Z",
+   "knowledgeSourceName": "kg31-rag2-ks",
+   "queryTime": "2026-11-27T12:52:40.4336028Z",
+   "count": 7,
+   "elapsedMs": 0,
+   "azureBlobArguments": {
+    "search": "Nvidia annual report names Huawei as a competitor; identify the other seven companies in the dataset and whether they mention Huawei"
+   }
+  },
+  {
+   "type": "azureBlob",
+   "id": 4,
+   "startedAt": "2026-11-27T12:52:40.5146596Z",
+   "completedAt": "2026-11-27T12:52:40.9274192Z",
+   "knowledgeSourceName": "kg31-rag2-ks",
+   "queryTime": "2026-11-27T12:52:40.8569355Z",
+   "count": 1,
+   "elapsedMs": 0,
+   "azureBlobArguments": {
+    "search": "Search all annual reports for Huawei"
+   }
+  },
+  {
+   "type": "modelAnswerSynthesis",
+   "id": 5,
+   "startedAt": "2026-11-27T12:52:40.9297343Z",
+   "completedAt": "2026-11-27T12:52:43.6053254Z",
+   "inputTokens": 5308,
+   "outputTokens": 220,
+   "elapsedMs": 2675,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "agenticReasoning",
+   "id": 6,
+   "startedAt": "2026-11-27T12:52:43.6065657Z",
+   "completedAt": "2026-11-27T12:52:43.6065657Z",
+   "reasoningTokens": 62894,
+   "retrievalReasoningEffort": {
+    "kind": "low"
+   },
+   "logicalReasoningEffort": {
+    "kind": "low"
+   }
+  }
+ ],
+ "references": [
+  {
+   "type": "azureBlob",
+   "id": "1",
+   "activitySource": 3,
+   "rerankerScore": 2.619296,
+   "blobUrl": "https://yourstorage.blob.core.windows.net/filings2/nvidia-10k-2026-01-25.txt",
+   "citationUrl": "https://kg31-search.search.windows.net/indexes/kg31-rag2-ks-index/docs/d3a22c388110_aHR0cHM6Ly9zdGtnMzE1YjZmM2EuYmxvYi5jb3JlLndpbmRvd3MubmV0L2ZpbGluZ3MyL252aWRpYS0xMGstMjAyNi0wMS0yNS50eHQ1_pages_25?$select=snippet%2Cuid%2Cblob_url&api-version=2026-11-01-preview&allowUnsafeKeys=true",
+   "sourceData": null
+  },
+  {
+   "type": "azureBlob",
+   "id": "4",
+   "activitySource": 3,
+   "rerankerScore": 1.8336602,
+   "blobUrl": "https://yourstorage.blob.core.windows.net/filings2/nvidia-10k-2026-01-25.txt",
+   "citationUrl": "https://kg31-search.search.windows.net/indexes/kg31-rag2-ks-index/docs/d3a22c388110_aHR0cHM6Ly9zdGtnMzE1YjZmM2EuYmxvYi5jb3JlLndpbmRvd3MubmV0L2ZpbGluZ3MyL252aWRpYS0xMGstMjAyNi0wMS0yNS50eHQ1_pages_26?$select=snippet%2Cuid%2Cblob_url&api-version=2026-11-01-preview&allowUnsafeKeys=true",
+   "sourceData": null
+  },
+  {
+   "type": "graphSearch",
+   "id": "2",
+   "activitySource": 1,
+   "graphIndexName": "kg31-graph2-ks-graph-index",
+   "sourceData": null
+  },
+  {
+   "type": "azureBlob",
+   "id": "5",
+   "activitySource": 3,
+   "rerankerScore": 0.6213074,
+   "blobUrl": "https://yourstorage.blob.core.windows.net/filings2/nvidia-10k-2026-01-25.txt",
+   "citationUrl": "https://kg31-search.search.windows.net/indexes/kg31-rag2-ks-index/docs/d3a22c388110_aHR0cHM6Ly9zdGtnMzE1YjZmM2EuYmxvYi5jb3JlLndpbmRvd3MubmV0L2ZpbGluZ3MyL252aWRpYS0xMGstMjAyNi0wMS0yNS50eHQ1_pages_24?$select=snippet%2Cuid%2Cblob_url&api-version=2026-11-01-preview&allowUnsafeKeys=true",
+   "sourceData": null
+  },
+  {
+   "type": "azureBlob",
+   "id": "6",
+   "activitySource": 3,
+   "rerankerScore": 0.5961542,
+   "blobUrl": "https://yourstorage.blob.core.windows.net/filings2/amd-10k-2025-12-27.txt",
+   "citationUrl": "https://kg31-search.search.windows.net/indexes/kg31-rag2-ks-index/docs/c6b6369e1961_aHR0cHM6Ly9zdGtnMzE1YjZmM2EuYmxvYi5jb3JlLndpbmRvd3MubmV0L2ZpbGluZ3MyL2FtZC0xMGstMjAyNS0xMi0yNy50eHQ1_pages_29?$select=snippet%2Cuid%2Cblob_url&api-version=2026-11-01-preview&allowUnsafeKeys=true",
+   "sourceData": null
+  },
+  {
+   "type": "azureBlob",
+   "id": "7",
+   "activitySource": 3,
+   "rerankerScore": 0.5442021,
+   "blobUrl": "https://yourstorage.blob.core.windows.net/filings2/amd-10k-2025-12-27.txt",
+   "citationUrl": "https://kg31-search.search.windows.net/indexes/kg31-rag2-ks-index/docs/c6b6369e1961_aHR0cHM6Ly9zdGtnMzE1YjZmM2EuYmxvYi5jb3JlLndpbmRvd3MubmV0L2ZpbGluZ3MyL2FtZC0xMGstMjAyNS0xMi0yNy50eHQ1_pages_28?$select=snippet%2Cuid%2Cblob_url&api-version=2026-11-01-preview&allowUnsafeKeys=true",
+   "sourceData": null
+  },
+  {
+   "type": "azureBlob",
+   "id": "0",
+   "activitySource": 2,
+   "rerankerScore": 0.52674484,
+   "blobUrl": "https://yourstorage.blob.core.windows.net/filings2/nvidia-10k-2026-01-25.txt",
+   "citationUrl": "https://kg31-search.search.windows.net/indexes/kg31-rag2-ks-index/docs/d3a22c388110_aHR0cHM6Ly9zdGtnMzE1YjZmM2EuYmxvYi5jb3JlLndpbmRvd3MubmV0L2ZpbGluZ3MyL252aWRpYS0xMGstMjAyNi0wMS0yNS50eHQ1_pages_5?$select=snippet%2Cuid%2Cblob_url&api-version=2026-11-01-preview&allowUnsafeKeys=true",
+   "sourceData": null
+  },
+  {
+   "type": "azureBlob",
+   "id": "8",
+   "activitySource": 3,
+   "rerankerScore": 0.4882711,
+   "blobUrl": "https://yourstorage.blob.core.windows.net/filings2/nvidia-10k-2026-01-25.txt",
+   "citationUrl": "https://kg31-search.search.windows.net/indexes/kg31-rag2-ks-index/docs/d3a22c388110_aHR0cHM6Ly9zdGtnMzE1YjZmM2EuYmxvYi5jb3JlLndpbmRvd3MubmV0L2ZpbGluZ3MyL252aWRpYS0xMGstMjAyNi0wMS0yNS50eHQ1_pages_13?$select=snippet%2Cuid%2Cblob_url&api-version=2026-11-01-preview&allowUnsafeKeys=true",
+   "sourceData": null
+  },
+  {
+   "type": "azureBlob",
+   "id": "9",
+   "activitySource": 3,
+   "rerankerScore": 0.40785635,
+   "blobUrl": "https://yourstorage.blob.core.windows.net/filings2/nvidia-10k-2026-01-25.txt",
+   "citationUrl": "https://kg31-search.search.windows.net/indexes/kg31-rag2-ks-index/docs/d3a22c388110_aHR0cHM6Ly9zdGtnMzE1YjZmM2EuYmxvYi5jb3JlLndpbmRvd3MubmV0L2ZpbGluZ3MyL252aWRpYS0xMGstMjAyNi0wMS0yNS50eHQ1_pages_43?$select=snippet%2Cuid%2Cblob_url&api-version=2026-11-01-preview&allowUnsafeKeys=true",
+   "sourceData": null
+  },
+  {
+   "type": "azureBlob",
+   "id": "3",
+   "activitySource": 2,
+   "rerankerScore": 0.37617862,
+   "blobUrl": "https://yourstorage.blob.core.windows.net/filings2/nvidia-10k-2026-01-25.txt",
+   "citationUrl": "https://kg31-search.search.windows.net/indexes/kg31-rag2-ks-index/docs/d3a22c388110_aHR0cHM6Ly9zdGtnMzE1YjZmM2EuYmxvYi5jb3JlLndpbmRvd3MubmV0L2ZpbGluZ3MyL252aWRpYS0xMGstMjAyNi0wMS0yNS50eHQ1_pages_0?$select=snippet%2Cuid%2Cblob_url&api-version=2026-11-01-preview&allowUnsafeKeys=true",
+   "sourceData": null
+  }
+ ]
+}

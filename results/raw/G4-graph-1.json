@@ -1,0 +1,83 @@
+{
+ "@odata.context": "https://kg31-search.search.windows.net/$metadata#Microsoft.WindowsAzure.Search.Core.Models.V2026_11_01_Preview.Agents.AgentRetrievalResponse",
+ "response": [
+  {
+   "content": [
+    {
+     "type": "text",
+     "text": "The available results identify only **NVIDIA Corporation**, where Huawei is recorded as a competitor. [ref_id:0]\n\nNo other company among the remaining seven was returned as mentioning Huawei, so the results do not identify any additional companies. [ref_id:0]"
+    }
+   ]
+  }
+ ],
+ "activity": [
+  {
+   "type": "modelQueryPlanning",
+   "id": 0,
+   "startedAt": "2026-11-27T12:24:57.5477788Z",
+   "completedAt": "2026-11-27T12:24:59.1084034Z",
+   "inputTokens": 1333,
+   "outputTokens": 103,
+   "elapsedMs": 1560,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "graphSearch",
+   "id": 1,
+   "startedAt": "2026-11-27T12:24:59.1084905Z",
+   "completedAt": "2026-11-27T12:25:05.5009431Z",
+   "knowledgeSourceName": "kg31-graph2-ks",
+   "queryTime": "2026-11-27T12:25:05.5008396Z",
+   "count": 1,
+   "elapsedMs": 6392,
+   "graphSearchArguments": {
+    "naturalLanguageQuery": "Among the eight companies in this dataset, Nvidia names Huawei as a competitor. Which of the other seven companies mention Huawei anywhere in their 10-K filings? Return each company and the relevant mention or context, excluding Nvidia.",
+    "graphIndexName": "kg31-graph2-ks-graph-index",
+    "outcome": "Success",
+    "attempts": 1,
+    "inputTokens": 13647,
+    "outputTokens": 698,
+    "modelElapsedMs": 5856,
+    "modelName": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "modelAnswerSynthesis",
+   "id": 2,
+   "startedAt": "2026-11-27T12:25:05.5015905Z",
+   "completedAt": "2026-11-27T12:25:07.3330958Z",
+   "inputTokens": 1533,
+   "outputTokens": 140,
+   "elapsedMs": 1831,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "agenticReasoning",
+   "id": 3,
+   "startedAt": "2026-11-27T12:25:07.3333029Z",
+   "completedAt": "2026-11-27T12:25:07.3333029Z",
+   "reasoningTokens": 0,
+   "retrievalReasoningEffort": {
+    "kind": "low"
+   },
+   "logicalReasoningEffort": {
+    "kind": "low"
+   }
+  }
+ ],
+ "references": [
+  {
+   "type": "graphSearch",
+   "id": "0",
+   "activitySource": 1,
+   "graphIndexName": "kg31-graph2-ks-graph-index",
+   "sourceData": null
+  }
+ ]
+}

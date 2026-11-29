@@ -1,0 +1,253 @@
+{
+ "@odata.context": "https://kg31-search.search.windows.net/$metadata#Microsoft.WindowsAzure.Search.Core.Models.V2026_11_01_Preview.Agents.AgentRetrievalResponse",
+ "response": [
+  {
+   "content": [
+    {
+     "type": "text",
+     "text": "Alphabet\u2019s total revenues for 2025 were **$402.836 billion** (reported as **$402,836 million**) for the year ended December 31, 2025. [ref_id:1]"
+    }
+   ]
+  }
+ ],
+ "activity": [
+  {
+   "type": "modelQueryPlanning",
+   "id": 0,
+   "startedAt": "2026-11-27T12:59:50.0511023Z",
+   "completedAt": "2026-11-27T12:59:51.2051092Z",
+   "inputTokens": 1325,
+   "outputTokens": 69,
+   "elapsedMs": 1153,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "azureBlob",
+   "id": 1,
+   "startedAt": "2026-11-27T12:59:51.2051898Z",
+   "completedAt": "2026-11-27T12:59:52.1832473Z",
+   "knowledgeSourceName": "kg31-graph2-ks",
+   "queryTime": "2026-11-27T12:59:51.575815Z",
+   "count": 49,
+   "elapsedMs": 0,
+   "azureBlobArguments": {
+    "search": "Alphabet total revenues 2025 annual report total revenues"
+   }
+  },
+  {
+   "type": "azureBlob",
+   "id": 2,
+   "startedAt": "2026-11-27T12:59:51.6495532Z",
+   "completedAt": "2026-11-27T12:59:52.1832485Z",
+   "knowledgeSourceName": "kg31-graph2-ks",
+   "queryTime": "2026-11-27T12:59:52.0955516Z",
+   "count": 48,
+   "elapsedMs": 0,
+   "azureBlobArguments": {
+    "search": "Alphabet 2025 revenue total 2025 10-K"
+   }
+  },
+  {
+   "type": "modelAnswerSynthesis",
+   "id": 3,
+   "startedAt": "2026-11-27T12:59:52.1907859Z",
+   "completedAt": "2026-11-27T12:59:53.3800055Z",
+   "inputTokens": 11340,
+   "outputTokens": 92,
+   "elapsedMs": 1188,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "agenticReasoning",
+   "id": 4,
+   "startedAt": "2026-11-27T12:59:53.3821337Z",
+   "completedAt": "2026-11-27T12:59:53.3821337Z",
+   "reasoningTokens": 50370,
+   "retrievalReasoningEffort": {
+    "kind": "low"
+   },
+   "logicalReasoningEffort": {
+    "kind": "low"
+   }
+  }
+ ],
+ "references": [
+  {
+   "type": "azureBlob",
+   "id": "1",
+   "activitySource": 2,
+   "rerankerScore": 3.8356454,
+   "blobUrl": "https://yourstorage.blob.core.windows.net/filings2/alphabet-10k-2025-12-31.txt",
+   "citationUrl": "https://kg31-search.search.windows.net/indexes/kg31-graph2-ks-index/docs/dd138c2e5e8c_aHR0cHM6Ly9zdGtnMzE1YjZmM2EuYmxvYi5jb3JlLndpbmRvd3MubmV0L2ZpbGluZ3MyL2FscGhhYmV0LTEway0yMDI1LTEyLTMxLnR4dA2_pages_154?$select=snippet%2Cuid%2Cblob_url&api-version=2026-11-01-preview&allowUnsafeKeys=true",
+   "sourceData": null
+  },
+  {
+   "type": "azureBlob",
+   "id": "3",
+   "activitySource": 2,
+   "rerankerScore": 3.701408,
+   "blobUrl": "https://yourstorage.blob.core.windows.net/filings2/alphabet-10k-2025-12-31.txt",
+   "citationUrl": "https://kg31-search.search.windows.net/indexes/kg31-graph2-ks-index/docs/dd138c2e5e8c_aHR0cHM6Ly9zdGtnMzE1YjZmM2EuYmxvYi5jb3JlLndpbmRvd3MubmV0L2ZpbGluZ3MyL2FscGhhYmV0LTEway0yMDI1LTEyLTMxLnR4dA2_pages_130?$select=snippet%2Cuid%2Cblob_url&api-version=2026-11-01-preview&allowUnsafeKeys=true",
+   "sourceData": null
+  },
+  {
+   "type": "azureBlob",
+   "id": "5",
+   "activitySource": 2,
+   "rerankerScore": 3.5979187,
+   "blobUrl": "https://yourstorage.blob.core.windows.net/filings2/alphabet-10k-2025-12-31.txt",
+   "citationUrl": "https://kg31-search.search.windows.net/indexes/kg31-graph2-ks-index/docs/dd138c2e5e8c_aHR0cHM6Ly9zdGtnMzE1YjZmM2EuYmxvYi5jb3JlLndpbmRvd3MubmV0L2ZpbGluZ3MyL2FscGhhYmV0LTEway0yMDI1LTEyLTMxLnR4dA2_pages_97?$select=snippet%2Cuid%2Cblob_url&api-version=2026-11-01-preview&allowUnsafeKeys=true",
+   "sourceData": null
+  },
+  {
+   "type": "azureBlob",
+   "id": "7",
+   "activitySource": 2,
+   "rerankerScore": 3.583709,
+   "blobUrl": "https://yourstorage.blob.core.windows.net/filings2/alphabet-10k-2025-12-31.txt",
+   "citationUrl": "https://kg31-search.search.windows.net/indexes/kg31-graph2-ks-index/docs/dd138c2e5e8c_aHR0cHM6Ly9zdGtnMzE1YjZmM2EuYmxvYi5jb3JlLndpbmRvd3MubmV0L2ZpbGluZ3MyL2FscGhhYmV0LTEway0yMDI1LTEyLTMxLnR4dA2_pages_205?$select=snippet%2Cuid%2Cblob_url&api-version=2026-11-01-preview&allowUnsafeKeys=true",
+   "sourceData": null
+  },
+  {
+   "type": "azureBlob",
+   "id": "9",
+   "activitySource": 2,
+   "rerankerScore": 3.575573,
+   "blobUrl": "https://yourstorage.blob.core.windows.net/filings2/alphabet-10k-2025-12-31.txt",
+   "citationUrl": "https://kg31-search.search.windows.net/indexes/kg31-graph2-ks-index/docs/dd138c2e5e8c_aHR0cHM6Ly9zdGtnMzE1YjZmM2EuYmxvYi5jb3JlLndpbmRvd3MubmV0L2ZpbGluZ3MyL2FscGhhYmV0LTEway0yMDI1LTEyLTMxLnR4dA2_pages_95?$select=snippet%2Cuid%2Cblob_url&api-version=2026-11-01-preview&allowUnsafeKeys=true",
+   "sourceData": null
+  },
+  {
+   "type": "azureBlob",
+   "id": "11",
+   "activitySource": 2,
+   "rerankerScore": 3.500495,
+   "blobUrl": "https://yourstorage.blob.core.windows.net/filings2/alphabet-10k-2025-12-31.txt",
+   "citationUrl": "https://kg31-search.search.windows.net/indexes/kg31-graph2-ks-index/docs/dd138c2e5e8c_aHR0cHM6Ly9zdGtnMzE1YjZmM2EuYmxvYi5jb3JlLndpbmRvd3MubmV0L2ZpbGluZ3MyL2FscGhhYmV0LTEway0yMDI1LTEyLTMxLnR4dA2_pages_155?$select=snippet%2Cuid%2Cblob_url&api-version=2026-11-01-preview&allowUnsafeKeys=true",
+   "sourceData": null
+  },
+  {
+   "type": "azureBlob",
+   "id": "13",
+   "activitySource": 2,
+   "rerankerScore": 3.4505668,
+   "blobUrl": "https://yourstorage.blob.core.windows.net/filings2/alphabet-10k-2025-12-31.txt",
+   "citationUrl": "https://kg31-search.search.windows.net/indexes/kg31-graph2-ks-index/docs/dd138c2e5e8c_aHR0cHM6Ly9zdGtnMzE1YjZmM2EuYmxvYi5jb3JlLndpbmRvd3MubmV0L2ZpbGluZ3MyL2FscGhhYmV0LTEway0yMDI1LTEyLTMxLnR4dA2_pages_156?$select=snippet%2Cuid%2Cblob_url&api-version=2026-11-01-preview&allowUnsafeKeys=true",
+   "sourceData": null
+  },
+  {
+   "type": "azureBlob",
+   "id": "15",
+   "activitySource": 2,
+   "rerankerScore": 3.4247298,
+   "blobUrl": "https://yourstorage.blob.core.windows.net/filings2/alphabet-10k-2025-12-31.txt",
+   "citationUrl": "https://kg31-search.search.windows.net/indexes/kg31-graph2-ks-index/docs/dd138c2e5e8c_aHR0cHM6Ly9zdGtnMzE1YjZmM2EuYmxvYi5jb3JlLndpbmRvd3MubmV0L2ZpbGluZ3MyL2FscGhhYmV0LTEway0yMDI1LTEyLTMxLnR4dA2_pages_100?$select=snippet%2Cuid%2Cblob_url&api-version=2026-11-01-preview&allowUnsafeKeys=true",
+   "sourceData": null
+  },
+  {
+   "type": "azureBlob",
+   "id": "0",
+   "activitySource": 1,
+   "rerankerScore": 2.936969,
+   "blobUrl": "https://yourstorage.blob.core.windows.net/filings2/alphabet-10k-2025-12-31.txt",
+   "citationUrl": "https://kg31-search.search.windows.net/indexes/kg31-graph2-ks-index/docs/dd138c2e5e8c_aHR0cHM6Ly9zdGtnMzE1YjZmM2EuYmxvYi5jb3JlLndpbmRvd3MubmV0L2ZpbGluZ3MyL2FscGhhYmV0LTEway0yMDI1LTEyLTMxLnR4dA2_pages_99?$select=snippet%2Cuid%2Cblob_url&api-version=2026-11-01-preview&allowUnsafeKeys=true",
+   "sourceData": null
+  },
+  {
+   "type": "azureBlob",
+   "id": "2",
+   "activitySource": 1,
+   "rerankerScore": 2.6796603,
+   "blobUrl": "https://yourstorage.blob.core.windows.net/filings2/alphabet-10k-2025-12-31.txt",
+   "citationUrl": "https://kg31-search.search.windows.net/indexes/kg31-graph2-ks-index/docs/dd138c2e5e8c_aHR0cHM6Ly9zdGtnMzE1YjZmM2EuYmxvYi5jb3JlLndpbmRvd3MubmV0L2ZpbGluZ3MyL2FscGhhYmV0LTEway0yMDI1LTEyLTMxLnR4dA2_pages_98?$select=snippet%2Cuid%2Cblob_url&api-version=2026-11-01-preview&allowUnsafeKeys=true",
+   "sourceData": null
+  },
+  {
+   "type": "azureBlob",
+   "id": "4",
+   "activitySource": 1,
+   "rerankerScore": 2.6156816,
+   "blobUrl": "https://yourstorage.blob.core.windows.net/filings2/alphabet-10k-2025-12-31.txt",
+   "citationUrl": "https://kg31-search.search.windows.net/indexes/kg31-graph2-ks-index/docs/dd138c2e5e8c_aHR0cHM6Ly9zdGtnMzE1YjZmM2EuYmxvYi5jb3JlLndpbmRvd3MubmV0L2ZpbGluZ3MyL2FscGhhYmV0LTEway0yMDI1LTEyLTMxLnR4dA2_pages_194?$select=snippet%2Cuid%2Cblob_url&api-version=2026-11-01-preview&allowUnsafeKeys=true",
+   "sourceData": null
+  },
+  {
+   "type": "azureBlob",
+   "id": "6",
+   "activitySource": 1,
+   "rerankerScore": 2.1842787,
+   "blobUrl": "https://yourstorage.blob.core.windows.net/filings2/alphabet-10k-2025-12-31.txt",
+   "citationUrl": "https://kg31-search.search.windows.net/indexes/kg31-graph2-ks-index/docs/dd138c2e5e8c_aHR0cHM6Ly9zdGtnMzE1YjZmM2EuYmxvYi5jb3JlLndpbmRvd3MubmV0L2ZpbGluZ3MyL2FscGhhYmV0LTEway0yMDI1LTEyLTMxLnR4dA2_pages_88?$select=snippet%2Cuid%2Cblob_url&api-version=2026-11-01-preview&allowUnsafeKeys=true",
+   "sourceData": null
+  },
+  {
+   "type": "azureBlob",
+   "id": "8",
+   "activitySource": 1,
+   "rerankerScore": 2.063463,
+   "blobUrl": "https://yourstorage.blob.core.windows.net/filings2/alphabet-10k-2025-12-31.txt",
+   "citationUrl": "https://kg31-search.search.windows.net/indexes/kg31-graph2-ks-index/docs/dd138c2e5e8c_aHR0cHM6Ly9zdGtnMzE1YjZmM2EuYmxvYi5jb3JlLndpbmRvd3MubmV0L2ZpbGluZ3MyL2FscGhhYmV0LTEway0yMDI1LTEyLTMxLnR4dA2_pages_198?$select=snippet%2Cuid%2Cblob_url&api-version=2026-11-01-preview&allowUnsafeKeys=true",
+   "sourceData": null
+  },
+  {
+   "type": "azureBlob",
+   "id": "10",
+   "activitySource": 1,
+   "rerankerScore": 2.003671,
+   "blobUrl": "https://yourstorage.blob.core.windows.net/filings2/alphabet-10k-2025-12-31.txt",
+   "citationUrl": "https://kg31-search.search.windows.net/indexes/kg31-graph2-ks-index/docs/dd138c2e5e8c_aHR0cHM6Ly9zdGtnMzE1YjZmM2EuYmxvYi5jb3JlLndpbmRvd3MubmV0L2ZpbGluZ3MyL2FscGhhYmV0LTEway0yMDI1LTEyLTMxLnR4dA2_pages_22?$select=snippet%2Cuid%2Cblob_url&api-version=2026-11-01-preview&allowUnsafeKeys=true",
+   "sourceData": null
+  },
+  {
+   "type": "azureBlob",
+   "id": "12",
+   "activitySource": 1,
+   "rerankerScore": 1.974243,
+   "blobUrl": "https://yourstorage.blob.core.windows.net/filings2/alphabet-10k-2025-12-31.txt",
+   "citationUrl": "https://kg31-search.search.windows.net/indexes/kg31-graph2-ks-index/docs/dd138c2e5e8c_aHR0cHM6Ly9zdGtnMzE1YjZmM2EuYmxvYi5jb3JlLndpbmRvd3MubmV0L2ZpbGluZ3MyL2FscGhhYmV0LTEway0yMDI1LTEyLTMxLnR4dA2_pages_136?$select=snippet%2Cuid%2Cblob_url&api-version=2026-11-01-preview&allowUnsafeKeys=true",
+   "sourceData": null
+  },
+  {
+   "type": "azureBlob",
+   "id": "14",
+   "activitySource": 1,
+   "rerankerScore": 1.9539609,
+   "blobUrl": "https://yourstorage.blob.core.windows.net/filings2/alphabet-10k-2025-12-31.txt",
+   "citationUrl": "https://kg31-search.search.windows.net/indexes/kg31-graph2-ks-index/docs/dd138c2e5e8c_aHR0cHM6Ly9zdGtnMzE1YjZmM2EuYmxvYi5jb3JlLndpbmRvd3MubmV0L2ZpbGluZ3MyL2FscGhhYmV0LTEway0yMDI1LTEyLTMxLnR4dA2_pages_83?$select=snippet%2Cuid%2Cblob_url&api-version=2026-11-01-preview&allowUnsafeKeys=true",
+   "sourceData": null
+  },
+  {
+   "type": "azureBlob",
+   "id": "16",
+   "activitySource": 1,
+   "rerankerScore": 1.8293854,
+   "blobUrl": "https://yourstorage.blob.core.windows.net/filings2/alphabet-10k-2025-12-31.txt",
+   "citationUrl": "https://kg31-search.search.windows.net/indexes/kg31-graph2-ks-index/docs/dd138c2e5e8c_aHR0cHM6Ly9zdGtnMzE1YjZmM2EuYmxvYi5jb3JlLndpbmRvd3MubmV0L2ZpbGluZ3MyL2FscGhhYmV0LTEway0yMDI1LTEyLTMxLnR4dA2_pages_102?$select=snippet%2Cuid%2Cblob_url&api-version=2026-11-01-preview&allowUnsafeKeys=true",
+   "sourceData": null
+  },
+  {
+   "type": "azureBlob",
+   "id": "17",
+   "activitySource": 1,
+   "rerankerScore": 1.8189399,
+   "blobUrl": "https://yourstorage.blob.core.windows.net/filings2/alphabet-10k-2025-12-31.txt",
+   "citationUrl": "https://kg31-search.search.windows.net/indexes/kg31-graph2-ks-index/docs/dd138c2e5e8c_aHR0cHM6Ly9zdGtnMzE1YjZmM2EuYmxvYi5jb3JlLndpbmRvd3MubmV0L2ZpbGluZ3MyL2FscGhhYmV0LTEway0yMDI1LTEyLTMxLnR4dA2_pages_85?$select=snippet%2Cuid%2Cblob_url&api-version=2026-11-01-preview&allowUnsafeKeys=true",
+   "sourceData": null
+  },
+  {
+   "type": "azureBlob",
+   "id": "18",
+   "activitySource": 1,
+   "rerankerScore": 1.7977703,
+   "blobUrl": "https://yourstorage.blob.core.windows.net/filings2/alphabet-10k-2025-12-31.txt",
+   "citationUrl": "https://kg31-search.search.windows.net/indexes/kg31-graph2-ks-index/docs/dd138c2e5e8c_aHR0cHM6Ly9zdGtnMzE1YjZmM2EuYmxvYi5jb3JlLndpbmRvd3MubmV0L2ZpbGluZ3MyL2FscGhhYmV0LTEway0yMDI1LTEyLTMxLnR4dA2_pages_137?$select=snippet%2Cuid%2Cblob_url&api-version=2026-11-01-preview&allowUnsafeKeys=true",
+   "sourceData": null
+  }
+ ]
+}

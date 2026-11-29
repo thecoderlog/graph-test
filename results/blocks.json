@@ -1,0 +1,65 @@
+[
+ {
+  "side": "rag",
+  "run": 1,
+  "start_utc": "2026-11-27T12:13:18Z",
+  "questions": 42,
+  "end_utc": "2026-11-27T12:17:49Z"
+ },
+ {
+  "side": "graph",
+  "run": 1,
+  "start_utc": "2026-11-27T12:18:54Z",
+  "questions": 42,
+  "end_utc": "2026-11-27T12:25:36Z"
+ },
+ {
+  "side": "both",
+  "run": 1,
+  "start_utc": "2026-11-27T12:26:41Z",
+  "questions": 42,
+  "end_utc": "2026-11-27T12:33:31Z"
+ },
+ {
+  "side": "rag",
+  "run": 2,
+  "start_utc": "2026-11-27T12:34:36Z",
+  "questions": 42,
+  "end_utc": "2026-11-27T12:38:57Z"
+ },
+ {
+  "side": "graph",
+  "run": 2,
+  "start_utc": "2026-11-27T12:40:02Z",
+  "questions": 42,
+  "end_utc": "2026-11-27T12:45:45Z"
+ },
+ {
+  "side": "both",
+  "run": 2,
+  "start_utc": "2026-11-27T12:46:50Z",
+  "questions": 42,
+  "end_utc": "2026-11-27T12:53:10Z"
+ },
+ {
+  "side": "rag",
+  "run": 3,
+  "start_utc": "2026-11-27T12:54:15Z",
+  "questions": 42,
+  "end_utc": "2026-11-27T12:58:40Z"
+ },
+ {
+  "side": "graph",
+  "run": 3,
+  "start_utc": "2026-11-27T12:59:45Z",
+  "questions": 42,
+  "end_utc": "2026-11-27T13:05:51Z"
+ },
+ {
+  "side": "both",
+  "run": 3,
+  "start_utc": "2026-11-27T13:06:56Z",
+  "questions": 42,
+  "end_utc": "2026-11-27T13:14:18Z"
+ }
+]

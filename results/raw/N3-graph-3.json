@@ -1,0 +1,83 @@
+{
+ "@odata.context": "https://kg31-search.search.windows.net/$metadata#Microsoft.WindowsAzure.Search.Core.Models.V2026_11_01_Preview.Agents.AgentRetrievalResponse",
+ "response": [
+  {
+   "content": [
+    {
+     "type": "text",
+     "text": "The available results are insufficient to determine all eight companies. They show that **Alphabet Inc., Advanced Micro Devices, Inc., and Apple Inc.** repurchased shares in at least one reported fiscal year.[ref_id:0]\n\nThe result does **not identify the other five companies or provide their latest-year repurchase activity**, so I cannot reliably name which companies had zero buybacks."
+    }
+   ]
+  }
+ ],
+ "activity": [
+  {
+   "type": "modelQueryPlanning",
+   "id": 0,
+   "startedAt": "2026-11-27T13:01:15.3518277Z",
+   "completedAt": "2026-11-27T13:01:16.9256621Z",
+   "inputTokens": 1334,
+   "outputTokens": 102,
+   "elapsedMs": 1573,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "graphSearch",
+   "id": 1,
+   "startedAt": "2026-11-27T13:01:16.9257501Z",
+   "completedAt": "2026-11-27T13:01:23.1207673Z",
+   "knowledgeSourceName": "kg31-graph2-ks",
+   "queryTime": "2026-11-27T13:01:23.1206644Z",
+   "count": 5,
+   "elapsedMs": 6194,
+   "graphSearchArguments": {
+    "naturalLanguageQuery": "Across the eight companies in this dataset, identify which companies did not repurchase or buy back any of their own common shares during their latest reported fiscal year. Return all eight companies with their latest fiscal-year share repurchase activity and clearly identify those with zero buybacks.",
+    "graphIndexName": "kg31-graph2-ks-graph-index",
+    "outcome": "Success",
+    "attempts": 1,
+    "inputTokens": 13615,
+    "outputTokens": 684,
+    "modelElapsedMs": 5929,
+    "modelName": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "modelAnswerSynthesis",
+   "id": 2,
+   "startedAt": "2026-11-27T13:01:23.1214513Z",
+   "completedAt": "2026-11-27T13:01:25.1575273Z",
+   "inputTokens": 1718,
+   "outputTokens": 177,
+   "elapsedMs": 2035,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "agenticReasoning",
+   "id": 3,
+   "startedAt": "2026-11-27T13:01:25.1577552Z",
+   "completedAt": "2026-11-27T13:01:25.1577552Z",
+   "reasoningTokens": 0,
+   "retrievalReasoningEffort": {
+    "kind": "low"
+   },
+   "logicalReasoningEffort": {
+    "kind": "low"
+   }
+  }
+ ],
+ "references": [
+  {
+   "type": "graphSearch",
+   "id": "0",
+   "activitySource": 1,
+   "graphIndexName": "kg31-graph2-ks-graph-index",
+   "sourceData": null
+  }
+ ]
+}

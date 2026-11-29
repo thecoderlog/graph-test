@@ -1,0 +1,83 @@
+{
+ "@odata.context": "https://kg31-search.search.windows.net/$metadata#Microsoft.WindowsAzure.Search.Core.Models.V2026_11_01_Preview.Agents.AgentRetrievalResponse",
+ "response": [
+  {
+   "content": [
+    {
+     "type": "text",
+     "text": "Santa Clara is home to the principal executive offices of more than one company: **Advanced Micro Devices, Inc.** and **Intel Corporation**. [ref_id:0]"
+    }
+   ]
+  }
+ ],
+ "activity": [
+  {
+   "type": "modelQueryPlanning",
+   "id": 0,
+   "startedAt": "2026-11-27T13:03:29.0304957Z",
+   "completedAt": "2026-11-27T13:03:30.3494888Z",
+   "inputTokens": 1338,
+   "outputTokens": 86,
+   "elapsedMs": 1318,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "graphSearch",
+   "id": 1,
+   "startedAt": "2026-11-27T13:03:30.3495691Z",
+   "completedAt": "2026-11-27T13:03:33.0837877Z",
+   "knowledgeSourceName": "kg31-graph2-ks",
+   "queryTime": "2026-11-27T13:03:33.0836194Z",
+   "count": 1,
+   "elapsedMs": 2733,
+   "graphSearchArguments": {
+    "naturalLanguageQuery": "Across the eight companies in the dataset, group companies by the city where their principal executive offices are located, and identify any city that is home to more than one company. Return the city and the companies headquartered there.",
+    "graphIndexName": "kg31-graph2-ks-graph-index",
+    "outcome": "Success",
+    "attempts": 1,
+    "inputTokens": 13605,
+    "outputTokens": 282,
+    "modelElapsedMs": 2668,
+    "modelName": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "modelAnswerSynthesis",
+   "id": 2,
+   "startedAt": "2026-11-27T13:03:33.0847223Z",
+   "completedAt": "2026-11-27T13:03:34.2729825Z",
+   "inputTokens": 1541,
+   "outputTokens": 52,
+   "elapsedMs": 1187,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "agenticReasoning",
+   "id": 3,
+   "startedAt": "2026-11-27T13:03:34.2731932Z",
+   "completedAt": "2026-11-27T13:03:34.2731932Z",
+   "reasoningTokens": 0,
+   "retrievalReasoningEffort": {
+    "kind": "low"
+   },
+   "logicalReasoningEffort": {
+    "kind": "low"
+   }
+  }
+ ],
+ "references": [
+  {
+   "type": "graphSearch",
+   "id": "0",
+   "activitySource": 1,
+   "graphIndexName": "kg31-graph2-ks-graph-index",
+   "sourceData": null
+  }
+ ]
+}

@@ -1,0 +1,75 @@
+{
+ "@odata.context": "https://kg31-search.search.windows.net/$metadata#Microsoft.WindowsAzure.Search.Core.Models.V2026_11_01_Preview.Agents.AgentRetrievalResponse",
+ "response": [
+  {
+   "content": [
+    {
+     "type": "text",
+     "text": "No relevant content was found for your query."
+    }
+   ]
+  }
+ ],
+ "activity": [
+  {
+   "type": "modelQueryPlanning",
+   "id": 0,
+   "startedAt": "2026-11-27T13:07:24.6209124Z",
+   "completedAt": "2026-11-27T13:07:26.2707186Z",
+   "inputTokens": 1460,
+   "outputTokens": 112,
+   "elapsedMs": 1649,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "graphSearch",
+   "id": 1,
+   "startedAt": "2026-11-27T13:07:26.2707926Z",
+   "completedAt": "2026-11-27T13:07:35.3276002Z",
+   "knowledgeSourceName": "kg31-graph2-ks",
+   "queryTime": "2026-11-27T13:07:35.3274364Z",
+   "count": 0,
+   "elapsedMs": 9056,
+   "graphSearchArguments": {
+    "naturalLanguageQuery": "Among Microsoft, Alphabet, Amazon, Apple, Meta, Nvidia, AMD, and Intel, compare the number of employees reported in their annual reports and identify which company has the highest employee count, including the reported count and fiscal year for each company if available.",
+    "graphIndexName": "kg31-graph2-ks-graph-index",
+    "outcome": "EmptyResults",
+    "attempts": 2,
+    "inputTokens": 27830,
+    "outputTokens": 930,
+    "modelElapsedMs": 8829,
+    "modelName": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "modelAnswerSynthesis",
+   "id": 2,
+   "startedAt": "2026-11-27T13:07:35.3283056Z",
+   "completedAt": "2026-11-27T13:07:37.0921569Z",
+   "inputTokens": 1558,
+   "outputTokens": 110,
+   "elapsedMs": 1763,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "agenticReasoning",
+   "id": 3,
+   "startedAt": "2026-11-27T13:07:37.0922459Z",
+   "completedAt": "2026-11-27T13:07:37.0922459Z",
+   "reasoningTokens": 0,
+   "retrievalReasoningEffort": {
+    "kind": "low"
+   },
+   "logicalReasoningEffort": {
+    "kind": "low"
+   }
+  }
+ ],
+ "references": []
+}

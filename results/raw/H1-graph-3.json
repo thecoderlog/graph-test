@@ -1,0 +1,83 @@
+{
+ "@odata.context": "https://kg31-search.search.windows.net/$metadata#Microsoft.WindowsAzure.Search.Core.Models.V2026_11_01_Preview.Agents.AgentRetrievalResponse",
+ "response": [
+  {
+   "content": [
+    {
+     "type": "text",
+     "text": "Both NVIDIA and AMD say they use **Samsung Electronics Co., Ltd.** as a chip foundry for making their products. [ref_id:0]"
+    }
+   ]
+  }
+ ],
+ "activity": [
+  {
+   "type": "modelQueryPlanning",
+   "id": 0,
+   "startedAt": "2026-11-27T13:03:19.9608128Z",
+   "completedAt": "2026-11-27T13:03:21.8982096Z",
+   "inputTokens": 1331,
+   "outputTokens": 128,
+   "elapsedMs": 1937,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "graphSearch",
+   "id": 1,
+   "startedAt": "2026-11-27T13:03:21.898283Z",
+   "completedAt": "2026-11-27T13:03:26.4824336Z",
+   "knowledgeSourceName": "kg31-graph2-ks",
+   "queryTime": "2026-11-27T13:03:26.4823319Z",
+   "count": 1,
+   "elapsedMs": 4583,
+   "graphSearchArguments": {
+    "naturalLanguageQuery": "Find the chip foundries that both NVIDIA and AMD state they use to manufacture or make their products in their annual reports. Return the companies and supporting statements for each.",
+    "graphIndexName": "kg31-graph2-ks-graph-index",
+    "outcome": "Success",
+    "attempts": 1,
+    "inputTokens": 13535,
+    "outputTokens": 560,
+    "modelElapsedMs": 4440,
+    "modelName": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "modelAnswerSynthesis",
+   "id": 2,
+   "startedAt": "2026-11-27T13:03:26.4831056Z",
+   "completedAt": "2026-11-27T13:03:28.1257895Z",
+   "inputTokens": 1602,
+   "outputTokens": 93,
+   "elapsedMs": 1642,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "agenticReasoning",
+   "id": 3,
+   "startedAt": "2026-11-27T13:03:28.1260045Z",
+   "completedAt": "2026-11-27T13:03:28.1260045Z",
+   "reasoningTokens": 0,
+   "retrievalReasoningEffort": {
+    "kind": "low"
+   },
+   "logicalReasoningEffort": {
+    "kind": "low"
+   }
+  }
+ ],
+ "references": [
+  {
+   "type": "graphSearch",
+   "id": "0",
+   "activitySource": 1,
+   "graphIndexName": "kg31-graph2-ks-graph-index",
+   "sourceData": null
+  }
+ ]
+}

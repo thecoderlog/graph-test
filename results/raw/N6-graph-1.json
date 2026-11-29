@@ -1,0 +1,83 @@
+{
+ "@odata.context": "https://kg31-search.search.windows.net/$metadata#Microsoft.WindowsAzure.Search.Core.Models.V2026_11_01_Preview.Agents.AgentRetrievalResponse",
+ "response": [
+  {
+   "content": [
+    {
+     "type": "text",
+     "text": "The retrieved result does not establish which companies bought back no shares. It identifies only **Meta Platforms, Inc.**, with the vague entry \u201cshare repurchase activity,\u201d but provides no amount or statement indicating that repurchases were zero. [ref_id:0]"
+    }
+   ]
+  }
+ ],
+ "activity": [
+  {
+   "type": "modelQueryPlanning",
+   "id": 0,
+   "startedAt": "2026-11-27T12:21:45.3947215Z",
+   "completedAt": "2026-11-27T12:21:47.0967711Z",
+   "inputTokens": 1335,
+   "outputTokens": 100,
+   "elapsedMs": 1701,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "graphSearch",
+   "id": 1,
+   "startedAt": "2026-11-27T12:21:47.0968578Z",
+   "completedAt": "2026-11-27T12:21:49.402202Z",
+   "knowledgeSourceName": "kg31-graph2-ks",
+   "queryTime": "2026-11-27T12:21:49.4020894Z",
+   "count": 1,
+   "elapsedMs": 2305,
+   "graphSearchArguments": {
+    "naturalLanguageQuery": "Among the eight companies in this dataset, which companies reported repurchasing no shares at all during the last three months of their fiscal year? Return each company and the exact statement or amount for share repurchases in the final three fiscal months.",
+    "graphIndexName": "kg31-graph2-ks-graph-index",
+    "outcome": "Success",
+    "attempts": 1,
+    "inputTokens": 13622,
+    "outputTokens": 212,
+    "modelElapsedMs": 2149,
+    "modelName": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "modelAnswerSynthesis",
+   "id": 2,
+   "startedAt": "2026-11-27T12:21:49.4028875Z",
+   "completedAt": "2026-11-27T12:21:51.1190956Z",
+   "inputTokens": 1547,
+   "outputTokens": 122,
+   "elapsedMs": 1715,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "agenticReasoning",
+   "id": 3,
+   "startedAt": "2026-11-27T12:21:51.1193062Z",
+   "completedAt": "2026-11-27T12:21:51.1193062Z",
+   "reasoningTokens": 0,
+   "retrievalReasoningEffort": {
+    "kind": "low"
+   },
+   "logicalReasoningEffort": {
+    "kind": "low"
+   }
+  }
+ ],
+ "references": [
+  {
+   "type": "graphSearch",
+   "id": "0",
+   "activitySource": 1,
+   "graphIndexName": "kg31-graph2-ks-graph-index",
+   "sourceData": null
+  }
+ ]
+}

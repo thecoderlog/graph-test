@@ -1,0 +1,83 @@
+{
+ "@odata.context": "https://kg31-search.search.windows.net/$metadata#Microsoft.WindowsAzure.Search.Core.Models.V2026_11_01_Preview.Agents.AgentRetrievalResponse",
+ "response": [
+  {
+   "content": [
+    {
+     "type": "text",
+     "text": "I couldn\u2019t determine this from the retrieved information: it lists company names but does not provide their shares of common stock outstanding."
+    }
+   ]
+  }
+ ],
+ "activity": [
+  {
+   "type": "modelQueryPlanning",
+   "id": 0,
+   "startedAt": "2026-11-27T12:20:26.0884723Z",
+   "completedAt": "2026-11-27T12:20:27.4337718Z",
+   "inputTokens": 1333,
+   "outputTokens": 84,
+   "elapsedMs": 1345,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "graphSearch",
+   "id": 1,
+   "startedAt": "2026-11-27T12:20:27.43385Z",
+   "completedAt": "2026-11-27T12:20:29.2520729Z",
+   "knowledgeSourceName": "kg31-graph2-ks",
+   "queryTime": "2026-11-27T12:20:29.2519055Z",
+   "count": 144,
+   "elapsedMs": 1817,
+   "graphSearchArguments": {
+    "naturalLanguageQuery": "Across the eight companies in this knowledge source, compare their shares of common stock outstanding and identify which company has the most, including the approximate number of shares for each company if available.",
+    "graphIndexName": "kg31-graph2-ks-graph-index",
+    "outcome": "Success",
+    "attempts": 1,
+    "inputTokens": 13598,
+    "outputTokens": 115,
+    "modelElapsedMs": 1487,
+    "modelName": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "modelAnswerSynthesis",
+   "id": 2,
+   "startedAt": "2026-11-27T12:20:29.2535486Z",
+   "completedAt": "2026-11-27T12:20:30.7990718Z",
+   "inputTokens": 2899,
+   "outputTokens": 119,
+   "elapsedMs": 1545,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "agenticReasoning",
+   "id": 3,
+   "startedAt": "2026-11-27T12:20:30.7995138Z",
+   "completedAt": "2026-11-27T12:20:30.7995138Z",
+   "reasoningTokens": 0,
+   "retrievalReasoningEffort": {
+    "kind": "low"
+   },
+   "logicalReasoningEffort": {
+    "kind": "low"
+   }
+  }
+ ],
+ "references": [
+  {
+   "type": "graphSearch",
+   "id": "0",
+   "activitySource": 1,
+   "graphIndexName": "kg31-graph2-ks-graph-index",
+   "sourceData": null
+  }
+ ]
+}

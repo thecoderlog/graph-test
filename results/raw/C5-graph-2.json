@@ -1,0 +1,83 @@
+{
+ "@odata.context": "https://kg31-search.search.windows.net/$metadata#Microsoft.WindowsAzure.Search.Core.Models.V2026_11_01_Preview.Agents.AgentRetrievalResponse",
+ "response": [
+  {
+   "content": [
+    {
+     "type": "text",
+     "text": "I can\u2019t determine which company reported the highest or lowest total revenue from the retrieved data. The result identifies the eight companies and their latest fiscal-year dates, but it does not include the corresponding total-revenue figures. [ref_id:0]"
+    }
+   ]
+  }
+ ],
+ "activity": [
+  {
+   "type": "modelQueryPlanning",
+   "id": 0,
+   "startedAt": "2026-11-27T12:41:03.0985193Z",
+   "completedAt": "2026-11-27T12:41:04.4416846Z",
+   "inputTokens": 1336,
+   "outputTokens": 102,
+   "elapsedMs": 1343,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "graphSearch",
+   "id": 1,
+   "startedAt": "2026-11-27T12:41:04.4417626Z",
+   "completedAt": "2026-11-27T12:41:06.6437304Z",
+   "knowledgeSourceName": "kg31-graph2-ks",
+   "queryTime": "2026-11-27T12:41:06.6435857Z",
+   "count": 11,
+   "elapsedMs": 2201,
+   "graphSearchArguments": {
+    "naturalLanguageQuery": "Across the eight companies in this knowledge source, compare the total revenue reported for each company's latest fiscal year, and identify the company with the highest total revenue and the company with the lowest total revenue. Return all eight company names, fiscal year, and revenue if available.",
+    "graphIndexName": "kg31-graph2-ks-graph-index",
+    "outcome": "Success",
+    "attempts": 1,
+    "inputTokens": 13615,
+    "outputTokens": 192,
+    "modelElapsedMs": 2022,
+    "modelName": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "modelAnswerSynthesis",
+   "id": 2,
+   "startedAt": "2026-11-27T12:41:06.6448198Z",
+   "completedAt": "2026-11-27T12:41:08.4830082Z",
+   "inputTokens": 1786,
+   "outputTokens": 151,
+   "elapsedMs": 1837,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "agenticReasoning",
+   "id": 3,
+   "startedAt": "2026-11-27T12:41:08.4832435Z",
+   "completedAt": "2026-11-27T12:41:08.4832435Z",
+   "reasoningTokens": 0,
+   "retrievalReasoningEffort": {
+    "kind": "low"
+   },
+   "logicalReasoningEffort": {
+    "kind": "low"
+   }
+  }
+ ],
+ "references": [
+  {
+   "type": "graphSearch",
+   "id": "0",
+   "activitySource": 1,
+   "graphIndexName": "kg31-graph2-ks-graph-index",
+   "sourceData": null
+  }
+ ]
+}

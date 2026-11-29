@@ -1,0 +1,75 @@
+{
+ "@odata.context": "https://kg31-search.search.windows.net/$metadata#Microsoft.WindowsAzure.Search.Core.Models.V2026_11_01_Preview.Agents.AgentRetrievalResponse",
+ "response": [
+  {
+   "content": [
+    {
+     "type": "text",
+     "text": "I couldn\u2019t verify this from the available annual-report content."
+    }
+   ]
+  }
+ ],
+ "activity": [
+  {
+   "type": "modelQueryPlanning",
+   "id": 0,
+   "startedAt": "2026-11-27T12:23:23.1408271Z",
+   "completedAt": "2026-11-27T12:23:24.2519743Z",
+   "inputTokens": 1328,
+   "outputTokens": 60,
+   "elapsedMs": 1110,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "graphSearch",
+   "id": 1,
+   "startedAt": "2026-11-27T12:23:24.2520556Z",
+   "completedAt": "2026-11-27T12:23:34.8142572Z",
+   "knowledgeSourceName": "kg31-graph2-ks",
+   "queryTime": "2026-11-27T12:23:34.8141059Z",
+   "count": 0,
+   "elapsedMs": 10561,
+   "graphSearchArguments": {
+    "naturalLanguageQuery": "Which AI company is named in both Amazon's and Meta's annual reports?",
+    "graphIndexName": "kg31-graph2-ks-graph-index",
+    "outcome": "EmptyResults",
+    "attempts": 2,
+    "inputTokens": 27626,
+    "outputTokens": 1284,
+    "modelElapsedMs": 10318,
+    "modelName": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "modelAnswerSynthesis",
+   "id": 2,
+   "startedAt": "2026-11-27T12:23:34.815015Z",
+   "completedAt": "2026-11-27T12:23:36.3572033Z",
+   "inputTokens": 1390,
+   "outputTokens": 86,
+   "elapsedMs": 1541,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "agenticReasoning",
+   "id": 3,
+   "startedAt": "2026-11-27T12:23:36.3572942Z",
+   "completedAt": "2026-11-27T12:23:36.3572942Z",
+   "reasoningTokens": 0,
+   "retrievalReasoningEffort": {
+    "kind": "low"
+   },
+   "logicalReasoningEffort": {
+    "kind": "low"
+   }
+  }
+ ],
+ "references": []
+}

@@ -1,0 +1,83 @@
+{
+ "@odata.context": "https://kg31-search.search.windows.net/$metadata#Microsoft.WindowsAzure.Search.Core.Models.V2026_11_01_Preview.Agents.AgentRetrievalResponse",
+ "response": [
+  {
+   "content": [
+    {
+     "type": "text",
+     "text": "The available result identifies the companies and their latest fiscal-year dates, but it does **not include the corresponding total-revenue figures**. Therefore, I can\u2019t reliably determine which company reported the highest or lowest total revenue from the retrieved information. [ref_id:0]"
+    }
+   ]
+  }
+ ],
+ "activity": [
+  {
+   "type": "modelQueryPlanning",
+   "id": 0,
+   "startedAt": "2026-11-27T12:20:31.7270261Z",
+   "completedAt": "2026-11-27T12:20:32.9380607Z",
+   "inputTokens": 1336,
+   "outputTokens": 89,
+   "elapsedMs": 1210,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "graphSearch",
+   "id": 1,
+   "startedAt": "2026-11-27T12:20:32.9381527Z",
+   "completedAt": "2026-11-27T12:20:35.070058Z",
+   "knowledgeSourceName": "kg31-graph2-ks",
+   "queryTime": "2026-11-27T12:20:35.0699022Z",
+   "count": 11,
+   "elapsedMs": 2131,
+   "graphSearchArguments": {
+    "naturalLanguageQuery": "Across all eight companies in the dataset, compare the total revenue reported for each company's latest fiscal year. Return the company names, latest fiscal year, and total revenue, and identify the highest and lowest.",
+    "graphIndexName": "kg31-graph2-ks-graph-index",
+    "outcome": "Success",
+    "attempts": 1,
+    "inputTokens": 13542,
+    "outputTokens": 191,
+    "modelElapsedMs": 1962,
+    "modelName": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "modelAnswerSynthesis",
+   "id": 2,
+   "startedAt": "2026-11-27T12:20:35.0710134Z",
+   "completedAt": "2026-11-27T12:20:37.4831693Z",
+   "inputTokens": 1785,
+   "outputTokens": 218,
+   "elapsedMs": 2411,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "agenticReasoning",
+   "id": 3,
+   "startedAt": "2026-11-27T12:20:37.4834668Z",
+   "completedAt": "2026-11-27T12:20:37.4834668Z",
+   "reasoningTokens": 0,
+   "retrievalReasoningEffort": {
+    "kind": "low"
+   },
+   "logicalReasoningEffort": {
+    "kind": "low"
+   }
+  }
+ ],
+ "references": [
+  {
+   "type": "graphSearch",
+   "id": "0",
+   "activitySource": 1,
+   "graphIndexName": "kg31-graph2-ks-graph-index",
+   "sourceData": null
+  }
+ ]
+}

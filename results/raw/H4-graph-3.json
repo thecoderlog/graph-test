@@ -1,0 +1,83 @@
+{
+ "@odata.context": "https://kg31-search.search.windows.net/$metadata#Microsoft.WindowsAzure.Search.Core.Models.V2026_11_01_Preview.Agents.AgentRetrievalResponse",
+ "response": [
+  {
+   "content": [
+    {
+     "type": "text",
+     "text": "The companies named as competitors by **both NVIDIA and Intel** are:\n\n- **Broadcom** [ref_id:0]\n- **Amazon** [ref_id:0]\n- **Microsoft** [ref_id:0]\n- **AMD** [ref_id:0]\n- **Samsung** [ref_id:0]"
+    }
+   ]
+  }
+ ],
+ "activity": [
+  {
+   "type": "modelQueryPlanning",
+   "id": 0,
+   "startedAt": "2026-11-27T13:03:46.332384Z",
+   "completedAt": "2026-11-27T13:03:47.7751331Z",
+   "inputTokens": 1332,
+   "outputTokens": 102,
+   "elapsedMs": 1442,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "graphSearch",
+   "id": 1,
+   "startedAt": "2026-11-27T13:03:47.7752087Z",
+   "completedAt": "2026-11-27T13:03:50.5585562Z",
+   "knowledgeSourceName": "kg31-graph2-ks",
+   "queryTime": "2026-11-27T13:03:50.5584537Z",
+   "count": 5,
+   "elapsedMs": 2783,
+   "graphSearchArguments": {
+    "naturalLanguageQuery": "Among the eight companies in this dataset, identify the companies that are explicitly named as competitors in Nvidia's 10-K and also explicitly named as competitors in Intel's 10-K. Return the intersection, with the competitor statements and company names.",
+    "graphIndexName": "kg31-graph2-ks-graph-index",
+    "outcome": "Success",
+    "attempts": 1,
+    "inputTokens": 13688,
+    "outputTokens": 295,
+    "modelElapsedMs": 2649,
+    "modelName": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "modelAnswerSynthesis",
+   "id": 2,
+   "startedAt": "2026-11-27T13:03:50.5592379Z",
+   "completedAt": "2026-11-27T13:03:51.9609427Z",
+   "inputTokens": 1672,
+   "outputTokens": 119,
+   "elapsedMs": 1401,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "agenticReasoning",
+   "id": 3,
+   "startedAt": "2026-11-27T13:03:51.9613019Z",
+   "completedAt": "2026-11-27T13:03:51.9613019Z",
+   "reasoningTokens": 0,
+   "retrievalReasoningEffort": {
+    "kind": "low"
+   },
+   "logicalReasoningEffort": {
+    "kind": "low"
+   }
+  }
+ ],
+ "references": [
+  {
+   "type": "graphSearch",
+   "id": "0",
+   "activitySource": 1,
+   "graphIndexName": "kg31-graph2-ks-graph-index",
+   "sourceData": null
+  }
+ ]
+}

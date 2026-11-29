@@ -1,0 +1,83 @@
+{
+ "@odata.context": "https://kg31-search.search.windows.net/$metadata#Microsoft.WindowsAzure.Search.Core.Models.V2026_11_01_Preview.Agents.AgentRetrievalResponse",
+ "response": [
+  {
+   "content": [
+    {
+     "type": "text",
+     "text": "The retrieved evidence does not identify the companies that paid no cash dividend. It instead shows that:\n\n- **Meta Platforms, Inc.**\u2014fiscal year ended December 31, 2025\u2014continued to declare cash dividends.[ref_id:0]\n- **Alphabet Inc.**\u2014fiscal year ended December 31, 2025\u2014declared a cash dividend each quarter.[ref_id:0]\n\nTherefore, the available result is insufficient to determine which of the other six companies paid no cash dividend."
+    }
+   ]
+  }
+ ],
+ "activity": [
+  {
+   "type": "modelQueryPlanning",
+   "id": 0,
+   "startedAt": "2026-11-27T13:01:01.6638692Z",
+   "completedAt": "2026-11-27T13:01:03.03842Z",
+   "inputTokens": 1329,
+   "outputTokens": 101,
+   "elapsedMs": 1374,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "graphSearch",
+   "id": 1,
+   "startedAt": "2026-11-27T13:01:03.0384937Z",
+   "completedAt": "2026-11-27T13:01:05.7443323Z",
+   "knowledgeSourceName": "kg31-graph2-ks",
+   "queryTime": "2026-11-27T13:01:05.7442315Z",
+   "count": 2,
+   "elapsedMs": 2705,
+   "graphSearchArguments": {
+    "naturalLanguageQuery": "Across the eight companies in this knowledge base, identify which companies reported paying no cash dividends in their latest fiscal year. Return each company and the latest fiscal year or annual-report evidence stating no cash dividends were paid, or equivalent dividend amount of zero.",
+    "graphIndexName": "kg31-graph2-ks-graph-index",
+    "outcome": "Success",
+    "attempts": 1,
+    "inputTokens": 13611,
+    "outputTokens": 264,
+    "modelElapsedMs": 2559,
+    "modelName": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "modelAnswerSynthesis",
+   "id": 2,
+   "startedAt": "2026-11-27T13:01:05.7449961Z",
+   "completedAt": "2026-11-27T13:01:08.6330104Z",
+   "inputTokens": 1596,
+   "outputTokens": 262,
+   "elapsedMs": 2887,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "agenticReasoning",
+   "id": 3,
+   "startedAt": "2026-11-27T13:01:08.6332205Z",
+   "completedAt": "2026-11-27T13:01:08.6332205Z",
+   "reasoningTokens": 0,
+   "retrievalReasoningEffort": {
+    "kind": "low"
+   },
+   "logicalReasoningEffort": {
+    "kind": "low"
+   }
+  }
+ ],
+ "references": [
+  {
+   "type": "graphSearch",
+   "id": "0",
+   "activitySource": 1,
+   "graphIndexName": "kg31-graph2-ks-graph-index",
+   "sourceData": null
+  }
+ ]
+}

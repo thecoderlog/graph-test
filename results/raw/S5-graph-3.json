@@ -1,0 +1,83 @@
+{
+ "@odata.context": "https://kg31-search.search.windows.net/$metadata#Microsoft.WindowsAzure.Search.Core.Models.V2026_11_01_Preview.Agents.AgentRetrievalResponse",
+ "response": [
+  {
+   "content": [
+    {
+     "type": "text",
+     "text": "The retrieved result does not uniquely identify the company. It lists **Alphabet, AMD, Amazon, Intel, and Meta** as possible matches, but provides no detail tying the \u201cabout 15%\u201d workforce reduction to one specific company. [ref_id:0]"
+    }
+   ]
+  }
+ ],
+ "activity": [
+  {
+   "type": "modelQueryPlanning",
+   "id": 0,
+   "startedAt": "2026-11-27T13:02:13.2108979Z",
+   "completedAt": "2026-11-27T13:02:14.3337316Z",
+   "inputTokens": 1341,
+   "outputTokens": 78,
+   "elapsedMs": 1122,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "graphSearch",
+   "id": 1,
+   "startedAt": "2026-11-27T13:02:14.333819Z",
+   "completedAt": "2026-11-27T13:02:17.9740322Z",
+   "knowledgeSourceName": "kg31-graph2-ks",
+   "queryTime": "2026-11-27T13:02:17.9739307Z",
+   "count": 5,
+   "elapsedMs": 3639,
+   "graphSearchArguments": {
+    "naturalLanguageQuery": "Which company says in its annual report that headcount cuts reduced its core workforce by about 15% by the end of fiscal 2025?",
+    "graphIndexName": "kg31-graph2-ks-graph-index",
+    "outcome": "Success",
+    "attempts": 1,
+    "inputTokens": 13531,
+    "outputTokens": 350,
+    "modelElapsedMs": 3550,
+    "modelName": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "modelAnswerSynthesis",
+   "id": 2,
+   "startedAt": "2026-11-27T13:02:17.9746799Z",
+   "completedAt": "2026-11-27T13:02:20.8074173Z",
+   "inputTokens": 1558,
+   "outputTokens": 293,
+   "elapsedMs": 2832,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "agenticReasoning",
+   "id": 3,
+   "startedAt": "2026-11-27T13:02:20.8077007Z",
+   "completedAt": "2026-11-27T13:02:20.8077007Z",
+   "reasoningTokens": 0,
+   "retrievalReasoningEffort": {
+    "kind": "low"
+   },
+   "logicalReasoningEffort": {
+    "kind": "low"
+   }
+  }
+ ],
+ "references": [
+  {
+   "type": "graphSearch",
+   "id": "0",
+   "activitySource": 1,
+   "graphIndexName": "kg31-graph2-ks-graph-index",
+   "sourceData": null
+  }
+ ]
+}

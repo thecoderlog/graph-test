@@ -1,0 +1,83 @@
+{
+ "@odata.context": "https://kg31-search.search.windows.net/$metadata#Microsoft.WindowsAzure.Search.Core.Models.V2026_11_01_Preview.Agents.AgentRetrievalResponse",
+ "response": [
+  {
+   "content": [
+    {
+     "type": "text",
+     "text": "**Advanced Micro Devices, Inc.** says it does not expect to pay dividends in the near future. [ref_id:0]"
+    }
+   ]
+  }
+ ],
+ "activity": [
+  {
+   "type": "modelQueryPlanning",
+   "id": 0,
+   "startedAt": "2026-11-27T12:21:02.5664152Z",
+   "completedAt": "2026-11-27T12:21:03.9724Z",
+   "inputTokens": 1332,
+   "outputTokens": 93,
+   "elapsedMs": 1405,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "graphSearch",
+   "id": 1,
+   "startedAt": "2026-11-27T12:21:03.972492Z",
+   "completedAt": "2026-11-27T12:21:06.0072527Z",
+   "knowledgeSourceName": "kg31-graph2-ks",
+   "queryTime": "2026-11-27T12:21:06.0071393Z",
+   "count": 1,
+   "elapsedMs": 2034,
+   "graphSearchArguments": {
+    "naturalLanguageQuery": "Among the eight companies in this knowledge source, which companies state that they do not expect to pay dividends in the near future, foreseeable future, or similar wording? Return the company names and the relevant dividend statement.",
+    "graphIndexName": "kg31-graph2-ks-graph-index",
+    "outcome": "Success",
+    "attempts": 1,
+    "inputTokens": 13616,
+    "outputTokens": 188,
+    "modelElapsedMs": 1888,
+    "modelName": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "modelAnswerSynthesis",
+   "id": 2,
+   "startedAt": "2026-11-27T12:21:06.0079327Z",
+   "completedAt": "2026-11-27T12:21:07.3135022Z",
+   "inputTokens": 1539,
+   "outputTokens": 93,
+   "elapsedMs": 1305,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "agenticReasoning",
+   "id": 3,
+   "startedAt": "2026-11-27T12:21:07.3137373Z",
+   "completedAt": "2026-11-27T12:21:07.3137373Z",
+   "reasoningTokens": 0,
+   "retrievalReasoningEffort": {
+    "kind": "low"
+   },
+   "logicalReasoningEffort": {
+    "kind": "low"
+   }
+  }
+ ],
+ "references": [
+  {
+   "type": "graphSearch",
+   "id": "0",
+   "activitySource": 1,
+   "graphIndexName": "kg31-graph2-ks-graph-index",
+   "sourceData": null
+  }
+ ]
+}

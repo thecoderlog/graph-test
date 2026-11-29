@@ -1,0 +1,83 @@
+{
+ "@odata.context": "https://kg31-search.search.windows.net/$metadata#Microsoft.WindowsAzure.Search.Core.Models.V2026_11_01_Preview.Agents.AgentRetrievalResponse",
+ "response": [
+  {
+   "content": [
+    {
+     "type": "text",
+     "text": "The eight-company comparison identifies:\n\n- **Intel Corporation** [ref_id:0]\n- **Advanced Micro Devices, Inc.** [ref_id:0]\n\nThe retrieved result labels the relevant disclosure for both companies as **\u201cSEC,\u201d** but it does not provide the exact wording or details of the unresolved comments. [ref_id:0]"
+    }
+   ]
+  }
+ ],
+ "activity": [
+  {
+   "type": "modelQueryPlanning",
+   "id": 0,
+   "startedAt": "2026-11-27T13:01:36.2428681Z",
+   "completedAt": "2026-11-27T13:01:37.6764303Z",
+   "inputTokens": 1327,
+   "outputTokens": 94,
+   "elapsedMs": 1433,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "graphSearch",
+   "id": 1,
+   "startedAt": "2026-11-27T13:01:37.6765138Z",
+   "completedAt": "2026-11-27T13:01:41.1100633Z",
+   "knowledgeSourceName": "kg31-graph2-ks",
+   "queryTime": "2026-11-27T13:01:41.109961Z",
+   "count": 2,
+   "elapsedMs": 3433,
+   "graphSearchArguments": {
+    "naturalLanguageQuery": "Among the eight companies in this knowledge source, which companies report unresolved comments from the SEC staff in their annual reports? Return each company and the relevant disclosure, and identify companies with no unresolved SEC staff comments if stated.",
+    "graphIndexName": "kg31-graph2-ks-graph-index",
+    "outcome": "Success",
+    "attempts": 1,
+    "inputTokens": 13638,
+    "outputTokens": 314,
+    "modelElapsedMs": 3253,
+    "modelName": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "modelAnswerSynthesis",
+   "id": 2,
+   "startedAt": "2026-11-27T13:01:41.1106986Z",
+   "completedAt": "2026-11-27T13:01:42.8450801Z",
+   "inputTokens": 1547,
+   "outputTokens": 140,
+   "elapsedMs": 1734,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "agenticReasoning",
+   "id": 3,
+   "startedAt": "2026-11-27T13:01:42.8452779Z",
+   "completedAt": "2026-11-27T13:01:42.8452779Z",
+   "reasoningTokens": 0,
+   "retrievalReasoningEffort": {
+    "kind": "low"
+   },
+   "logicalReasoningEffort": {
+    "kind": "low"
+   }
+  }
+ ],
+ "references": [
+  {
+   "type": "graphSearch",
+   "id": "0",
+   "activitySource": 1,
+   "graphIndexName": "kg31-graph2-ks-graph-index",
+   "sourceData": null
+  }
+ ]
+}

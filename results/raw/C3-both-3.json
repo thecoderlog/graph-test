@@ -1,0 +1,83 @@
+{
+ "@odata.context": "https://kg31-search.search.windows.net/$metadata#Microsoft.WindowsAzure.Search.Core.Models.V2026_11_01_Preview.Agents.AgentRetrievalResponse",
+ "response": [
+  {
+   "content": [
+    {
+     "type": "text",
+     "text": "The retrieved data does **not include the year each audit firm was first appointed**, so it is insufficient to determine which company has had the same auditor for the longest.\n\nIt does identify the current auditors as:\n\n- Microsoft \u2014 Deloitte & Touche LLP [ref_id:0]\n- Alphabet \u2014 Ernst & Young LLP [ref_id:0]\n- Amazon \u2014 Ernst & Young LLP [ref_id:0]\n- Apple \u2014 Ernst & Young LLP [ref_id:0]\n- Meta \u2014 Ernst & Young LLP [ref_id:0]\n- Nvidia \u2014 PricewaterhouseCoopers LLP [ref_id:0]\n- AMD \u2014 Ernst & Young LLP [ref_id:0]\n- Intel \u2014 Ernst & Young LLP [ref_id:0]\n\nThe auditor-tenure starting years were not present in the retrieved content, so I cannot substantiate a longest-tenure winner or starting year from the available evidence."
+    }
+   ]
+  }
+ ],
+ "activity": [
+  {
+   "type": "modelQueryPlanning",
+   "id": 0,
+   "startedAt": "2026-11-27T13:07:43.8162733Z",
+   "completedAt": "2026-11-27T13:07:45.3966132Z",
+   "inputTokens": 1461,
+   "outputTokens": 113,
+   "elapsedMs": 1580,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "graphSearch",
+   "id": 1,
+   "startedAt": "2026-11-27T13:07:45.3966893Z",
+   "completedAt": "2026-11-27T13:07:54.3739324Z",
+   "knowledgeSourceName": "kg31-graph2-ks",
+   "queryTime": "2026-11-27T13:07:54.3738293Z",
+   "count": 12,
+   "elapsedMs": 8976,
+   "graphSearchArguments": {
+    "naturalLanguageQuery": "Among Microsoft, Alphabet, Amazon, Apple, Meta, Nvidia, AMD, and Intel, compare the auditor or independent registered public accounting firm named in each company's annual reports and determine which company has retained the same audit firm for the longest; provide the starting year and evidence of tenure.",
+    "graphIndexName": "kg31-graph2-ks-graph-index",
+    "outcome": "Success",
+    "attempts": 2,
+    "inputTokens": 27854,
+    "outputTokens": 991,
+    "modelElapsedMs": 8694,
+    "modelName": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "modelAnswerSynthesis",
+   "id": 2,
+   "startedAt": "2026-11-27T13:07:54.3746977Z",
+   "completedAt": "2026-11-27T13:07:58.3316919Z",
+   "inputTokens": 2092,
+   "outputTokens": 453,
+   "elapsedMs": 3956,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "agenticReasoning",
+   "id": 3,
+   "startedAt": "2026-11-27T13:07:58.3319699Z",
+   "completedAt": "2026-11-27T13:07:58.3319699Z",
+   "reasoningTokens": 0,
+   "retrievalReasoningEffort": {
+    "kind": "low"
+   },
+   "logicalReasoningEffort": {
+    "kind": "low"
+   }
+  }
+ ],
+ "references": [
+  {
+   "type": "graphSearch",
+   "id": "0",
+   "activitySource": 1,
+   "graphIndexName": "kg31-graph2-ks-graph-index",
+   "sourceData": null
+  }
+ ]
+}

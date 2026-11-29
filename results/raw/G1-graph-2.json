@@ -1,0 +1,83 @@
+{
+ "@odata.context": "https://kg31-search.search.windows.net/$metadata#Microsoft.WindowsAzure.Search.Core.Models.V2026_11_01_Preview.Agents.AgentRetrievalResponse",
+ "response": [
+  {
+   "content": [
+    {
+     "type": "text",
+     "text": "None. All eight companies have their common stock listed on Nasdaq:\n\n- Alphabet Inc. \u2014 Nasdaq Global Select Market [ref_id:0]\n- Meta Platforms, Inc. \u2014 Nasdaq Stock Market LLC [ref_id:0]\n- NVIDIA Corporation \u2014 Nasdaq Global Select Market [ref_id:0]\n- Microsoft Corporation \u2014 Nasdaq Stock Market [ref_id:0]\n- Intel Corporation \u2014 Nasdaq Global Select Market [ref_id:0]\n- Advanced Micro Devices, Inc. \u2014 Nasdaq [ref_id:0]\n- Amazon.com, Inc. \u2014 Nasdaq Global Select Market [ref_id:0]\n- Apple Inc. \u2014 Nasdaq Stock Market LLC [ref_id:0]"
+    }
+   ]
+  }
+ ],
+ "activity": [
+  {
+   "type": "modelQueryPlanning",
+   "id": 0,
+   "startedAt": "2026-11-27T12:44:30.7107148Z",
+   "completedAt": "2026-11-27T12:44:31.9700078Z",
+   "inputTokens": 1329,
+   "outputTokens": 86,
+   "elapsedMs": 1259,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "graphSearch",
+   "id": 1,
+   "startedAt": "2026-11-27T12:44:31.970084Z",
+   "completedAt": "2026-11-27T12:44:36.2784742Z",
+   "knowledgeSourceName": "kg31-graph2-ks",
+   "queryTime": "2026-11-27T12:44:36.2783699Z",
+   "count": 24,
+   "elapsedMs": 4308,
+   "graphSearchArguments": {
+    "naturalLanguageQuery": "Identify the eight companies covered in this dataset and, for each company, state the exchange on which its common stock is listed. Then identify which companies do not have their common stock listed on Nasdaq.",
+    "graphIndexName": "kg31-graph2-ks-graph-index",
+    "outcome": "Success",
+    "attempts": 1,
+    "inputTokens": 13541,
+    "outputTokens": 462,
+    "modelElapsedMs": 4161,
+    "modelName": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "modelAnswerSynthesis",
+   "id": 2,
+   "startedAt": "2026-11-27T12:44:36.2792662Z",
+   "completedAt": "2026-11-27T12:44:38.124001Z",
+   "inputTokens": 2203,
+   "outputTokens": 222,
+   "elapsedMs": 1844,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "agenticReasoning",
+   "id": 3,
+   "startedAt": "2026-11-27T12:44:38.124335Z",
+   "completedAt": "2026-11-27T12:44:38.124335Z",
+   "reasoningTokens": 0,
+   "retrievalReasoningEffort": {
+    "kind": "low"
+   },
+   "logicalReasoningEffort": {
+    "kind": "low"
+   }
+  }
+ ],
+ "references": [
+  {
+   "type": "graphSearch",
+   "id": "0",
+   "activitySource": 1,
+   "graphIndexName": "kg31-graph2-ks-graph-index",
+   "sourceData": null
+  }
+ ]
+}

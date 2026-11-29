@@ -1,0 +1,75 @@
+{
+ "@odata.context": "https://kg31-search.search.windows.net/$metadata#Microsoft.WindowsAzure.Search.Core.Models.V2026_11_01_Preview.Agents.AgentRetrievalResponse",
+ "response": [
+  {
+   "content": [
+    {
+     "type": "text",
+     "text": "I couldn\u2019t identify which of the eight companies reported unresolved SEC staff comments from the available results."
+    }
+   ]
+  }
+ ],
+ "activity": [
+  {
+   "type": "modelQueryPlanning",
+   "id": 0,
+   "startedAt": "2026-11-27T12:42:00.8930358Z",
+   "completedAt": "2026-11-27T12:42:02.169559Z",
+   "inputTokens": 1327,
+   "outputTokens": 94,
+   "elapsedMs": 1276,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "graphSearch",
+   "id": 1,
+   "startedAt": "2026-11-27T12:42:02.1696435Z",
+   "completedAt": "2026-11-27T12:42:10.8803243Z",
+   "knowledgeSourceName": "kg31-graph2-ks",
+   "queryTime": "2026-11-27T12:42:10.8802166Z",
+   "count": 0,
+   "elapsedMs": 8710,
+   "graphSearchArguments": {
+    "naturalLanguageQuery": "Among the eight companies in this dataset, which companies report unresolved comments from the SEC staff in their annual reports? Return each company and the relevant disclosure, and identify companies that report no unresolved SEC staff comments if stated.",
+    "graphIndexName": "kg31-graph2-ks-graph-index",
+    "outcome": "EmptyResults",
+    "attempts": 2,
+    "inputTokens": 27799,
+    "outputTokens": 1026,
+    "modelElapsedMs": 8445,
+    "modelName": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "modelAnswerSynthesis",
+   "id": 2,
+   "startedAt": "2026-11-27T12:42:10.8809234Z",
+   "completedAt": "2026-11-27T12:42:12.3166128Z",
+   "inputTokens": 1417,
+   "outputTokens": 88,
+   "elapsedMs": 1435,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "agenticReasoning",
+   "id": 3,
+   "startedAt": "2026-11-27T12:42:12.3167066Z",
+   "completedAt": "2026-11-27T12:42:12.3167066Z",
+   "reasoningTokens": 0,
+   "retrievalReasoningEffort": {
+    "kind": "low"
+   },
+   "logicalReasoningEffort": {
+    "kind": "low"
+   }
+  }
+ ],
+ "references": []
+}

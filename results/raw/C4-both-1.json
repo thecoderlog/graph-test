@@ -1,0 +1,83 @@
+{
+ "@odata.context": "https://kg31-search.search.windows.net/$metadata#Microsoft.WindowsAzure.Search.Core.Models.V2026_11_01_Preview.Agents.AgentRetrievalResponse",
+ "response": [
+  {
+   "content": [
+    {
+     "type": "text",
+     "text": "The available result lists the eight companies and their reporting dates but does **not** provide the number of common shares outstanding for any of them. [ref_id:0] Therefore, I can\u2019t determine which company had the most shares or estimate the amount from the retrieved information."
+    }
+   ]
+  }
+ ],
+ "activity": [
+  {
+   "type": "modelQueryPlanning",
+   "id": 0,
+   "startedAt": "2026-11-27T12:27:56.465065Z",
+   "completedAt": "2026-11-27T12:27:57.7661936Z",
+   "inputTokens": 1442,
+   "outputTokens": 101,
+   "elapsedMs": 1300,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "graphSearch",
+   "id": 1,
+   "startedAt": "2026-11-27T12:27:57.7662788Z",
+   "completedAt": "2026-11-27T12:28:00.1452387Z",
+   "knowledgeSourceName": "kg31-graph2-ks",
+   "queryTime": "2026-11-27T12:28:00.1450953Z",
+   "count": 11,
+   "elapsedMs": 2378,
+   "graphSearchArguments": {
+    "naturalLanguageQuery": "Among the eight companies in the annual-report corpus, compare the reported number of shares of common stock outstanding for each company, identify which company has the highest number, and give the approximate number of shares. Specify the relevant reporting date for each figure if available.",
+    "graphIndexName": "kg31-graph2-ks-graph-index",
+    "outcome": "Success",
+    "attempts": 1,
+    "inputTokens": 13625,
+    "outputTokens": 212,
+    "modelElapsedMs": 2214,
+    "modelName": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "modelAnswerSynthesis",
+   "id": 2,
+   "startedAt": "2026-11-27T12:28:00.1461885Z",
+   "completedAt": "2026-11-27T12:28:02.0019265Z",
+   "inputTokens": 1890,
+   "outputTokens": 158,
+   "elapsedMs": 1855,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "agenticReasoning",
+   "id": 3,
+   "startedAt": "2026-11-27T12:28:02.002163Z",
+   "completedAt": "2026-11-27T12:28:02.002163Z",
+   "reasoningTokens": 0,
+   "retrievalReasoningEffort": {
+    "kind": "low"
+   },
+   "logicalReasoningEffort": {
+    "kind": "low"
+   }
+  }
+ ],
+ "references": [
+  {
+   "type": "graphSearch",
+   "id": "0",
+   "activitySource": 1,
+   "graphIndexName": "kg31-graph2-ks-graph-index",
+   "sourceData": null
+  }
+ ]
+}

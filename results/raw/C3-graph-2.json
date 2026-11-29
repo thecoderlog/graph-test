@@ -1,0 +1,83 @@
+{
+ "@odata.context": "https://kg31-search.search.windows.net/$metadata#Microsoft.WindowsAzure.Search.Core.Models.V2026_11_01_Preview.Agents.AgentRetrievalResponse",
+ "response": [
+  {
+   "content": [
+    {
+     "type": "text",
+     "text": "The retrieved data is insufficient to determine this. It identifies audit firms for seven of the eight companies, but does not provide the year each firm began serving, and AMD is not included in the result.[ref_id:0]\n\nTherefore, I cannot reliably identify which company has had the same audit firm the longest or state the start year from the available information."
+    }
+   ]
+  }
+ ],
+ "activity": [
+  {
+   "type": "modelQueryPlanning",
+   "id": 0,
+   "startedAt": "2026-11-27T12:40:45.4247743Z",
+   "completedAt": "2026-11-27T12:40:46.8942941Z",
+   "inputTokens": 1352,
+   "outputTokens": 126,
+   "elapsedMs": 1469,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "graphSearch",
+   "id": 1,
+   "startedAt": "2026-11-27T12:40:46.8943818Z",
+   "completedAt": "2026-11-27T12:40:54.5030155Z",
+   "knowledgeSourceName": "kg31-graph2-ks",
+   "queryTime": "2026-11-27T12:40:54.5028201Z",
+   "count": 9,
+   "elapsedMs": 7608,
+   "graphSearchArguments": {
+    "naturalLanguageQuery": "Among Microsoft, Alphabet, Amazon, Apple, Meta, Nvidia, AMD, and Intel, identify each company's independent registered public accounting firm and the earliest year (or stated duration) that firm has continuously served as auditor. Compare all eight and determine which company has had the same audit firm for the longest, including the firm and start year.",
+    "graphIndexName": "kg31-graph2-ks-graph-index",
+    "outcome": "Success",
+    "attempts": 2,
+    "inputTokens": 27811,
+    "outputTokens": 806,
+    "modelElapsedMs": 7344,
+    "modelName": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "modelAnswerSynthesis",
+   "id": 2,
+   "startedAt": "2026-11-27T12:40:54.5040623Z",
+   "completedAt": "2026-11-27T12:40:56.4819035Z",
+   "inputTokens": 1764,
+   "outputTokens": 178,
+   "elapsedMs": 1977,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "agenticReasoning",
+   "id": 3,
+   "startedAt": "2026-11-27T12:40:56.4821482Z",
+   "completedAt": "2026-11-27T12:40:56.4821482Z",
+   "reasoningTokens": 0,
+   "retrievalReasoningEffort": {
+    "kind": "low"
+   },
+   "logicalReasoningEffort": {
+    "kind": "low"
+   }
+  }
+ ],
+ "references": [
+  {
+   "type": "graphSearch",
+   "id": "0",
+   "activitySource": 1,
+   "graphIndexName": "kg31-graph2-ks-graph-index",
+   "sourceData": null
+  }
+ ]
+}

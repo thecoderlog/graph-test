@@ -1,0 +1,83 @@
+{
+ "@odata.context": "https://kg31-search.search.windows.net/$metadata#Microsoft.WindowsAzure.Search.Core.Models.V2026_11_01_Preview.Agents.AgentRetrievalResponse",
+ "response": [
+  {
+   "content": [
+    {
+     "type": "text",
+     "text": "The two companies whose principal executive offices are **not in California** are:\n\n- **Amazon.com, Inc.** \u2014 Seattle, Washington. [ref_id:0]\n- **Microsoft Corporation** \u2014 Redmond, Washington. [ref_id:0]"
+    }
+   ]
+  }
+ ],
+ "activity": [
+  {
+   "type": "modelQueryPlanning",
+   "id": 0,
+   "startedAt": "2026-11-27T12:22:44.4056251Z",
+   "completedAt": "2026-11-27T12:22:45.7922977Z",
+   "inputTokens": 1336,
+   "outputTokens": 96,
+   "elapsedMs": 1386,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "graphSearch",
+   "id": 1,
+   "startedAt": "2026-11-27T12:22:45.7923738Z",
+   "completedAt": "2026-11-27T12:22:49.0482848Z",
+   "knowledgeSourceName": "kg31-graph2-ks",
+   "queryTime": "2026-11-27T12:22:49.048183Z",
+   "count": 11,
+   "elapsedMs": 3255,
+   "graphSearchArguments": {
+    "naturalLanguageQuery": "Among the eight companies covered by this knowledge source, identify each company's principal executive office location and determine which companies do not have their principal executive offices in California. Return all eight company names, their office locations, and highlight the non-California ones.",
+    "graphIndexName": "kg31-graph2-ks-graph-index",
+    "outcome": "Success",
+    "attempts": 1,
+    "inputTokens": 13636,
+    "outputTokens": 351,
+    "modelElapsedMs": 3097,
+    "modelName": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "modelAnswerSynthesis",
+   "id": 2,
+   "startedAt": "2026-11-27T12:22:49.0490187Z",
+   "completedAt": "2026-11-27T12:22:51.3111287Z",
+   "inputTokens": 1816,
+   "outputTokens": 180,
+   "elapsedMs": 2261,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "agenticReasoning",
+   "id": 3,
+   "startedAt": "2026-11-27T12:22:51.3113694Z",
+   "completedAt": "2026-11-27T12:22:51.3113694Z",
+   "reasoningTokens": 0,
+   "retrievalReasoningEffort": {
+    "kind": "low"
+   },
+   "logicalReasoningEffort": {
+    "kind": "low"
+   }
+  }
+ ],
+ "references": [
+  {
+   "type": "graphSearch",
+   "id": "0",
+   "activitySource": 1,
+   "graphIndexName": "kg31-graph2-ks-graph-index",
+   "sourceData": null
+  }
+ ]
+}

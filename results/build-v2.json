@@ -1,0 +1,45 @@
+{
+ "rag2": {
+  "start_utc": "2026-11-27T11:33:01Z",
+  "end_utc": "2026-11-27T11:38:06Z",
+  "wall_seconds": 300,
+  "sync": {
+   "startTime": "2026-11-27T11:33:38.827Z",
+   "endTime": "2026-11-27T11:37:54.18Z",
+   "itemsUpdatesProcessed": 8,
+   "itemsUpdatesFailed": 0,
+   "itemsSkipped": 0,
+   "errors": []
+  },
+  "errors": 0,
+  "graphStatistics": null,
+  "createdResources": {
+   "datasource": "kg31-rag2-ks-datasource",
+   "indexer": "kg31-rag2-ks-indexer",
+   "skillset": "kg31-rag2-ks-skillset",
+   "index": "kg31-rag2-ks-index"
+  }
+ },
+ "graph2": {
+  "start_utc": "2026-11-27T11:38:06Z",
+  "end_utc": "2026-11-27T12:13:07Z",
+  "wall_seconds": 2100,
+  "sync": {
+   "startTime": "2026-11-27T11:38:22.076Z",
+   "endTime": "2026-11-27T12:13:02.611Z",
+   "itemsUpdatesProcessed": 8,
+   "itemsUpdatesFailed": 0,
+   "itemsSkipped": 0,
+   "errors": []
+  },
+  "errors": 0,
+  "graphStatistics": null,
+  "createdResources": {
+   "datasource": "kg31-graph2-ks-datasource",
+   "indexer": "kg31-graph2-ks-indexer",
+   "skillset": "kg31-graph2-ks-skillset",
+   "index": "kg31-graph2-ks-index",
+   "graphIndex": "kg31-graph2-ks-graph-index"
+  }
+ }
+}

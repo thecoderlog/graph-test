@@ -1,0 +1,83 @@
+{
+ "@odata.context": "https://kg31-search.search.windows.net/$metadata#Microsoft.WindowsAzure.Search.Core.Models.V2026_11_01_Preview.Agents.AgentRetrievalResponse",
+ "response": [
+  {
+   "content": [
+    {
+     "type": "text",
+     "text": "I couldn\u2019t determine this from the retrieved material: it lists the companies and fiscal year-end dates but does not provide their commercial-paper balances."
+    }
+   ]
+  }
+ ],
+ "activity": [
+  {
+   "type": "modelQueryPlanning",
+   "id": 0,
+   "startedAt": "2026-11-27T13:02:58.0727933Z",
+   "completedAt": "2026-11-27T13:02:59.3532812Z",
+   "inputTokens": 1352,
+   "outputTokens": 88,
+   "elapsedMs": 1280,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "graphSearch",
+   "id": 1,
+   "startedAt": "2026-11-27T13:02:59.3533544Z",
+   "completedAt": "2026-11-27T13:03:02.8484033Z",
+   "knowledgeSourceName": "kg31-graph2-ks",
+   "queryTime": "2026-11-27T13:03:02.8483012Z",
+   "count": 11,
+   "elapsedMs": 3494,
+   "graphSearchArguments": {
+    "naturalLanguageQuery": "Among the eight companies in this knowledge source, identify which company had commercial paper outstanding at its fiscal year end, and state the amount outstanding. Compare the commercial paper outstanding balances at each company's fiscal year end.",
+    "graphIndexName": "kg31-graph2-ks-graph-index",
+    "outcome": "Success",
+    "attempts": 1,
+    "inputTokens": 13615,
+    "outputTokens": 366,
+    "modelElapsedMs": 3352,
+    "modelName": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "modelAnswerSynthesis",
+   "id": 2,
+   "startedAt": "2026-11-27T13:03:02.8491061Z",
+   "completedAt": "2026-11-27T13:03:07.5091032Z",
+   "inputTokens": 1802,
+   "outputTokens": 545,
+   "elapsedMs": 4659,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "agenticReasoning",
+   "id": 3,
+   "startedAt": "2026-11-27T13:03:07.5093358Z",
+   "completedAt": "2026-11-27T13:03:07.5093358Z",
+   "reasoningTokens": 0,
+   "retrievalReasoningEffort": {
+    "kind": "low"
+   },
+   "logicalReasoningEffort": {
+    "kind": "low"
+   }
+  }
+ ],
+ "references": [
+  {
+   "type": "graphSearch",
+   "id": "0",
+   "activitySource": 1,
+   "graphIndexName": "kg31-graph2-ks-graph-index",
+   "sourceData": null
+  }
+ ]
+}

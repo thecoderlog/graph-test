@@ -1,0 +1,83 @@
+{
+ "@odata.context": "https://kg31-search.search.windows.net/$metadata#Microsoft.WindowsAzure.Search.Core.Models.V2026_11_01_Preview.Agents.AgentRetrievalResponse",
+ "response": [
+  {
+   "content": [
+    {
+     "type": "text",
+     "text": "The companies named as competitors by **both NVIDIA and Intel** are:\n\n- **Broadcom**\n- **Amazon**\n- **Microsoft**\n- **AMD**\n- **Samsung** [ref_id:0]\n\nThe retrieved result identifies these five companies as the intersection, but does not include the underlying filing excerpts or citation chunk IDs."
+    }
+   ]
+  }
+ ],
+ "activity": [
+  {
+   "type": "modelQueryPlanning",
+   "id": 0,
+   "startedAt": "2026-11-27T12:44:02.2456613Z",
+   "completedAt": "2026-11-27T12:44:03.6371496Z",
+   "inputTokens": 1332,
+   "outputTokens": 102,
+   "elapsedMs": 1391,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "graphSearch",
+   "id": 1,
+   "startedAt": "2026-11-27T12:44:03.6372326Z",
+   "completedAt": "2026-11-27T12:44:06.291087Z",
+   "knowledgeSourceName": "kg31-graph2-ks",
+   "queryTime": "2026-11-27T12:44:06.2909288Z",
+   "count": 5,
+   "elapsedMs": 2653,
+   "graphSearchArguments": {
+    "naturalLanguageQuery": "Among the eight companies in this dataset, identify which companies are explicitly named as competitors in Nvidia's 10-K and also explicitly named as competitors in Intel's 10-K. Return the intersection, with supporting excerpts or citations from both filings.",
+    "graphIndexName": "kg31-graph2-ks-graph-index",
+    "outcome": "Success",
+    "attempts": 1,
+    "inputTokens": 13688,
+    "outputTokens": 307,
+    "modelElapsedMs": 2504,
+    "modelName": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "modelAnswerSynthesis",
+   "id": 2,
+   "startedAt": "2026-11-27T12:44:06.2920348Z",
+   "completedAt": "2026-11-27T12:44:08.2429933Z",
+   "inputTokens": 1750,
+   "outputTokens": 128,
+   "elapsedMs": 1950,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "agenticReasoning",
+   "id": 3,
+   "startedAt": "2026-11-27T12:44:08.2432229Z",
+   "completedAt": "2026-11-27T12:44:08.2432229Z",
+   "reasoningTokens": 0,
+   "retrievalReasoningEffort": {
+    "kind": "low"
+   },
+   "logicalReasoningEffort": {
+    "kind": "low"
+   }
+  }
+ ],
+ "references": [
+  {
+   "type": "graphSearch",
+   "id": "0",
+   "activitySource": 1,
+   "graphIndexName": "kg31-graph2-ks-graph-index",
+   "sourceData": null
+  }
+ ]
+}

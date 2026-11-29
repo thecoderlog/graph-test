@@ -1,0 +1,5 @@
+docs/raw/
+docs/text/
+docs/tagged/
+out/
+__pycache__/

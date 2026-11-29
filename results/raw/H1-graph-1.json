@@ -1,0 +1,83 @@
+{
+ "@odata.context": "https://kg31-search.search.windows.net/$metadata#Microsoft.WindowsAzure.Search.Core.Models.V2026_11_01_Preview.Agents.AgentRetrievalResponse",
+ "response": [
+  {
+   "content": [
+    {
+     "type": "text",
+     "text": "The overlapping chip foundry identified for both **NVIDIA** and **AMD** is **Samsung Electronics Co., Ltd.** [ref_id:0]"
+    }
+   ]
+  }
+ ],
+ "activity": [
+  {
+   "type": "modelQueryPlanning",
+   "id": 0,
+   "startedAt": "2026-11-27T12:23:09.5437714Z",
+   "completedAt": "2026-11-27T12:23:10.6730325Z",
+   "inputTokens": 1331,
+   "outputTokens": 82,
+   "elapsedMs": 1129,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "graphSearch",
+   "id": 1,
+   "startedAt": "2026-11-27T12:23:10.6731086Z",
+   "completedAt": "2026-11-27T12:23:13.3347708Z",
+   "knowledgeSourceName": "kg31-graph2-ks",
+   "queryTime": "2026-11-27T12:23:13.3346594Z",
+   "count": 1,
+   "elapsedMs": 2661,
+   "graphSearchArguments": {
+    "naturalLanguageQuery": "Find the chip foundries/manufacturing foundries that both NVIDIA and AMD say they use to make their products, and return the overlapping foundry names with supporting statements from each company's 10-K.",
+    "graphIndexName": "kg31-graph2-ks-graph-index",
+    "outcome": "Success",
+    "attempts": 1,
+    "inputTokens": 13542,
+    "outputTokens": 278,
+    "modelElapsedMs": 2511,
+    "modelName": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "modelAnswerSynthesis",
+   "id": 2,
+   "startedAt": "2026-11-27T12:23:13.3354384Z",
+   "completedAt": "2026-11-27T12:23:14.8709866Z",
+   "inputTokens": 1552,
+   "outputTokens": 131,
+   "elapsedMs": 1535,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "agenticReasoning",
+   "id": 3,
+   "startedAt": "2026-11-27T12:23:14.871207Z",
+   "completedAt": "2026-11-27T12:23:14.871207Z",
+   "reasoningTokens": 0,
+   "retrievalReasoningEffort": {
+    "kind": "low"
+   },
+   "logicalReasoningEffort": {
+    "kind": "low"
+   }
+  }
+ ],
+ "references": [
+  {
+   "type": "graphSearch",
+   "id": "0",
+   "activitySource": 1,
+   "graphIndexName": "kg31-graph2-ks-graph-index",
+   "sourceData": null
+  }
+ ]
+}

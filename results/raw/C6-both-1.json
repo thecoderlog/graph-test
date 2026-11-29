@@ -1,0 +1,83 @@
+{
+ "@odata.context": "https://kg31-search.search.windows.net/$metadata#Microsoft.WindowsAzure.Search.Core.Models.V2026_11_01_Preview.Agents.AgentRetrievalResponse",
+ "response": [
+  {
+   "content": [
+    {
+     "type": "text",
+     "text": "**Apple Inc.** spent the most on buying back its own shares: **$85.8 billion** in its fiscal year ended **September 26, 2026**. [ref_id:0]\n\nThis is distinct from announced repurchase authorizations\u2014for example, Intel\u2019s reported **$110 billion** and Apple\u2019s **$100 billion** figures refer to programs or authorizations, not necessarily shares actually repurchased. [ref_id:0]"
+    }
+   ]
+  }
+ ],
+ "activity": [
+  {
+   "type": "modelQueryPlanning",
+   "id": 0,
+   "startedAt": "2026-11-27T12:28:10.5149078Z",
+   "completedAt": "2026-11-27T12:28:12.0926503Z",
+   "inputTokens": 1447,
+   "outputTokens": 123,
+   "elapsedMs": 1577,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "graphSearch",
+   "id": 1,
+   "startedAt": "2026-11-27T12:28:12.0927254Z",
+   "completedAt": "2026-11-27T12:28:15.2271639Z",
+   "knowledgeSourceName": "kg31-graph2-ks",
+   "queryTime": "2026-11-27T12:28:15.2270594Z",
+   "count": 31,
+   "elapsedMs": 3134,
+   "graphSearchArguments": {
+    "naturalLanguageQuery": "Across all eight companies in the annual-report corpus, identify each company's latest fiscal-year spending on repurchases/buybacks of its own common shares, compare the amounts, and rank them from highest to lowest. Return company, fiscal year, and amount, using the exact reported metric (cash paid for share repurchases or repurchase value).",
+    "graphIndexName": "kg31-graph2-ks-graph-index",
+    "outcome": "Success",
+    "attempts": 1,
+    "inputTokens": 13569,
+    "outputTokens": 304,
+    "modelElapsedMs": 2988,
+    "modelName": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "modelAnswerSynthesis",
+   "id": 2,
+   "startedAt": "2026-11-27T12:28:15.2281128Z",
+   "completedAt": "2026-11-27T12:28:18.3666132Z",
+   "inputTokens": 2635,
+   "outputTokens": 350,
+   "elapsedMs": 3138,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "agenticReasoning",
+   "id": 3,
+   "startedAt": "2026-11-27T12:28:18.366942Z",
+   "completedAt": "2026-11-27T12:28:18.366942Z",
+   "reasoningTokens": 0,
+   "retrievalReasoningEffort": {
+    "kind": "low"
+   },
+   "logicalReasoningEffort": {
+    "kind": "low"
+   }
+  }
+ ],
+ "references": [
+  {
+   "type": "graphSearch",
+   "id": "0",
+   "activitySource": 1,
+   "graphIndexName": "kg31-graph2-ks-graph-index",
+   "sourceData": null
+  }
+ ]
+}

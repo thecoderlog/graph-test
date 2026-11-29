@@ -1,0 +1,84 @@
+{
+ "query": "MATCH (c:`Company`)-[:`usesFoundry`]->(f:`Company`) RETURN c.name AS company, f.name AS foundry LIMIT 40",
+ "graphIndex": "kg31-graph2-ks-graph-index",
+ "http": 200,
+ "response": {
+  "@odata.context": "https://kg31-search.search.windows.net/indexes('kg31-graph2-ks-graph-index')/$metadata#Collection(Microsoft.Azure.Search.V2026_11_01_Preview.GraphQueryRow)",
+  "@odata.count": 16,
+  "@search.graphStats": {
+   "executionMode": "execute",
+   "queryCount": 1,
+   "documentsFetched": 26,
+   "isEstimated": false,
+   "totalMs": 6,
+   "searchMs": 6,
+   "planningMs": 0
+  },
+  "value": [
+   {
+    "company": "Advanced Micro Devices, Inc. (AMD)",
+    "foundry": "United Microelectronics Corporation (UMC)"
+   },
+   {
+    "company": "Advanced Micro Devices, Inc.",
+    "foundry": "TSMC"
+   },
+   {
+    "company": "Intel Corporation",
+    "foundry": "third-party foundries"
+   },
+   {
+    "company": "Advanced Micro Devices, Inc.",
+    "foundry": "Samsung Electronics Co., Ltd."
+   },
+   {
+    "company": "Advanced Micro Devices, Inc.",
+    "foundry": "GF"
+   },
+   {
+    "company": "Advanced Micro Devices, Inc.",
+    "foundry": "UMC"
+   },
+   {
+    "company": "Advanced Micro Devices, Inc. (AMD)",
+    "foundry": "Taiwan Semiconductor Manufacturing Company Limited (TSMC)"
+   },
+   {
+    "company": "Intel Corporation",
+    "foundry": "TSMC"
+   },
+   {
+    "company": "NVIDIA Corporation",
+    "foundry": "Samsung Electronics Co., Ltd."
+   },
+   {
+    "company": "Advanced Micro Devices, Inc.",
+    "foundry": "GLOBALFOUNDRIES Inc. (GF)"
+   },
+   {
+    "company": "Advanced Micro Devices, Inc. (AMD)",
+    "foundry": "Samsung Electronics Co., Ltd."
+   },
+   {
+    "company": "Advanced Micro Devices, Inc.",
+    "foundry": "United Microelectronics Corporation (UMC)"
+   },
+   {
+    "company": "NVIDIA Corporation",
+    "foundry": "Taiwan Semiconductor Manufacturing Company Limited"
+   },
+   {
+    "company": "Advanced Micro Devices, Inc.",
+    "foundry": "Taiwan Semiconductor Manufacturing Company Limited (TSMC)"
+   },
+   {
+    "company": "Advanced Micro Devices, Inc. (AMD)",
+    "foundry": "GLOBALFOUNDRIES Inc. (GF)"
+   },
+   {
+    "company": "Advanced Micro Devices, Inc. (AMD)",
+    "foundry": "TSMC"
+   }
+  ]
+ }
+}

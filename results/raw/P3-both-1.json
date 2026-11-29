@@ -1,0 +1,83 @@
+{
+ "@odata.context": "https://kg31-search.search.windows.net/$metadata#Microsoft.WindowsAzure.Search.Core.Models.V2026_11_01_Preview.Agents.AgentRetrievalResponse",
+ "response": [
+  {
+   "content": [
+    {
+     "type": "text",
+     "text": "The majority are audited by **Ernst & Young (EY)**. The companies that are not are:\n\n- **Microsoft Corporation** \u2014 audited by **Deloitte & Touche LLP**. [ref_id:0]\n- **NVIDIA Corporation** \u2014 audited by **PricewaterhouseCoopers LLP**. [ref_id:0]"
+    }
+   ]
+  }
+ ],
+ "activity": [
+  {
+   "type": "modelQueryPlanning",
+   "id": 0,
+   "startedAt": "2026-11-27T12:29:57.749991Z",
+   "completedAt": "2026-11-27T12:29:59.1529109Z",
+   "inputTokens": 1446,
+   "outputTokens": 89,
+   "elapsedMs": 1402,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "graphSearch",
+   "id": 1,
+   "startedAt": "2026-11-27T12:29:59.15298Z",
+   "completedAt": "2026-11-27T12:30:01.2770262Z",
+   "knowledgeSourceName": "kg31-graph2-ks",
+   "queryTime": "2026-11-27T12:30:01.2768439Z",
+   "count": 10,
+   "elapsedMs": 2123,
+   "graphSearchArguments": {
+    "naturalLanguageQuery": "Across the eight companies in this annual-report dataset, list each company and its independent registered public accounting firm (auditor), then identify the accounting firm shared by most companies and the companies that are not audited by that firm.",
+    "graphIndexName": "kg31-graph2-ks-graph-index",
+    "outcome": "Success",
+    "attempts": 1,
+    "inputTokens": 13606,
+    "outputTokens": 164,
+    "modelElapsedMs": 2051,
+    "modelName": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "modelAnswerSynthesis",
+   "id": 2,
+   "startedAt": "2026-11-27T12:30:01.2777403Z",
+   "completedAt": "2026-11-27T12:30:03.358274Z",
+   "inputTokens": 1832,
+   "outputTokens": 190,
+   "elapsedMs": 2080,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "agenticReasoning",
+   "id": 3,
+   "startedAt": "2026-11-27T12:30:03.3585017Z",
+   "completedAt": "2026-11-27T12:30:03.3585017Z",
+   "reasoningTokens": 0,
+   "retrievalReasoningEffort": {
+    "kind": "low"
+   },
+   "logicalReasoningEffort": {
+    "kind": "low"
+   }
+  }
+ ],
+ "references": [
+  {
+   "type": "graphSearch",
+   "id": "0",
+   "activitySource": 1,
+   "graphIndexName": "kg31-graph2-ks-graph-index",
+   "sourceData": null
+  }
+ ]
+}

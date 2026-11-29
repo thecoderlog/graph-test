@@ -1,0 +1,83 @@
+{
+ "@odata.context": "https://kg31-search.search.windows.net/$metadata#Microsoft.WindowsAzure.Search.Core.Models.V2026_11_01_Preview.Agents.AgentRetrievalResponse",
+ "response": [
+  {
+   "content": [
+    {
+     "type": "text",
+     "text": "I couldn\u2019t determine the country from the retrieved material; it only lists general risks such as geopolitical tensions, political instability, and terrorism."
+    }
+   ]
+  }
+ ],
+ "activity": [
+  {
+   "type": "modelQueryPlanning",
+   "id": 0,
+   "startedAt": "2026-11-27T12:24:09.9223158Z",
+   "completedAt": "2026-11-27T12:24:11.3364346Z",
+   "inputTokens": 1337,
+   "outputTokens": 83,
+   "elapsedMs": 1413,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "graphSearch",
+   "id": 1,
+   "startedAt": "2026-11-27T12:24:11.3365178Z",
+   "completedAt": "2026-11-27T12:24:14.9007963Z",
+   "knowledgeSourceName": "kg31-graph2-ks",
+   "queryTime": "2026-11-27T12:24:14.9006194Z",
+   "count": 21,
+   "elapsedMs": 3563,
+   "graphSearchArguments": {
+    "naturalLanguageQuery": "Find the country that both NVIDIA and Intel identify as a location where a war or armed conflict nearby could disrupt their own operations in that country. Return the relevant statements and country.",
+    "graphIndexName": "kg31-graph2-ks-graph-index",
+    "outcome": "Success",
+    "attempts": 1,
+    "inputTokens": 13537,
+    "outputTokens": 294,
+    "modelElapsedMs": 2998,
+    "modelName": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "modelAnswerSynthesis",
+   "id": 2,
+   "startedAt": "2026-11-27T12:24:14.9018871Z",
+   "completedAt": "2026-11-27T12:24:16.7089288Z",
+   "inputTokens": 1735,
+   "outputTokens": 111,
+   "elapsedMs": 1806,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "agenticReasoning",
+   "id": 3,
+   "startedAt": "2026-11-27T12:24:16.7091843Z",
+   "completedAt": "2026-11-27T12:24:16.7091843Z",
+   "reasoningTokens": 0,
+   "retrievalReasoningEffort": {
+    "kind": "low"
+   },
+   "logicalReasoningEffort": {
+    "kind": "low"
+   }
+  }
+ ],
+ "references": [
+  {
+   "type": "graphSearch",
+   "id": "0",
+   "activitySource": 1,
+   "graphIndexName": "kg31-graph2-ks-graph-index",
+   "sourceData": null
+  }
+ ]
+}

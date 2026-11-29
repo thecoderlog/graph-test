@@ -1,0 +1,248 @@
+{
+ "query": "MATCH (c:`Company`)-[:`hasSegment`]->(s:`Segment`) RETURN c.name AS company, s.name AS segment LIMIT 60",
+ "graphIndex": "kg31-graph2-ks-graph-index",
+ "http": 200,
+ "response": {
+  "@odata.context": "https://kg31-search.search.windows.net/indexes('kg31-graph2-ks-graph-index')/$metadata#Collection(Microsoft.Azure.Search.V2026_11_01_Preview.GraphQueryRow)",
+  "@odata.count": 57,
+  "@search.graphStats": {
+   "executionMode": "execute",
+   "queryCount": 1,
+   "documentsFetched": 299,
+   "isEstimated": false,
+   "totalMs": 25,
+   "searchMs": 25,
+   "planningMs": 0
+  },
+  "value": [
+   {
+    "company": "Advanced Micro Devices, Inc. (AMD)",
+    "segment": "Data Center"
+   },
+   {
+    "company": "Amazon.com, Inc.",
+    "segment": "International"
+   },
+   {
+    "company": "Apple Inc.",
+    "segment": "Greater China"
+   },
+   {
+    "company": "Intel Corporation",
+    "segment": "Intel Foundry"
+   },
+   {
+    "company": "Intel Corporation",
+    "segment": "Total Intel Products"
+   },
+   {
+    "company": "Intel Corporation",
+    "segment": "all other"
+   },
+   {
+    "company": "Meta Platforms, Inc.",
+    "segment": "Reality Labs (RL)"
+   },
+   {
+    "company": "Alphabet Inc.",
+    "segment": "Google Cloud"
+   },
+   {
+    "company": "Amazon.com, Inc.",
+    "segment": "North America"
+   },
+   {
+    "company": "Amazon.com, Inc.",
+    "segment": "AWS"
+   },
+   {
+    "company": "Advanced Micro Devices, Inc. (AMD)",
+    "segment": "Client and Gaming"
+   },
+   {
+    "company": "Advanced Micro Devices, Inc.",
+    "segment": "Client"
+   },
+   {
+    "company": "Microsoft Corporation",
+    "segment": "Intelligent Cloud"
+   },
+   {
+    "company": "NVIDIA Corporation",
+    "segment": "Compute & Networking"
+   },
+   {
+    "company": "NVIDIA Corporation",
+    "segment": "Data Center"
+   },
+   {
+    "company": "NVIDIA Corporation",
+    "segment": "Professional Visualization"
+   },
+   {
+    "company": "Microsoft Corporation",
+    "segment": "More Personal Computing"
+   },
+   {
+    "company": "Alphabet Inc.",
+    "segment": "Other Bets"
+   },
+   {
+    "company": "Alphabet Inc.",
+    "segment": "Google Services"
+   },
+   {
+    "company": "Advanced Micro Devices, Inc. (AMD)",
+    "segment": "Embedded"
+   },
+   {
+    "company": "Advanced Micro Devices, Inc.",
+    "segment": "Data Center"
+   },
+   {
+    "company": "Apple Inc.",
+    "segment": "Americas"
+   },
+   {
+    "company": "Apple Inc.",
+    "segment": "Japan"
+   },
+   {
+    "company": "Apple Inc.",
+    "segment": "Rest of Asia Pacific"
+   },
+   {
+    "company": "Intel Corporation",
+    "segment": "CCG"
+   },
+   {
+    "company": "Meta Platforms, Inc.",
+    "segment": "Family of Apps (FoA)"
+   },
+   {
+    "company": "Meta Platforms, Inc.",
+    "segment": "Reality Labs"
+   },
+   {
+    "company": "Meta Platforms, Inc.",
+    "segment": "RL"
+   },
+   {
+    "company": "Intel Corporation",
+    "segment": "DCAI"
+   },
+   {
+    "company": "NVIDIA Corporation",
+    "segment": "Automotive"
+   },
+   {
+    "company": "NVIDIA Corporation",
+    "segment": "Graphics"
+   },
+   {
+    "company": "Advanced Micro Devices, Inc. (AMD)",
+    "segment": "Embedded segment"
+   },
+   {
+    "company": "Advanced Micro Devices, Inc.",
+    "segment": "Embedded Segment"
+   },
+   {
+    "company": "Intel Corporation",
+    "segment": "Total Consolidated"
+   },
+   {
+    "company": "Advanced Micro Devices, Inc.",
+    "segment": "Embedded"
+   },
+   {
+    "company": "Meta Platforms, Inc.",
+    "segment": "FoA"
+   },
+   {
+    "company": "Meta Platforms, Inc.",
+    "segment": "Family of Apps"
+   },
+   {
+    "company": "Apple Inc.",
+    "segment": "Europe"
+   },
+   {
+    "company": "Intel Corporation",
+    "segment": "Data Center and AI (DCAI)"
+   },
+   {
+    "company": "Intel Corporation",
+    "segment": "Other"
+   },
+   {
+    "company": "Intel Corporation",
+    "segment": "Altera"
+   },
+   {
+    "company": "Microsoft Corporation",
+    "segment": "Productivity and Business Processes"
+   },
+   {
+    "company": "Intel Corporation",
+    "segment": "IMS"
+   },
+   {
+    "company": "Intel Corporation",
+    "segment": "Corporate Unallocated"
+   },
+   {
+    "company": "Amazon.com, Inc.",
+    "segment": "Amazon Web Services"
+   },
+   {
+    "company": "Advanced Micro Devices, Inc. (AMD)",
+    "segment": "Data Center segment"
+   },
+   {
+    "company": "Intel Corporation",
+    "segment": "Client Computing Group (CCG)"
+   },
+   {
+    "company": "Advanced Micro Devices, Inc.",
+    "segment": "Gaming"
+   },
+   {
+    "company": "Intel Corporation",
+    "segment": "Mobileye"
+   },
+   {
+    "company": "Intel Corporation",
+    "segment": "Intel Products"
+   },
+   {
+    "company": "NVIDIA Corporation",
+    "segment": "Compute & Networking segment"
+   },
+   {
+    "company": "NVIDIA Corporation",
+    "segment": "Gaming"
+   },
+   {
+    "company": "Alphabet Inc.",
+    "segment": "Google Services total"
+   },
+   {
+    "company": "Advanced Micro Devices, Inc. (AMD)",
+    "segment": "Client and Gaming segment"
+   },
+   {
+    "company": "Advanced Micro Devices, Inc.",
+    "segment": "Client and Gaming"
+   },
+   {
+    "company": "Alphabet Inc.",
+    "segment": "Alphabet-level activities"
+   },
+   {
+    "company": "Intel Corporation",
+    "segment": "Intersegment Eliminations"
+   }
+  ]
+ }
+}

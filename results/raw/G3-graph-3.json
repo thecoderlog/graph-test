@@ -1,0 +1,83 @@
+{
+ "@odata.context": "https://kg31-search.search.windows.net/$metadata#Microsoft.WindowsAzure.Search.Core.Models.V2026_11_01_Preview.Agents.AgentRetrievalResponse",
+ "response": [
+  {
+   "content": [
+    {
+     "type": "text",
+     "text": "The retrieved result identifies **Advanced Micro Devices, Inc. (AMD)** and **Intel Corporation** as mentioning \u201cTSMC.\u201d [ref_id:0]\n\nHowever, it does **not identify the eight-company report roster**, so I cannot reliably name the remaining six companies that never mention TSMC. The result contains many company/entity names beyond the eight reports and provides no supporting evidence for the \u201cnever mentioned\u201d classifications. [ref_id:0]"
+    }
+   ]
+  }
+ ],
+ "activity": [
+  {
+   "type": "modelQueryPlanning",
+   "id": 0,
+   "startedAt": "2026-11-27T13:04:46.3578222Z",
+   "completedAt": "2026-11-27T13:04:47.975217Z",
+   "inputTokens": 1336,
+   "outputTokens": 107,
+   "elapsedMs": 1617,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "graphSearch",
+   "id": 1,
+   "startedAt": "2026-11-27T13:04:47.9752919Z",
+   "completedAt": "2026-11-27T13:04:58.0204479Z",
+   "knowledgeSourceName": "kg31-graph2-ks",
+   "queryTime": "2026-11-27T13:04:58.0203434Z",
+   "count": 142,
+   "elapsedMs": 10044,
+   "graphSearchArguments": {
+    "naturalLanguageQuery": "Among the eight companies represented in this knowledge source, identify every company whose annual report never mentions TSMC, Taiwan Semiconductor Manufacturing Company, or Taiwan Semiconductor Manufacturing Co. Return all eight companies and whether each has a mention, with supporting evidence.",
+    "graphIndexName": "kg31-graph2-ks-graph-index",
+    "outcome": "Success",
+    "attempts": 2,
+    "inputTokens": 27864,
+    "outputTokens": 1228,
+    "modelElapsedMs": 9634,
+    "modelName": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "modelAnswerSynthesis",
+   "id": 2,
+   "startedAt": "2026-11-27T13:04:58.021833Z",
+   "completedAt": "2026-11-27T13:05:02.1617556Z",
+   "inputTokens": 4890,
+   "outputTokens": 487,
+   "elapsedMs": 4139,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "agenticReasoning",
+   "id": 3,
+   "startedAt": "2026-11-27T13:05:02.1623991Z",
+   "completedAt": "2026-11-27T13:05:02.1623991Z",
+   "reasoningTokens": 0,
+   "retrievalReasoningEffort": {
+    "kind": "low"
+   },
+   "logicalReasoningEffort": {
+    "kind": "low"
+   }
+  }
+ ],
+ "references": [
+  {
+   "type": "graphSearch",
+   "id": "0",
+   "activitySource": 1,
+   "graphIndexName": "kg31-graph2-ks-graph-index",
+   "sourceData": null
+  }
+ ]
+}

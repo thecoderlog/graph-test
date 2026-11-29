@@ -1,0 +1,83 @@
+{
+ "@odata.context": "https://kg31-search.search.windows.net/$metadata#Microsoft.WindowsAzure.Search.Core.Models.V2026_11_01_Preview.Agents.AgentRetrievalResponse",
+ "response": [
+  {
+   "content": [
+    {
+     "type": "text",
+     "text": "The retrieved data does not include revenue amounts, so the highest- and lowest-revenue companies cannot be determined reliably. It identifies these eight companies: Alphabet, AMD, Amazon, Apple, Intel, Meta, Microsoft, and NVIDIA, but provides only fiscal-year dates\u2014not total revenue figures. [ref_id:0]"
+    }
+   ]
+  }
+ ],
+ "activity": [
+  {
+   "type": "modelQueryPlanning",
+   "id": 0,
+   "startedAt": "2026-11-27T13:00:47.3337076Z",
+   "completedAt": "2026-11-27T13:00:48.8803783Z",
+   "inputTokens": 1336,
+   "outputTokens": 122,
+   "elapsedMs": 1546,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "graphSearch",
+   "id": 1,
+   "startedAt": "2026-11-27T13:00:48.8804508Z",
+   "completedAt": "2026-11-27T13:00:51.3120549Z",
+   "knowledgeSourceName": "kg31-graph2-ks",
+   "queryTime": "2026-11-27T13:00:51.3119511Z",
+   "count": 11,
+   "elapsedMs": 2431,
+   "graphSearchArguments": {
+    "naturalLanguageQuery": "Among the eight companies covered by these annual reports, compare each company's total revenue (or total revenues/net revenues if that is the filing's terminology) in its latest fiscal year, and identify the company with the highest and the company with the lowest reported amount. Return all eight companies, fiscal year, and revenue amounts so the ranking can be verified.",
+    "graphIndexName": "kg31-graph2-ks-graph-index",
+    "outcome": "Success",
+    "attempts": 1,
+    "inputTokens": 13643,
+    "outputTokens": 213,
+    "modelElapsedMs": 2301,
+    "modelName": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "modelAnswerSynthesis",
+   "id": 2,
+   "startedAt": "2026-11-27T13:00:51.3127555Z",
+   "completedAt": "2026-11-27T13:00:53.4458057Z",
+   "inputTokens": 1802,
+   "outputTokens": 188,
+   "elapsedMs": 2132,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "agenticReasoning",
+   "id": 3,
+   "startedAt": "2026-11-27T13:00:53.4460471Z",
+   "completedAt": "2026-11-27T13:00:53.4460471Z",
+   "reasoningTokens": 0,
+   "retrievalReasoningEffort": {
+    "kind": "low"
+   },
+   "logicalReasoningEffort": {
+    "kind": "low"
+   }
+  }
+ ],
+ "references": [
+  {
+   "type": "graphSearch",
+   "id": "0",
+   "activitySource": 1,
+   "graphIndexName": "kg31-graph2-ks-graph-index",
+   "sourceData": null
+  }
+ ]
+}

@@ -1,0 +1,83 @@
+{
+ "@odata.context": "https://kg31-search.search.windows.net/$metadata#Microsoft.WindowsAzure.Search.Core.Models.V2026_11_01_Preview.Agents.AgentRetrievalResponse",
+ "response": [
+  {
+   "content": [
+    {
+     "type": "text",
+     "text": "The retrieved result identifies **Meta Platforms, Inc.** as a company with reported share-repurchase activity for the relevant period, but it does not provide the exact number of shares or explicitly state that the amount was zero. [ref_id:0]\n\nNo other companies were identified in the available result."
+    }
+   ]
+  }
+ ],
+ "activity": [
+  {
+   "type": "modelQueryPlanning",
+   "id": 0,
+   "startedAt": "2026-11-27T12:42:13.2465819Z",
+   "completedAt": "2026-11-27T12:42:14.5054627Z",
+   "inputTokens": 1335,
+   "outputTokens": 112,
+   "elapsedMs": 1258,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "graphSearch",
+   "id": 1,
+   "startedAt": "2026-11-27T12:42:14.5055408Z",
+   "completedAt": "2026-11-27T12:42:17.375908Z",
+   "knowledgeSourceName": "kg31-graph2-ks",
+   "queryTime": "2026-11-27T12:42:17.3758044Z",
+   "count": 1,
+   "elapsedMs": 2870,
+   "graphSearchArguments": {
+    "naturalLanguageQuery": "Across the eight companies in this knowledge source, identify which companies reported repurchasing no shares at all during the last three months of their fiscal year. Return each company and the reported share repurchase activity for the final three fiscal months, using the exact fiscal period and amounts where available.",
+    "graphIndexName": "kg31-graph2-ks-graph-index",
+    "outcome": "Success",
+    "attempts": 1,
+    "inputTokens": 13619,
+    "outputTokens": 273,
+    "modelElapsedMs": 2760,
+    "modelName": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "modelAnswerSynthesis",
+   "id": 2,
+   "startedAt": "2026-11-27T12:42:17.3765427Z",
+   "completedAt": "2026-11-27T12:42:19.5371307Z",
+   "inputTokens": 1562,
+   "outputTokens": 162,
+   "elapsedMs": 2160,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "agenticReasoning",
+   "id": 3,
+   "startedAt": "2026-11-27T12:42:19.5373447Z",
+   "completedAt": "2026-11-27T12:42:19.5373447Z",
+   "reasoningTokens": 0,
+   "retrievalReasoningEffort": {
+    "kind": "low"
+   },
+   "logicalReasoningEffort": {
+    "kind": "low"
+   }
+  }
+ ],
+ "references": [
+  {
+   "type": "graphSearch",
+   "id": "0",
+   "activitySource": 1,
+   "graphIndexName": "kg31-graph2-ks-graph-index",
+   "sourceData": null
+  }
+ ]
+}

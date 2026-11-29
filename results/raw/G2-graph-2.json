@@ -1,0 +1,83 @@
+{
+ "@odata.context": "https://kg31-search.search.windows.net/$metadata#Microsoft.WindowsAzure.Search.Core.Models.V2026_11_01_Preview.Agents.AgentRetrievalResponse",
+ "response": [
+  {
+   "content": [
+    {
+     "type": "text",
+     "text": "The retrieved comparison indicates that **all three\u2014NVIDIA, AMD, and Intel\u2014never mention GlobalFoundries** in their respective 10-K filings. [ref_id:0]"
+    }
+   ]
+  }
+ ],
+ "activity": [
+  {
+   "type": "modelQueryPlanning",
+   "id": 0,
+   "startedAt": "2026-11-27T12:44:39.0323556Z",
+   "completedAt": "2026-11-27T12:44:40.4915308Z",
+   "inputTokens": 1336,
+   "outputTokens": 79,
+   "elapsedMs": 1458,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "graphSearch",
+   "id": 1,
+   "startedAt": "2026-11-27T12:44:40.4916108Z",
+   "completedAt": "2026-11-27T12:44:50.2226738Z",
+   "knowledgeSourceName": "kg31-graph2-ks",
+   "queryTime": "2026-11-27T12:44:50.2224939Z",
+   "count": 3,
+   "elapsedMs": 9730,
+   "graphSearchArguments": {
+    "naturalLanguageQuery": "Among Nvidia, AMD, and Intel, which company never mentions GlobalFoundries in its 10-K annual report? Compare whether each company's filing mentions GlobalFoundries.",
+    "graphIndexName": "kg31-graph2-ks-graph-index",
+    "outcome": "Success",
+    "attempts": 1,
+    "inputTokens": 13607,
+    "outputTokens": 1286,
+    "modelElapsedMs": 8765,
+    "modelName": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "modelAnswerSynthesis",
+   "id": 2,
+   "startedAt": "2026-11-27T12:44:50.2235849Z",
+   "completedAt": "2026-11-27T12:44:51.6693019Z",
+   "inputTokens": 1562,
+   "outputTokens": 115,
+   "elapsedMs": 1445,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "agenticReasoning",
+   "id": 3,
+   "startedAt": "2026-11-27T12:44:51.6695163Z",
+   "completedAt": "2026-11-27T12:44:51.6695163Z",
+   "reasoningTokens": 0,
+   "retrievalReasoningEffort": {
+    "kind": "low"
+   },
+   "logicalReasoningEffort": {
+    "kind": "low"
+   }
+  }
+ ],
+ "references": [
+  {
+   "type": "graphSearch",
+   "id": "0",
+   "activitySource": 1,
+   "graphIndexName": "kg31-graph2-ks-graph-index",
+   "sourceData": null
+  }
+ ]
+}

@@ -1,0 +1,58 @@
+[
+ {
+  "file": "alphabet-10k-2025-12-31.txt",
+  "header": "[Source: Alphabet Inc. 10-K for fiscal year ended December 31, 2025]",
+  "chars_before": 350349,
+  "chars_after": 379987,
+  "headers": 429
+ },
+ {
+  "file": "amazon-10k-2025-12-31.txt",
+  "header": "[Source: Amazon.com, Inc. 10-K for fiscal year ended December 31, 2025]",
+  "chars_before": 288150,
+  "chars_after": 314053,
+  "headers": 359
+ },
+ {
+  "file": "amd-10k-2025-12-27.txt",
+  "header": "[Source: Advanced Micro Devices, Inc. (AMD) 10-K for fiscal year ended December 27, 2025]",
+  "chars_before": 396493,
+  "chars_after": 440881,
+  "headers": 492
+ },
+ {
+  "file": "apple-10k-2026-09-26.txt",
+  "header": "[Source: Apple Inc. 10-K for fiscal year ended September 26, 2026]",
+  "chars_before": 237038,
+  "chars_after": 256524,
+  "headers": 290
+ },
+ {
+  "file": "intel-10k-2025-12-27.txt",
+  "header": "[Source: Intel Corporation 10-K for fiscal year ended December 27, 2025]",
+  "chars_before": 524172,
+  "chars_after": 572195,
+  "headers": 656
+ },
+ {
+  "file": "meta-10k-2025-12-31.txt",
+  "header": "[Source: Meta Platforms, Inc. 10-K for fiscal year ended December 31, 2025]",
+  "chars_before": 521516,
+  "chars_after": 570792,
+  "headers": 646
+ },
+ {
+  "file": "microsoft-10k-2026-06-30.txt",
+  "header": "[Source: Microsoft Corporation 10-K for fiscal year ended June 30, 2026]",
+  "chars_before": 349296,
+  "chars_after": 380377,
+  "headers": 425
+ },
+ {
+  "file": "nvidia-10k-2026-01-25.txt",
+  "header": "[Source: NVIDIA Corporation 10-K for fiscal year ended January 25, 2026]",
+  "chars_before": 345060,
+  "chars_after": 376594,
+  "headers": 431
+ }
+]

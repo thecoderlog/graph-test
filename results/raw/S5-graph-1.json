@@ -1,0 +1,75 @@
+{
+ "@odata.context": "https://kg31-search.search.windows.net/$metadata#Microsoft.WindowsAzure.Search.Core.Models.V2026_11_01_Preview.Agents.AgentRetrievalResponse",
+ "response": [
+  {
+   "content": [
+    {
+     "type": "text",
+     "text": "I couldn\u2019t identify the company from the available search results."
+    }
+   ]
+  }
+ ],
+ "activity": [
+  {
+   "type": "modelQueryPlanning",
+   "id": 0,
+   "startedAt": "2026-11-27T12:22:09.098223Z",
+   "completedAt": "2026-11-27T12:22:10.3368323Z",
+   "inputTokens": 1341,
+   "outputTokens": 87,
+   "elapsedMs": 1238,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "graphSearch",
+   "id": 1,
+   "startedAt": "2026-11-27T12:22:10.3369162Z",
+   "completedAt": "2026-11-27T12:22:17.3489047Z",
+   "knowledgeSourceName": "kg31-graph2-ks",
+   "queryTime": "2026-11-27T12:22:17.3487977Z",
+   "count": 0,
+   "elapsedMs": 7011,
+   "graphSearchArguments": {
+    "naturalLanguageQuery": "Which company says in its annual report that headcount cuts reduced its core workforce by about 15% by the end of fiscal 2025? Find the company and quote the relevant disclosure.",
+    "graphIndexName": "kg31-graph2-ks-graph-index",
+    "outcome": "EmptyResults",
+    "attempts": 2,
+    "inputTokens": 27602,
+    "outputTokens": 738,
+    "modelElapsedMs": 6791,
+    "modelName": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "modelAnswerSynthesis",
+   "id": 2,
+   "startedAt": "2026-11-27T12:22:17.3495167Z",
+   "completedAt": "2026-11-27T12:22:18.7117025Z",
+   "inputTokens": 1426,
+   "outputTokens": 78,
+   "elapsedMs": 1361,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "agenticReasoning",
+   "id": 3,
+   "startedAt": "2026-11-27T12:22:18.7117942Z",
+   "completedAt": "2026-11-27T12:22:18.7117942Z",
+   "reasoningTokens": 0,
+   "retrievalReasoningEffort": {
+    "kind": "low"
+   },
+   "logicalReasoningEffort": {
+    "kind": "low"
+   }
+  }
+ ],
+ "references": []
+}

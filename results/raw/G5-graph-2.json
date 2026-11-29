@@ -1,0 +1,83 @@
+{
+ "@odata.context": "https://kg31-search.search.windows.net/$metadata#Microsoft.WindowsAzure.Search.Core.Models.V2026_11_01_Preview.Agents.AgentRetrievalResponse",
+ "response": [
+  {
+   "content": [
+    {
+     "type": "text",
+     "text": "The five companies whose annual reports never mention Microsoft by name are:\n\n- **Alphabet Inc.** [ref_id:0]\n- **Amazon.com, Inc.** [ref_id:0]\n- **Apple Inc.** [ref_id:0]\n- **Micron Technology, Inc.** [ref_id:0]\n- **Meta Platforms, Inc.** [ref_id:0]\n\nThe other three companies\u2014**Advanced Micro Devices, Inc., NVIDIA Corporation, and Intel Corporation**\u2014do mention Microsoft. [ref_id:0]"
+    }
+   ]
+  }
+ ],
+ "activity": [
+  {
+   "type": "modelQueryPlanning",
+   "id": 0,
+   "startedAt": "2026-11-27T12:45:21.2059638Z",
+   "completedAt": "2026-11-27T12:45:22.4843272Z",
+   "inputTokens": 1329,
+   "outputTokens": 85,
+   "elapsedMs": 1278,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "graphSearch",
+   "id": 1,
+   "startedAt": "2026-11-27T12:45:22.4844102Z",
+   "completedAt": "2026-11-27T12:45:29.6587082Z",
+   "knowledgeSourceName": "kg31-graph2-ks",
+   "queryTime": "2026-11-27T12:45:29.6586034Z",
+   "count": 142,
+   "elapsedMs": 7173,
+   "graphSearchArguments": {
+    "naturalLanguageQuery": "Across the eight companies represented in this knowledge source, identify which companies' annual reports never mention Microsoft by name. Return all eight companies and whether Microsoft is mentioned, with evidence or report text for each.",
+    "graphIndexName": "kg31-graph2-ks-graph-index",
+    "outcome": "Success",
+    "attempts": 1,
+    "inputTokens": 13615,
+    "outputTokens": 727,
+    "modelElapsedMs": 6677,
+    "modelName": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "modelAnswerSynthesis",
+   "id": 2,
+   "startedAt": "2026-11-27T12:45:29.66012Z",
+   "completedAt": "2026-11-27T12:45:32.9140937Z",
+   "inputTokens": 4685,
+   "outputTokens": 393,
+   "elapsedMs": 3253,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "agenticReasoning",
+   "id": 3,
+   "startedAt": "2026-11-27T12:45:32.9147844Z",
+   "completedAt": "2026-11-27T12:45:32.9147844Z",
+   "reasoningTokens": 0,
+   "retrievalReasoningEffort": {
+    "kind": "low"
+   },
+   "logicalReasoningEffort": {
+    "kind": "low"
+   }
+  }
+ ],
+ "references": [
+  {
+   "type": "graphSearch",
+   "id": "0",
+   "activitySource": 1,
+   "graphIndexName": "kg31-graph2-ks-graph-index",
+   "sourceData": null
+  }
+ ]
+}

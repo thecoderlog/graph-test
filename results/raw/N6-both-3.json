@@ -1,0 +1,83 @@
+{
+ "@odata.context": "https://kg31-search.search.windows.net/$metadata#Microsoft.WindowsAzure.Search.Core.Models.V2026_11_01_Preview.Agents.AgentRetrievalResponse",
+ "response": [
+  {
+   "content": [
+    {
+     "type": "text",
+     "text": "The retrieved material does not provide the monthly share-repurchase figures for the final three fiscal months, so I cannot reliably determine which companies bought back no shares during that period."
+    }
+   ]
+  }
+ ],
+ "activity": [
+  {
+   "type": "modelQueryPlanning",
+   "id": 0,
+   "startedAt": "2026-11-27T13:09:20.2329833Z",
+   "completedAt": "2026-11-27T13:09:21.7787972Z",
+   "inputTokens": 1444,
+   "outputTokens": 109,
+   "elapsedMs": 1545,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "graphSearch",
+   "id": 1,
+   "startedAt": "2026-11-27T13:09:21.7788718Z",
+   "completedAt": "2026-11-27T13:09:24.3896109Z",
+   "knowledgeSourceName": "kg31-graph2-ks",
+   "queryTime": "2026-11-27T13:09:24.3895088Z",
+   "count": 21,
+   "elapsedMs": 2610,
+   "graphSearchArguments": {
+    "naturalLanguageQuery": "Across all eight companies in the annual-report corpus, identify which companies repurchased zero shares during each of the last three months of their fiscal year (i.e., no shares bought back at all in the final three fiscal months). Return company names and the relevant monthly share repurchase figures.",
+    "graphIndexName": "kg31-graph2-ks-graph-index",
+    "outcome": "Success",
+    "attempts": 1,
+    "inputTokens": 13559,
+    "outputTokens": 259,
+    "modelElapsedMs": 2502,
+    "modelName": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "modelAnswerSynthesis",
+   "id": 2,
+   "startedAt": "2026-11-27T13:09:24.3903578Z",
+   "completedAt": "2026-11-27T13:09:26.0974143Z",
+   "inputTokens": 2114,
+   "outputTokens": 131,
+   "elapsedMs": 1706,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "agenticReasoning",
+   "id": 3,
+   "startedAt": "2026-11-27T13:09:26.097706Z",
+   "completedAt": "2026-11-27T13:09:26.097706Z",
+   "reasoningTokens": 0,
+   "retrievalReasoningEffort": {
+    "kind": "low"
+   },
+   "logicalReasoningEffort": {
+    "kind": "low"
+   }
+  }
+ ],
+ "references": [
+  {
+   "type": "graphSearch",
+   "id": "0",
+   "activitySource": 1,
+   "graphIndexName": "kg31-graph2-ks-graph-index",
+   "sourceData": null
+  }
+ ]
+}

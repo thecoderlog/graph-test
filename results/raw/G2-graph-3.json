@@ -1,0 +1,83 @@
+{
+ "@odata.context": "https://kg31-search.search.windows.net/$metadata#Microsoft.WindowsAzure.Search.Core.Models.V2026_11_01_Preview.Agents.AgentRetrievalResponse",
+ "response": [
+  {
+   "content": [
+    {
+     "type": "text",
+     "text": "The retrieved results indicate that **all three\u2014NVIDIA, AMD, and Intel\u2014never mention GlobalFoundries** in the analyzed filings: NVIDIA [ref_id:0], Advanced Micro Devices (AMD) [ref_id:0], and Intel [ref_id:0]."
+    }
+   ]
+  }
+ ],
+ "activity": [
+  {
+   "type": "modelQueryPlanning",
+   "id": 0,
+   "startedAt": "2026-11-27T13:04:33.5669096Z",
+   "completedAt": "2026-11-27T13:04:34.793284Z",
+   "inputTokens": 1336,
+   "outputTokens": 82,
+   "elapsedMs": 1226,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "graphSearch",
+   "id": 1,
+   "startedAt": "2026-11-27T13:04:34.7933561Z",
+   "completedAt": "2026-11-27T13:04:43.637017Z",
+   "knowledgeSourceName": "kg31-graph2-ks",
+   "queryTime": "2026-11-27T13:04:43.6368829Z",
+   "count": 4,
+   "elapsedMs": 8843,
+   "graphSearchArguments": {
+    "naturalLanguageQuery": "Across the Nvidia, AMD, and Intel annual reports, which company never mentions GlobalFoundries? Compare whether each company's filing mentions GlobalFoundries, and identify the one with no mention.",
+    "graphIndexName": "kg31-graph2-ks-graph-index",
+    "outcome": "Success",
+    "attempts": 1,
+    "inputTokens": 13611,
+    "outputTokens": 1175,
+    "modelElapsedMs": 8198,
+    "modelName": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "modelAnswerSynthesis",
+   "id": 2,
+   "startedAt": "2026-11-27T13:04:43.6378462Z",
+   "completedAt": "2026-11-27T13:04:45.4323748Z",
+   "inputTokens": 1593,
+   "outputTokens": 145,
+   "elapsedMs": 1794,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "agenticReasoning",
+   "id": 3,
+   "startedAt": "2026-11-27T13:04:45.432579Z",
+   "completedAt": "2026-11-27T13:04:45.432579Z",
+   "reasoningTokens": 0,
+   "retrievalReasoningEffort": {
+    "kind": "low"
+   },
+   "logicalReasoningEffort": {
+    "kind": "low"
+   }
+  }
+ ],
+ "references": [
+  {
+   "type": "graphSearch",
+   "id": "0",
+   "activitySource": 1,
+   "graphIndexName": "kg31-graph2-ks-graph-index",
+   "sourceData": null
+  }
+ ]
+}

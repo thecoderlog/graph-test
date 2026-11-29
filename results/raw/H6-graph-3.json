@@ -1,0 +1,83 @@
+{
+ "@odata.context": "https://kg31-search.search.windows.net/$metadata#Microsoft.WindowsAzure.Search.Core.Models.V2026_11_01_Preview.Agents.AgentRetrievalResponse",
+ "response": [
+  {
+   "content": [
+    {
+     "type": "text",
+     "text": "The country is **Israel**. [ref_id:0]"
+    }
+   ]
+  }
+ ],
+ "activity": [
+  {
+   "type": "modelQueryPlanning",
+   "id": 0,
+   "startedAt": "2026-11-27T13:04:16.1726219Z",
+   "completedAt": "2026-11-27T13:04:17.5841472Z",
+   "inputTokens": 1337,
+   "outputTokens": 86,
+   "elapsedMs": 1411,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "graphSearch",
+   "id": 1,
+   "startedAt": "2026-11-27T13:04:17.5842216Z",
+   "completedAt": "2026-11-27T13:04:23.0395306Z",
+   "knowledgeSourceName": "kg31-graph2-ks",
+   "queryTime": "2026-11-27T13:04:23.039425Z",
+   "count": 2,
+   "elapsedMs": 5454,
+   "graphSearchArguments": {
+    "naturalLanguageQuery": "Find the country that both NVIDIA and Intel identify as a location where a war or armed conflict nearby could disrupt their own operations, facilities, supply chain, or business operations there. Return the relevant passages and country.",
+    "graphIndexName": "kg31-graph2-ks-graph-index",
+    "outcome": "Success",
+    "attempts": 1,
+    "inputTokens": 13544,
+    "outputTokens": 601,
+    "modelElapsedMs": 5308,
+    "modelName": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "modelAnswerSynthesis",
+   "id": 2,
+   "startedAt": "2026-11-27T13:04:23.0401888Z",
+   "completedAt": "2026-11-27T13:04:24.724633Z",
+   "inputTokens": 1528,
+   "outputTokens": 131,
+   "elapsedMs": 1684,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "agenticReasoning",
+   "id": 3,
+   "startedAt": "2026-11-27T13:04:24.7248365Z",
+   "completedAt": "2026-11-27T13:04:24.7248365Z",
+   "reasoningTokens": 0,
+   "retrievalReasoningEffort": {
+    "kind": "low"
+   },
+   "logicalReasoningEffort": {
+    "kind": "low"
+   }
+  }
+ ],
+ "references": [
+  {
+   "type": "graphSearch",
+   "id": "0",
+   "activitySource": 1,
+   "graphIndexName": "kg31-graph2-ks-graph-index",
+   "sourceData": null
+  }
+ ]
+}

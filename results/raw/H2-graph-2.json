@@ -1,0 +1,83 @@
+{
+ "@odata.context": "https://kg31-search.search.windows.net/$metadata#Microsoft.WindowsAzure.Search.Core.Models.V2026_11_01_Preview.Agents.AgentRetrievalResponse",
+ "response": [
+  {
+   "content": [
+    {
+     "type": "text",
+     "text": "Santa Clara is home to the principal executive offices of more than one company:\n\n- Advanced Micro Devices, Inc.\n- Intel Corporation [ref_id:0]"
+    }
+   ]
+  }
+ ],
+ "activity": [
+  {
+   "type": "modelQueryPlanning",
+   "id": 0,
+   "startedAt": "2026-11-27T12:43:41.4420624Z",
+   "completedAt": "2026-11-27T12:43:42.7249263Z",
+   "inputTokens": 1338,
+   "outputTokens": 104,
+   "elapsedMs": 1282,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "graphSearch",
+   "id": 1,
+   "startedAt": "2026-11-27T12:43:42.7250083Z",
+   "completedAt": "2026-11-27T12:43:46.7610334Z",
+   "knowledgeSourceName": "kg31-graph2-ks",
+   "queryTime": "2026-11-27T12:43:46.7609323Z",
+   "count": 1,
+   "elapsedMs": 4035,
+   "graphSearchArguments": {
+    "naturalLanguageQuery": "Among the eight companies in this knowledge source, identify cities where more than one company has its principal executive offices, and list each such city with the companies headquartered there. Return the principal executive office city and company names exactly as stated in the filings.",
+    "graphIndexName": "kg31-graph2-ks-graph-index",
+    "outcome": "Success",
+    "attempts": 1,
+    "inputTokens": 13623,
+    "outputTokens": 405,
+    "modelElapsedMs": 3907,
+    "modelName": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "modelAnswerSynthesis",
+   "id": 2,
+   "startedAt": "2026-11-27T12:43:46.7616818Z",
+   "completedAt": "2026-11-27T12:43:48.0418381Z",
+   "inputTokens": 1547,
+   "outputTokens": 63,
+   "elapsedMs": 1279,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "agenticReasoning",
+   "id": 3,
+   "startedAt": "2026-11-27T12:43:48.0420426Z",
+   "completedAt": "2026-11-27T12:43:48.0420426Z",
+   "reasoningTokens": 0,
+   "retrievalReasoningEffort": {
+    "kind": "low"
+   },
+   "logicalReasoningEffort": {
+    "kind": "low"
+   }
+  }
+ ],
+ "references": [
+  {
+   "type": "graphSearch",
+   "id": "0",
+   "activitySource": 1,
+   "graphIndexName": "kg31-graph2-ks-graph-index",
+   "sourceData": null
+  }
+ ]
+}

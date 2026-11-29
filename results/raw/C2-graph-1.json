@@ -1,0 +1,83 @@
+{
+ "@odata.context": "https://kg31-search.search.windows.net/$metadata#Microsoft.WindowsAzure.Search.Core.Models.V2026_11_01_Preview.Agents.AgentRetrievalResponse",
+ "response": [
+  {
+   "content": [
+    {
+     "type": "text",
+     "text": "**Apple Inc.** reports the most reportable segments, with **five**. [ref_id:0] The next-highest count among the eight companies is three. [ref_id:0]"
+    }
+   ]
+  }
+ ],
+ "activity": [
+  {
+   "type": "modelQueryPlanning",
+   "id": 0,
+   "startedAt": "2026-11-27T12:20:07.0687911Z",
+   "completedAt": "2026-11-27T12:20:08.3442945Z",
+   "inputTokens": 1333,
+   "outputTokens": 85,
+   "elapsedMs": 1275,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "graphSearch",
+   "id": 1,
+   "startedAt": "2026-11-27T12:20:08.3443773Z",
+   "completedAt": "2026-11-27T12:20:10.4826796Z",
+   "knowledgeSourceName": "kg31-graph2-ks",
+   "queryTime": "2026-11-27T12:20:10.4825068Z",
+   "count": 13,
+   "elapsedMs": 2137,
+   "graphSearchArguments": {
+    "naturalLanguageQuery": "Across the eight companies in this knowledge source, compare the number of reportable segments each company reports in its annual 10-K, and identify the company with the highest number and that number.",
+    "graphIndexName": "kg31-graph2-ks-graph-index",
+    "outcome": "Success",
+    "attempts": 1,
+    "inputTokens": 13600,
+    "outputTokens": 159,
+    "modelElapsedMs": 2004,
+    "modelName": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "modelAnswerSynthesis",
+   "id": 2,
+   "startedAt": "2026-11-27T12:20:10.4836607Z",
+   "completedAt": "2026-11-27T12:20:12.9295938Z",
+   "inputTokens": 1763,
+   "outputTokens": 151,
+   "elapsedMs": 2445,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "agenticReasoning",
+   "id": 3,
+   "startedAt": "2026-11-27T12:20:12.9298353Z",
+   "completedAt": "2026-11-27T12:20:12.9298353Z",
+   "reasoningTokens": 0,
+   "retrievalReasoningEffort": {
+    "kind": "low"
+   },
+   "logicalReasoningEffort": {
+    "kind": "low"
+   }
+  }
+ ],
+ "references": [
+  {
+   "type": "graphSearch",
+   "id": "0",
+   "activitySource": 1,
+   "graphIndexName": "kg31-graph2-ks-graph-index",
+   "sourceData": null
+  }
+ ]
+}

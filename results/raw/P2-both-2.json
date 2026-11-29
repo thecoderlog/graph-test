@@ -1,0 +1,83 @@
+{
+ "@odata.context": "https://kg31-search.search.windows.net/$metadata#Microsoft.WindowsAzure.Search.Core.Models.V2026_11_01_Preview.Agents.AgentRetrievalResponse",
+ "response": [
+  {
+   "content": [
+    {
+     "type": "text",
+     "text": "The two companies **not incorporated in Delaware** are:\n\n- **Apple Inc. \u2014 California**.[ref_id:0]\n- **Microsoft Corporation \u2014 Washington**.[ref_id:0]\n\nThe other companies in the eight-company set\u2014**NVIDIA, Meta Platforms, Amazon.com, Alphabet, Advanced Micro Devices, and Intel**\u2014are listed as incorporated in Delaware.[ref_id:0]"
+    }
+   ]
+  }
+ ],
+ "activity": [
+  {
+   "type": "modelQueryPlanning",
+   "id": 0,
+   "startedAt": "2026-11-27T12:49:43.3935644Z",
+   "completedAt": "2026-11-27T12:49:44.5645274Z",
+   "inputTokens": 1444,
+   "outputTokens": 79,
+   "elapsedMs": 1170,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "graphSearch",
+   "id": 1,
+   "startedAt": "2026-11-27T12:49:44.56461Z",
+   "completedAt": "2026-11-27T12:49:46.6272144Z",
+   "knowledgeSourceName": "kg31-graph2-ks",
+   "queryTime": "2026-11-27T12:49:46.6271133Z",
+   "count": 11,
+   "elapsedMs": 2062,
+   "graphSearchArguments": {
+    "naturalLanguageQuery": "Among the eight companies in this annual-report corpus, list each company's state or jurisdiction of incorporation, and identify which companies are not incorporated in Delaware.",
+    "graphIndexName": "kg31-graph2-ks-graph-index",
+    "outcome": "Success",
+    "attempts": 1,
+    "inputTokens": 13618,
+    "outputTokens": 167,
+    "modelElapsedMs": 1960,
+    "modelName": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "modelAnswerSynthesis",
+   "id": 2,
+   "startedAt": "2026-11-27T12:49:46.6278898Z",
+   "completedAt": "2026-11-27T12:49:49.6139845Z",
+   "inputTokens": 1829,
+   "outputTokens": 326,
+   "elapsedMs": 2985,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "agenticReasoning",
+   "id": 3,
+   "startedAt": "2026-11-27T12:49:49.6142255Z",
+   "completedAt": "2026-11-27T12:49:49.6142255Z",
+   "reasoningTokens": 0,
+   "retrievalReasoningEffort": {
+    "kind": "low"
+   },
+   "logicalReasoningEffort": {
+    "kind": "low"
+   }
+  }
+ ],
+ "references": [
+  {
+   "type": "graphSearch",
+   "id": "0",
+   "activitySource": 1,
+   "graphIndexName": "kg31-graph2-ks-graph-index",
+   "sourceData": null
+  }
+ ]
+}

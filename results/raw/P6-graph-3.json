@@ -1,0 +1,75 @@
+{
+ "@odata.context": "https://kg31-search.search.windows.net/$metadata#Microsoft.WindowsAzure.Search.Core.Models.V2026_11_01_Preview.Agents.AgentRetrievalResponse",
+ "response": [
+  {
+   "content": [
+    {
+     "type": "text",
+     "text": "I couldn\u2019t determine this reliably because the available search returned no results for the eight companies\u2019 fiscal-year calendars."
+    }
+   ]
+  }
+ ],
+ "activity": [
+  {
+   "type": "modelQueryPlanning",
+   "id": 0,
+   "startedAt": "2026-11-27T13:03:08.4362099Z",
+   "completedAt": "2026-11-27T13:03:09.955895Z",
+   "inputTokens": 1343,
+   "outputTokens": 105,
+   "elapsedMs": 1519,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "graphSearch",
+   "id": 1,
+   "startedAt": "2026-11-27T13:03:09.955987Z",
+   "completedAt": "2026-11-27T13:03:17.448Z",
+   "knowledgeSourceName": "kg31-graph2-ks",
+   "queryTime": "2026-11-27T13:03:17.4478934Z",
+   "count": 0,
+   "elapsedMs": 7491,
+   "graphSearchArguments": {
+    "naturalLanguageQuery": "Across the eight companies in this dataset, identify which companies state that their fiscal year consists of 52 or 53 weeks, or otherwise use a 52/53-week fiscal calendar rather than ending on the same calendar date every year. Return the company names and the relevant fiscal-year wording.",
+    "graphIndexName": "kg31-graph2-ks-graph-index",
+    "outcome": "EmptyResults",
+    "attempts": 2,
+    "inputTokens": 27739,
+    "outputTokens": 866,
+    "modelElapsedMs": 7328,
+    "modelName": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "modelAnswerSynthesis",
+   "id": 2,
+   "startedAt": "2026-11-27T13:03:17.4488152Z",
+   "completedAt": "2026-11-27T13:03:19.0241286Z",
+   "inputTokens": 1448,
+   "outputTokens": 98,
+   "elapsedMs": 1575,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "agenticReasoning",
+   "id": 3,
+   "startedAt": "2026-11-27T13:03:19.0242301Z",
+   "completedAt": "2026-11-27T13:03:19.0242301Z",
+   "reasoningTokens": 0,
+   "retrievalReasoningEffort": {
+    "kind": "low"
+   },
+   "logicalReasoningEffort": {
+    "kind": "low"
+   }
+  }
+ ],
+ "references": []
+}

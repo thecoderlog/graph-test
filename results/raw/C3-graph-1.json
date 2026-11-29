@@ -1,0 +1,75 @@
+{
+ "@odata.context": "https://kg31-search.search.windows.net/$metadata#Microsoft.WindowsAzure.Search.Core.Models.V2026_11_01_Preview.Agents.AgentRetrievalResponse",
+ "response": [
+  {
+   "content": [
+    {
+     "type": "text",
+     "text": "I couldn\u2019t determine this from the available retrieved filings."
+    }
+   ]
+  }
+ ],
+ "activity": [
+  {
+   "type": "modelQueryPlanning",
+   "id": 0,
+   "startedAt": "2026-11-27T12:20:13.8568228Z",
+   "completedAt": "2026-11-27T12:20:15.1520363Z",
+   "inputTokens": 1352,
+   "outputTokens": 107,
+   "elapsedMs": 1295,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "graphSearch",
+   "id": 1,
+   "startedAt": "2026-11-27T12:20:15.1521271Z",
+   "completedAt": "2026-11-27T12:20:23.4234042Z",
+   "knowledgeSourceName": "kg31-graph2-ks",
+   "queryTime": "2026-11-27T12:20:23.423233Z",
+   "count": 0,
+   "elapsedMs": 8270,
+   "graphSearchArguments": {
+    "naturalLanguageQuery": "Among Microsoft, Alphabet, Amazon, Apple, Meta, Nvidia, AMD, and Intel, identify each company's current independent registered public accounting firm and the year that firm was first appointed or has audited the company, then determine which company has had the same audit firm for the longest period. Return supporting filing facts and dates.",
+    "graphIndexName": "kg31-graph2-ks-graph-index",
+    "outcome": "EmptyResults",
+    "attempts": 2,
+    "inputTokens": 27803,
+    "outputTokens": 865,
+    "modelElapsedMs": 7901,
+    "modelName": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "modelAnswerSynthesis",
+   "id": 2,
+   "startedAt": "2026-11-27T12:20:23.4242434Z",
+   "completedAt": "2026-11-27T12:20:25.1665652Z",
+   "inputTokens": 1462,
+   "outputTokens": 87,
+   "elapsedMs": 1742,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "agenticReasoning",
+   "id": 3,
+   "startedAt": "2026-11-27T12:20:25.166688Z",
+   "completedAt": "2026-11-27T12:20:25.166688Z",
+   "reasoningTokens": 0,
+   "retrievalReasoningEffort": {
+    "kind": "low"
+   },
+   "logicalReasoningEffort": {
+    "kind": "low"
+   }
+  }
+ ],
+ "references": []
+}

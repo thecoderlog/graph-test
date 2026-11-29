@@ -1,0 +1,83 @@
+{
+ "@odata.context": "https://kg31-search.search.windows.net/$metadata#Microsoft.WindowsAzure.Search.Core.Models.V2026_11_01_Preview.Agents.AgentRetrievalResponse",
+ "response": [
+  {
+   "content": [
+    {
+     "type": "text",
+     "text": "The retrieved evidence does not identify just one. It marks **NVIDIA, AMD, and Intel** as having no `usesFoundry` relationship to GlobalFoundries.[ref_id:0] Therefore, based on the available result, **all three are listed as not mentioning GlobalFoundries**, rather than one uniquely."
+    }
+   ]
+  }
+ ],
+ "activity": [
+  {
+   "type": "modelQueryPlanning",
+   "id": 0,
+   "startedAt": "2026-11-27T12:24:23.281949Z",
+   "completedAt": "2026-11-27T12:24:24.8375805Z",
+   "inputTokens": 1336,
+   "outputTokens": 91,
+   "elapsedMs": 1555,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "graphSearch",
+   "id": 1,
+   "startedAt": "2026-11-27T12:24:24.8376578Z",
+   "completedAt": "2026-11-27T12:24:34.4705893Z",
+   "knowledgeSourceName": "kg31-graph2-ks",
+   "queryTime": "2026-11-27T12:24:34.4704184Z",
+   "count": 3,
+   "elapsedMs": 9632,
+   "graphSearchArguments": {
+    "naturalLanguageQuery": "Among NVIDIA, AMD, and Intel, which companies mention GlobalFoundries in their 10-K filings, and which one does not? Return the evidence for each company.",
+    "graphIndexName": "kg31-graph2-ks-graph-index",
+    "outcome": "Success",
+    "attempts": 1,
+    "inputTokens": 13608,
+    "outputTokens": 1288,
+    "modelElapsedMs": 9017,
+    "modelName": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "modelAnswerSynthesis",
+   "id": 2,
+   "startedAt": "2026-11-27T12:24:34.4714799Z",
+   "completedAt": "2026-11-27T12:24:36.8522677Z",
+   "inputTokens": 1604,
+   "outputTokens": 208,
+   "elapsedMs": 2380,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "agenticReasoning",
+   "id": 3,
+   "startedAt": "2026-11-27T12:24:36.8524982Z",
+   "completedAt": "2026-11-27T12:24:36.8524982Z",
+   "reasoningTokens": 0,
+   "retrievalReasoningEffort": {
+    "kind": "low"
+   },
+   "logicalReasoningEffort": {
+    "kind": "low"
+   }
+  }
+ ],
+ "references": [
+  {
+   "type": "graphSearch",
+   "id": "0",
+   "activitySource": 1,
+   "graphIndexName": "kg31-graph2-ks-graph-index",
+   "sourceData": null
+  }
+ ]
+}

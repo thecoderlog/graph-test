@@ -1,0 +1,83 @@
+{
+ "@odata.context": "https://kg31-search.search.windows.net/$metadata#Microsoft.WindowsAzure.Search.Core.Models.V2026_11_01_Preview.Agents.AgentRetrievalResponse",
+ "response": [
+  {
+   "content": [
+    {
+     "type": "text",
+     "text": "The other companies named as competitors by **both NVIDIA and Intel** are:\n\n- **Broadcom** [ref_id:0]\n- **Amazon** [ref_id:0]\n- **Microsoft** [ref_id:0]\n- **AMD** [ref_id:0]\n- **Samsung** [ref_id:0]"
+    }
+   ]
+  }
+ ],
+ "activity": [
+  {
+   "type": "modelQueryPlanning",
+   "id": 0,
+   "startedAt": "2026-11-27T12:31:02.9982615Z",
+   "completedAt": "2026-11-27T12:31:04.3267983Z",
+   "inputTokens": 1441,
+   "outputTokens": 83,
+   "elapsedMs": 1328,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "graphSearch",
+   "id": 1,
+   "startedAt": "2026-11-27T12:31:04.3268749Z",
+   "completedAt": "2026-11-27T12:31:09.6331088Z",
+   "knowledgeSourceName": "kg31-graph2-ks",
+   "queryTime": "2026-11-27T12:31:09.6329681Z",
+   "count": 5,
+   "elapsedMs": 5305,
+   "graphSearchArguments": {
+    "naturalLanguageQuery": "Among the eight companies in the annual-report corpus, identify the companies named as competitors by both NVIDIA and Intel. Return the intersection and cite the relevant filings or passages.",
+    "graphIndexName": "kg31-graph2-ks-graph-index",
+    "outcome": "Success",
+    "attempts": 1,
+    "inputTokens": 13607,
+    "outputTokens": 611,
+    "modelElapsedMs": 5138,
+    "modelName": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "modelAnswerSynthesis",
+   "id": 2,
+   "startedAt": "2026-11-27T12:31:09.6339866Z",
+   "completedAt": "2026-11-27T12:31:11.5874506Z",
+   "inputTokens": 1844,
+   "outputTokens": 162,
+   "elapsedMs": 1953,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "agenticReasoning",
+   "id": 3,
+   "startedAt": "2026-11-27T12:31:11.5876728Z",
+   "completedAt": "2026-11-27T12:31:11.5876728Z",
+   "reasoningTokens": 0,
+   "retrievalReasoningEffort": {
+    "kind": "low"
+   },
+   "logicalReasoningEffort": {
+    "kind": "low"
+   }
+  }
+ ],
+ "references": [
+  {
+   "type": "graphSearch",
+   "id": "0",
+   "activitySource": 1,
+   "graphIndexName": "kg31-graph2-ks-graph-index",
+   "sourceData": null
+  }
+ ]
+}

@@ -1,0 +1,83 @@
+{
+ "@odata.context": "https://kg31-search.search.windows.net/$metadata#Microsoft.WindowsAzure.Search.Core.Models.V2026_11_01_Preview.Agents.AgentRetrievalResponse",
+ "response": [
+  {
+   "content": [
+    {
+     "type": "text",
+     "text": "I couldn\u2019t determine this from the retrieved results: they listed company names but did not provide the corresponding shares of common stock outstanding or identify the eight-company comparison set.[ref_id:0]"
+    }
+   ]
+  }
+ ],
+ "activity": [
+  {
+   "type": "modelQueryPlanning",
+   "id": 0,
+   "startedAt": "2026-11-27T13:00:41.147157Z",
+   "completedAt": "2026-11-27T13:00:42.8336258Z",
+   "inputTokens": 1333,
+   "outputTokens": 97,
+   "elapsedMs": 1686,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "graphSearch",
+   "id": 1,
+   "startedAt": "2026-11-27T13:00:42.8337144Z",
+   "completedAt": "2026-11-27T13:00:44.6568778Z",
+   "knowledgeSourceName": "kg31-graph2-ks",
+   "queryTime": "2026-11-27T13:00:44.6567263Z",
+   "count": 144,
+   "elapsedMs": 1822,
+   "graphSearchArguments": {
+    "naturalLanguageQuery": "Across the eight companies in this knowledge base, compare the number of shares of common stock outstanding reported in their annual reports, identify which company has the most, and give the approximate number. Use the latest or year-end figure reported for each company.",
+    "graphIndexName": "kg31-graph2-ks-graph-index",
+    "outcome": "Success",
+    "attempts": 1,
+    "inputTokens": 13649,
+    "outputTokens": 101,
+    "modelElapsedMs": 1678,
+    "modelName": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "modelAnswerSynthesis",
+   "id": 2,
+   "startedAt": "2026-11-27T13:00:44.6582984Z",
+   "completedAt": "2026-11-27T13:00:46.423654Z",
+   "inputTokens": 2912,
+   "outputTokens": 140,
+   "elapsedMs": 1765,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "agenticReasoning",
+   "id": 3,
+   "startedAt": "2026-11-27T13:00:46.424114Z",
+   "completedAt": "2026-11-27T13:00:46.424114Z",
+   "reasoningTokens": 0,
+   "retrievalReasoningEffort": {
+    "kind": "low"
+   },
+   "logicalReasoningEffort": {
+    "kind": "low"
+   }
+  }
+ ],
+ "references": [
+  {
+   "type": "graphSearch",
+   "id": "0",
+   "activitySource": 1,
+   "graphIndexName": "kg31-graph2-ks-graph-index",
+   "sourceData": null
+  }
+ ]
+}

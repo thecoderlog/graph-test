@@ -1,0 +1,83 @@
+{
+ "@odata.context": "https://kg31-search.search.windows.net/$metadata#Microsoft.WindowsAzure.Search.Core.Models.V2026_11_01_Preview.Agents.AgentRetrievalResponse",
+ "response": [
+  {
+   "content": [
+    {
+     "type": "text",
+     "text": "The non-Delaware companies are:\n\n- **Apple Inc.** \u2014 incorporated in **California**. [ref_id:0]\n- **Microsoft Corporation** \u2014 incorporated in **Washington**. [ref_id:0]\n\nThe other companies listed in the retrieved results are identified as incorporated in Delaware, although the results also contain conflicting jurisdiction entries for NVIDIA and Google. [ref_id:0]"
+    }
+   ]
+  }
+ ],
+ "activity": [
+  {
+   "type": "modelQueryPlanning",
+   "id": 0,
+   "startedAt": "2026-11-27T13:02:33.0087972Z",
+   "completedAt": "2026-11-27T13:02:34.7057885Z",
+   "inputTokens": 1335,
+   "outputTokens": 93,
+   "elapsedMs": 1696,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "graphSearch",
+   "id": 1,
+   "startedAt": "2026-11-27T13:02:34.705875Z",
+   "completedAt": "2026-11-27T13:02:36.6463227Z",
+   "knowledgeSourceName": "kg31-graph2-ks",
+   "queryTime": "2026-11-27T13:02:36.64622Z",
+   "count": 11,
+   "elapsedMs": 1940,
+   "graphSearchArguments": {
+    "naturalLanguageQuery": "Among the eight companies in this dataset, identify every company that is not incorporated in Delaware, and state the jurisdiction where each such company is incorporated. Return the incorporation jurisdiction for all eight companies so the non-Delaware companies can be determined.",
+    "graphIndexName": "kg31-graph2-ks-graph-index",
+    "outcome": "Success",
+    "attempts": 1,
+    "inputTokens": 13637,
+    "outputTokens": 124,
+    "modelElapsedMs": 1815,
+    "modelName": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "modelAnswerSynthesis",
+   "id": 2,
+   "startedAt": "2026-11-27T13:02:36.6470022Z",
+   "completedAt": "2026-11-27T13:02:39.3702215Z",
+   "inputTokens": 1739,
+   "outputTokens": 220,
+   "elapsedMs": 2722,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "agenticReasoning",
+   "id": 3,
+   "startedAt": "2026-11-27T13:02:39.3704418Z",
+   "completedAt": "2026-11-27T13:02:39.3704418Z",
+   "reasoningTokens": 0,
+   "retrievalReasoningEffort": {
+    "kind": "low"
+   },
+   "logicalReasoningEffort": {
+    "kind": "low"
+   }
+  }
+ ],
+ "references": [
+  {
+   "type": "graphSearch",
+   "id": "0",
+   "activitySource": 1,
+   "graphIndexName": "kg31-graph2-ks-graph-index",
+   "sourceData": null
+  }
+ ]
+}

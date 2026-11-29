@@ -1,0 +1,83 @@
+{
+ "@odata.context": "https://kg31-search.search.windows.net/$metadata#Microsoft.WindowsAzure.Search.Core.Models.V2026_11_01_Preview.Agents.AgentRetrievalResponse",
+ "response": [
+  {
+   "content": [
+    {
+     "type": "text",
+     "text": "Based on the retrieved annual-report evidence, **Advanced Micro Devices, Inc. (AMD)** paid no cash dividend in its latest fiscal year; its filing stated that it did not expect to pay dividends in the near future. [ref_id:0]\n\nThe retrieved results also showed that **Alphabet Inc.** declared quarterly cash dividends and that **Meta Platforms, Inc.** continued to declare cash dividends, so they do not belong in the no-dividend group. [ref_id:0] The available result did not provide enough detail to reliably classify the remaining companies."
+    }
+   ]
+  }
+ ],
+ "activity": [
+  {
+   "type": "modelQueryPlanning",
+   "id": 0,
+   "startedAt": "2026-11-27T12:28:19.2915284Z",
+   "completedAt": "2026-11-27T12:28:20.539861Z",
+   "inputTokens": 1438,
+   "outputTokens": 100,
+   "elapsedMs": 1248,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "graphSearch",
+   "id": 1,
+   "startedAt": "2026-11-27T12:28:20.5399381Z",
+   "completedAt": "2026-11-27T12:28:25.8424456Z",
+   "knowledgeSourceName": "kg31-graph2-ks",
+   "queryTime": "2026-11-27T12:28:25.842347Z",
+   "count": 6,
+   "elapsedMs": 5302,
+   "graphSearchArguments": {
+    "naturalLanguageQuery": "Among the eight companies in this annual-report dataset, which companies reported paying no cash dividends in their latest fiscal year? Return the company names and the relevant latest fiscal-year cash dividend statement or amount for each.",
+    "graphIndexName": "kg31-graph2-ks-graph-index",
+    "outcome": "Success",
+    "attempts": 2,
+    "inputTokens": 27717,
+    "outputTokens": 495,
+    "modelElapsedMs": 5165,
+    "modelName": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "modelAnswerSynthesis",
+   "id": 2,
+   "startedAt": "2026-11-27T12:28:25.8431168Z",
+   "completedAt": "2026-11-27T12:28:29.3338074Z",
+   "inputTokens": 1779,
+   "outputTokens": 375,
+   "elapsedMs": 3490,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "agenticReasoning",
+   "id": 3,
+   "startedAt": "2026-11-27T12:28:29.3340717Z",
+   "completedAt": "2026-11-27T12:28:29.3340717Z",
+   "reasoningTokens": 0,
+   "retrievalReasoningEffort": {
+    "kind": "low"
+   },
+   "logicalReasoningEffort": {
+    "kind": "low"
+   }
+  }
+ ],
+ "references": [
+  {
+   "type": "graphSearch",
+   "id": "0",
+   "activitySource": 1,
+   "graphIndexName": "kg31-graph2-ks-graph-index",
+   "sourceData": null
+  }
+ ]
+}

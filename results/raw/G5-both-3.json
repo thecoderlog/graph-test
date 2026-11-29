@@ -1,0 +1,83 @@
+{
+ "@odata.context": "https://kg31-search.search.windows.net/$metadata#Microsoft.WindowsAzure.Search.Core.Models.V2026_11_01_Preview.Agents.AgentRetrievalResponse",
+ "response": [
+  {
+   "content": [
+    {
+     "type": "text",
+     "text": "The companies that never mention Microsoft by name are:\n\n- Alphabet Inc.\n- Amazon.com, Inc.\n- Meta Platforms, Inc.\n- Qualcomm Incorporated\n- Broadcom\n\nThe other companies identified in the reports\u2014Advanced Micro Devices, Intel, and NVIDIA\u2014do mention Microsoft. [ref_id:0]"
+    }
+   ]
+  }
+ ],
+ "activity": [
+  {
+   "type": "modelQueryPlanning",
+   "id": 0,
+   "startedAt": "2026-11-27T13:13:49.3132814Z",
+   "completedAt": "2026-11-27T13:13:50.6996037Z",
+   "inputTokens": 1438,
+   "outputTokens": 107,
+   "elapsedMs": 1386,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "graphSearch",
+   "id": 1,
+   "startedAt": "2026-11-27T13:13:50.6996767Z",
+   "completedAt": "2026-11-27T13:13:58.7970416Z",
+   "knowledgeSourceName": "kg31-graph2-ks",
+   "queryTime": "2026-11-27T13:13:58.7969349Z",
+   "count": 142,
+   "elapsedMs": 8097,
+   "graphSearchArguments": {
+    "naturalLanguageQuery": "Across all eight companies' annual reports, identify which companies mention Microsoft by name and which companies never mention Microsoft by name. Treat exact company-name mentions such as Microsoft, Microsoft Corporation, or Microsoft Corp. as mentions, and compare all eight companies.",
+    "graphIndexName": "kg31-graph2-ks-graph-index",
+    "outcome": "Success",
+    "attempts": 1,
+    "inputTokens": 13636,
+    "outputTokens": 984,
+    "modelElapsedMs": 7517,
+    "modelName": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "modelAnswerSynthesis",
+   "id": 2,
+   "startedAt": "2026-11-27T13:13:58.7983163Z",
+   "completedAt": "2026-11-27T13:14:04.0605263Z",
+   "inputTokens": 4079,
+   "outputTokens": 582,
+   "elapsedMs": 5261,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "agenticReasoning",
+   "id": 3,
+   "startedAt": "2026-11-27T13:14:04.0611188Z",
+   "completedAt": "2026-11-27T13:14:04.0611188Z",
+   "reasoningTokens": 0,
+   "retrievalReasoningEffort": {
+    "kind": "low"
+   },
+   "logicalReasoningEffort": {
+    "kind": "low"
+   }
+  }
+ ],
+ "references": [
+  {
+   "type": "graphSearch",
+   "id": "0",
+   "activitySource": 1,
+   "graphIndexName": "kg31-graph2-ks-graph-index",
+   "sourceData": null
+  }
+ ]
+}

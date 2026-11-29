@@ -1,0 +1,75 @@
+{
+ "@odata.context": "https://kg31-search.search.windows.net/$metadata#Microsoft.WindowsAzure.Search.Core.Models.V2026_11_01_Preview.Agents.AgentRetrievalResponse",
+ "response": [
+  {
+   "content": [
+    {
+     "type": "text",
+     "text": "I\u2019m unable to determine this reliably because the available annual-report search returned no results, and I don\u2019t have access to the underlying report text in this turn."
+    }
+   ]
+  }
+ ],
+ "activity": [
+  {
+   "type": "modelQueryPlanning",
+   "id": 0,
+   "startedAt": "2026-11-27T13:03:52.9386775Z",
+   "completedAt": "2026-11-27T13:03:54.3536752Z",
+   "inputTokens": 1341,
+   "outputTokens": 107,
+   "elapsedMs": 1414,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "graphSearch",
+   "id": 1,
+   "startedAt": "2026-11-27T13:03:54.3537556Z",
+   "completedAt": "2026-11-27T13:04:13.9461862Z",
+   "knowledgeSourceName": "kg31-graph2-ks",
+   "queryTime": "2026-11-27T13:04:13.9460786Z",
+   "count": 0,
+   "elapsedMs": 19592,
+   "graphSearchArguments": {
+    "naturalLanguageQuery": "Across the eight annual reports in this dataset, identify the AI company that is named in the annual reports of Microsoft, Nvidia, and AMD, and determine whether each of the other five companies also names that same AI company. Return the names of all eight companies and the evidence of mentions.",
+    "graphIndexName": "kg31-graph2-ks-graph-index",
+    "outcome": "EmptyResults",
+    "attempts": 2,
+    "inputTokens": 28119,
+    "outputTokens": 2434,
+    "modelElapsedMs": 18812,
+    "modelName": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "modelAnswerSynthesis",
+   "id": 2,
+   "startedAt": "2026-11-27T13:04:13.9467893Z",
+   "completedAt": "2026-11-27T13:04:15.2300319Z",
+   "inputTokens": 1445,
+   "outputTokens": 76,
+   "elapsedMs": 1282,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "agenticReasoning",
+   "id": 3,
+   "startedAt": "2026-11-27T13:04:15.2301334Z",
+   "completedAt": "2026-11-27T13:04:15.2301334Z",
+   "reasoningTokens": 0,
+   "retrievalReasoningEffort": {
+    "kind": "low"
+   },
+   "logicalReasoningEffort": {
+    "kind": "low"
+   }
+  }
+ ],
+ "references": []
+}

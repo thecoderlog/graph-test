@@ -1,0 +1,499 @@
+{
+ "@context": {
+  "owl": "http://www.w3.org/2002/07/owl#",
+  "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+  "ex": "https://schema.search.azure.com/entities#"
+ },
+ "@graph": [
+  {
+   "@id": "ex:Company",
+   "@type": "owl:Class",
+   "rdfs:comment": "A company by its proper name, such as 'Apple Inc.', 'NVIDIA Corporation' or 'Taiwan Semiconductor Manufacturing Company'. Every passage starts with a [Source: ...] line that names the company that filed the report; when the text says 'we', 'us', 'our', 'the Company' or 'the Registrant', it means that company, so use its name. Never create an entity named 'Company', 'the Company', 'we' or 'Registrant'."
+  },
+  {
+   "@id": "ex:Segment",
+   "@type": "owl:Class",
+   "rdfs:comment": "A reportable or operating segment the company reports its results by, such as 'Google Cloud', 'Data Center' or 'Greater China'."
+  },
+  {
+   "@id": "ex:SegmentCount",
+   "@type": "owl:Class",
+   "rdfs:comment": "How many reportable segments the company reports, named by the number, for example '3 reportable segments'."
+  },
+  {
+   "@id": "ex:Product",
+   "@type": "owl:Class",
+   "rdfs:comment": "A product, product line, platform or service the company sells or runs, such as 'iPhone', 'Azure' or 'Instinct GPUs'."
+  },
+  {
+   "@id": "ex:Person",
+   "@type": "owl:Class",
+   "rdfs:comment": "A named person, such as an executive officer or a director."
+  },
+  {
+   "@id": "ex:JobTitle",
+   "@type": "owl:Class",
+   "rdfs:comment": "A job title, such as 'Chief Executive Officer' or 'Chief Financial Officer'."
+  },
+  {
+   "@id": "ex:Place",
+   "@type": "owl:Class",
+   "rdfs:comment": "A city, state or country."
+  },
+  {
+   "@id": "ex:StockExchange",
+   "@type": "owl:Class",
+   "rdfs:comment": "A stock exchange, such as 'Nasdaq' or 'New York Stock Exchange'."
+  },
+  {
+   "@id": "ex:TickerSymbol",
+   "@type": "owl:Class",
+   "rdfs:comment": "The trading symbol of the company's common stock, such as 'AAPL'."
+  },
+  {
+   "@id": "ex:StockIndex",
+   "@type": "owl:Class",
+   "rdfs:comment": "A stock market index used for comparison in the performance graph, such as the 'S&P 500' or 'Nasdaq-100'."
+  },
+  {
+   "@id": "ex:FiscalYearEnd",
+   "@type": "owl:Class",
+   "rdfs:comment": "The end date of the fiscal year the report covers, for example 'September 26, 2026'."
+  },
+  {
+   "@id": "ex:EmployeeCount",
+   "@type": "owl:Class",
+   "rdfs:comment": "The company's total number of employees, named by the number itself, for example '42,000 employees'."
+  },
+  {
+   "@id": "ex:Dividend",
+   "@type": "owl:Class",
+   "rdfs:comment": "A cash dividend the company declared or paid, named by its amount, for example '$0.26 per share quarterly dividend'."
+  },
+  {
+   "@id": "ex:ShareRepurchaseProgram",
+   "@type": "owl:Class",
+   "rdfs:comment": "A program to buy back the company's own shares, named by its size or date, for example '$100 billion repurchase program'."
+  },
+  {
+   "@id": "ex:Practice",
+   "@type": "owl:Class",
+   "rdfs:comment": "Something a company can state it does or does not do, such as 'pay cash dividends', 'repurchase shares', 'use derivatives to hedge' or 'have a defined benefit pension plan'."
+  },
+  {
+   "@id": "ex:Risk",
+   "@type": "owl:Class",
+   "rdfs:comment": "A risk factor the company describes, in a few words, such as 'export controls on chips to China' or 'dependence on a few foundries'."
+  },
+  {
+   "@id": "ex:Regulation",
+   "@type": "owl:Class",
+   "rdfs:comment": "A named law, rule or government program, such as the 'EU Digital Markets Act', 'CHIPS Act' or 'U.S. export controls'."
+  },
+  {
+   "@id": "ex:GovernmentBody",
+   "@type": "owl:Class",
+   "rdfs:comment": "A government agency, regulator or court, such as the 'European Commission', 'U.S. Department of Commerce' or 'Federal Trade Commission'."
+  },
+  {
+   "@id": "ex:LegalProceeding",
+   "@type": "owl:Class",
+   "rdfs:comment": "A named lawsuit, investigation or legal case the company is part of."
+  },
+  {
+   "@id": "ex:AuditFirm",
+   "@type": "owl:Class",
+   "rdfs:comment": "The independent registered public accounting firm that audits the company, such as 'Ernst & Young LLP'."
+  },
+  {
+   "@id": "ex:Facility",
+   "@type": "owl:Class",
+   "rdfs:comment": "A named or described site the company owns or leases, such as a headquarters campus, a data center, a fab or a distribution center."
+  },
+  {
+   "@id": "ex:hasSegment",
+   "@type": "owl:ObjectProperty",
+   "rdfs:domain": {
+    "@id": "ex:Company"
+   },
+   "rdfs:range": {
+    "@id": "ex:Segment"
+   },
+   "rdfs:comment": "The company reports this reportable segment."
+  },
+  {
+   "@id": "ex:hasSegmentCount",
+   "@type": "owl:ObjectProperty",
+   "rdfs:domain": {
+    "@id": "ex:Company"
+   },
+   "rdfs:range": {
+    "@id": "ex:SegmentCount"
+   },
+   "rdfs:comment": "The number of reportable segments the company reports."
+  },
+  {
+   "@id": "ex:sells",
+   "@type": "owl:ObjectProperty",
+   "rdfs:domain": {
+    "@id": "ex:Company"
+   },
+   "rdfs:range": {
+    "@id": "ex:Product"
+   },
+   "rdfs:comment": "The company makes, sells or runs this product or service."
+  },
+  {
+   "@id": "ex:productInSegment",
+   "@type": "owl:ObjectProperty",
+   "rdfs:domain": {
+    "@id": "ex:Product"
+   },
+   "rdfs:range": {
+    "@id": "ex:Segment"
+   },
+   "rdfs:comment": "This product's results are reported in this segment."
+  },
+  {
+   "@id": "ex:usesFoundry",
+   "@type": "owl:ObjectProperty",
+   "rdfs:domain": {
+    "@id": "ex:Company"
+   },
+   "rdfs:range": {
+    "@id": "ex:Company"
+   },
+   "rdfs:comment": "The company says it uses this foundry or wafer manufacturer to make its chips (for example TSMC, Samsung, GlobalFoundries)."
+  },
+  {
+   "@id": "ex:usesSupplier",
+   "@type": "owl:ObjectProperty",
+   "rdfs:domain": {
+    "@id": "ex:Company"
+   },
+   "rdfs:range": {
+    "@id": "ex:Company"
+   },
+   "rdfs:comment": "The company relies on this supplier, contract manufacturer, assembly or test partner, or component maker."
+  },
+  {
+   "@id": "ex:hasMajorCustomer",
+   "@type": "owl:ObjectProperty",
+   "rdfs:domain": {
+    "@id": "ex:Company"
+   },
+   "rdfs:range": {
+    "@id": "ex:Company"
+   },
+   "rdfs:comment": "This customer, distributor or partner is named as a large share of the company's revenue."
+  },
+  {
+   "@id": "ex:competesWith",
+   "@type": "owl:ObjectProperty",
+   "rdfs:domain": {
+    "@id": "ex:Company"
+   },
+   "rdfs:range": {
+    "@id": "ex:Company"
+   },
+   "rdfs:comment": "The company names this company as a competitor."
+  },
+  {
+   "@id": "ex:acquired",
+   "@type": "owl:ObjectProperty",
+   "rdfs:domain": {
+    "@id": "ex:Company"
+   },
+   "rdfs:range": {
+    "@id": "ex:Company"
+   },
+   "rdfs:comment": "The company bought or agreed to buy this company or business."
+  },
+  {
+   "@id": "ex:investedIn",
+   "@type": "owl:ObjectProperty",
+   "rdfs:domain": {
+    "@id": "ex:Company"
+   },
+   "rdfs:range": {
+    "@id": "ex:Company"
+   },
+   "rdfs:comment": "The company holds an investment or stake in this company."
+  },
+  {
+   "@id": "ex:partnersWith",
+   "@type": "owl:ObjectProperty",
+   "rdfs:domain": {
+    "@id": "ex:Company"
+   },
+   "rdfs:range": {
+    "@id": "ex:Company"
+   },
+   "rdfs:comment": "The company names this company as a strategic partner or collaborator."
+  },
+  {
+   "@id": "ex:subsidiaryOf",
+   "@type": "owl:ObjectProperty",
+   "rdfs:domain": {
+    "@id": "ex:Company"
+   },
+   "rdfs:range": {
+    "@id": "ex:Company"
+   },
+   "rdfs:comment": "The first company is a subsidiary of the second."
+  },
+  {
+   "@id": "ex:headquarteredIn",
+   "@type": "owl:ObjectProperty",
+   "rdfs:domain": {
+    "@id": "ex:Company"
+   },
+   "rdfs:range": {
+    "@id": "ex:Place"
+   },
+   "rdfs:comment": "City of the company's principal executive offices."
+  },
+  {
+   "@id": "ex:incorporatedIn",
+   "@type": "owl:ObjectProperty",
+   "rdfs:domain": {
+    "@id": "ex:Company"
+   },
+   "rdfs:range": {
+    "@id": "ex:Place"
+   },
+   "rdfs:comment": "State or country where the company is incorporated."
+  },
+  {
+   "@id": "ex:listedOn",
+   "@type": "owl:ObjectProperty",
+   "rdfs:domain": {
+    "@id": "ex:Company"
+   },
+   "rdfs:range": {
+    "@id": "ex:StockExchange"
+   },
+   "rdfs:comment": "Exchange where the company's common stock is listed."
+  },
+  {
+   "@id": "ex:tradesAs",
+   "@type": "owl:ObjectProperty",
+   "rdfs:domain": {
+    "@id": "ex:Company"
+   },
+   "rdfs:range": {
+    "@id": "ex:TickerSymbol"
+   },
+   "rdfs:comment": "Trading symbol of the company's common stock."
+  },
+  {
+   "@id": "ex:comparedWithIndex",
+   "@type": "owl:ObjectProperty",
+   "rdfs:domain": {
+    "@id": "ex:Company"
+   },
+   "rdfs:range": {
+    "@id": "ex:StockIndex"
+   },
+   "rdfs:comment": "Index shown in the company's stock performance graph."
+  },
+  {
+   "@id": "ex:hasFiscalYearEnd",
+   "@type": "owl:ObjectProperty",
+   "rdfs:domain": {
+    "@id": "ex:Company"
+   },
+   "rdfs:range": {
+    "@id": "ex:FiscalYearEnd"
+   },
+   "rdfs:comment": "End date of the fiscal year this report covers."
+  },
+  {
+   "@id": "ex:hasEmployeeCount",
+   "@type": "owl:ObjectProperty",
+   "rdfs:domain": {
+    "@id": "ex:Company"
+   },
+   "rdfs:range": {
+    "@id": "ex:EmployeeCount"
+   },
+   "rdfs:comment": "The company's total headcount at fiscal year end."
+  },
+  {
+   "@id": "ex:hasOfficesIn",
+   "@type": "owl:ObjectProperty",
+   "rdfs:domain": {
+    "@id": "ex:Company"
+   },
+   "rdfs:range": {
+    "@id": "ex:Place"
+   },
+   "rdfs:comment": "The company has offices, employees or operations in this place."
+  },
+  {
+   "@id": "ex:hasFacilityIn",
+   "@type": "owl:ObjectProperty",
+   "rdfs:domain": {
+    "@id": "ex:Facility"
+   },
+   "rdfs:range": {
+    "@id": "ex:Place"
+   },
+   "rdfs:comment": "Where this facility is."
+  },
+  {
+   "@id": "ex:operatesFacility",
+   "@type": "owl:ObjectProperty",
+   "rdfs:domain": {
+    "@id": "ex:Company"
+   },
+   "rdfs:range": {
+    "@id": "ex:Facility"
+   },
+   "rdfs:comment": "The company owns or leases this facility."
+  },
+  {
+   "@id": "ex:officerOf",
+   "@type": "owl:ObjectProperty",
+   "rdfs:domain": {
+    "@id": "ex:Person"
+   },
+   "rdfs:range": {
+    "@id": "ex:Company"
+   },
+   "rdfs:comment": "The person is an executive officer or director of the company."
+  },
+  {
+   "@id": "ex:holdsTitle",
+   "@type": "owl:ObjectProperty",
+   "rdfs:domain": {
+    "@id": "ex:Person"
+   },
+   "rdfs:range": {
+    "@id": "ex:JobTitle"
+   },
+   "rdfs:comment": "The person's job title at the company."
+  },
+  {
+   "@id": "ex:paysDividend",
+   "@type": "owl:ObjectProperty",
+   "rdfs:domain": {
+    "@id": "ex:Company"
+   },
+   "rdfs:range": {
+    "@id": "ex:Dividend"
+   },
+   "rdfs:comment": "The company declared or paid this cash dividend in the year."
+  },
+  {
+   "@id": "ex:hasRepurchaseProgram",
+   "@type": "owl:ObjectProperty",
+   "rdfs:domain": {
+    "@id": "ex:Company"
+   },
+   "rdfs:range": {
+    "@id": "ex:ShareRepurchaseProgram"
+   },
+   "rdfs:comment": "The company has this share buyback program."
+  },
+  {
+   "@id": "ex:statesItDoes",
+   "@type": "owl:ObjectProperty",
+   "rdfs:domain": {
+    "@id": "ex:Company"
+   },
+   "rdfs:range": {
+    "@id": "ex:Practice"
+   },
+   "rdfs:comment": "The company states it does this (for example pays a quarterly dividend)."
+  },
+  {
+   "@id": "ex:statesItDoesNot",
+   "@type": "owl:ObjectProperty",
+   "rdfs:domain": {
+    "@id": "ex:Company"
+   },
+   "rdfs:range": {
+    "@id": "ex:Practice"
+   },
+   "rdfs:comment": "The company states it does not do this, did not do it this year or does not expect to do it (for example has never paid a cash dividend)."
+  },
+  {
+   "@id": "ex:facesRisk",
+   "@type": "owl:ObjectProperty",
+   "rdfs:domain": {
+    "@id": "ex:Company"
+   },
+   "rdfs:range": {
+    "@id": "ex:Risk"
+   },
+   "rdfs:comment": "The company describes this risk factor."
+  },
+  {
+   "@id": "ex:subjectTo",
+   "@type": "owl:ObjectProperty",
+   "rdfs:domain": {
+    "@id": "ex:Company"
+   },
+   "rdfs:range": {
+    "@id": "ex:Regulation"
+   },
+   "rdfs:comment": "The company says this law, rule or government program applies to it."
+  },
+  {
+   "@id": "ex:regulatedBy",
+   "@type": "owl:ObjectProperty",
+   "rdfs:domain": {
+    "@id": "ex:Company"
+   },
+   "rdfs:range": {
+    "@id": "ex:GovernmentBody"
+   },
+   "rdfs:comment": "The company names this agency, regulator or court as overseeing, investigating or suing it."
+  },
+  {
+   "@id": "ex:partyTo",
+   "@type": "owl:ObjectProperty",
+   "rdfs:domain": {
+    "@id": "ex:Company"
+   },
+   "rdfs:range": {
+    "@id": "ex:LegalProceeding"
+   },
+   "rdfs:comment": "The company is a party to this lawsuit or investigation."
+  },
+  {
+   "@id": "ex:brings",
+   "@type": "owl:ObjectProperty",
+   "rdfs:domain": {
+    "@id": "ex:GovernmentBody"
+   },
+   "rdfs:range": {
+    "@id": "ex:LegalProceeding"
+   },
+   "rdfs:comment": "This government body brought or runs this case."
+  },
+  {
+   "@id": "ex:auditedBy",
+   "@type": "owl:ObjectProperty",
+   "rdfs:domain": {
+    "@id": "ex:Company"
+   },
+   "rdfs:range": {
+    "@id": "ex:AuditFirm"
+   },
+   "rdfs:comment": "The independent registered public accounting firm that audited the company's financial statements."
+  },
+  {
+   "@id": "ex:operatesIn",
+   "@type": "owl:ObjectProperty",
+   "rdfs:domain": {
+    "@id": "ex:Segment"
+   },
+   "rdfs:range": {
+    "@id": "ex:Place"
+   },
+   "rdfs:comment": "This segment is a region or serves this place."
+  }
+ ]
+}

@@ -1,0 +1,83 @@
+{
+ "@odata.context": "https://kg31-search.search.windows.net/$metadata#Microsoft.WindowsAzure.Search.Core.Models.V2026_11_01_Preview.Agents.AgentRetrievalResponse",
+ "response": [
+  {
+   "content": [
+    {
+     "type": "text",
+     "text": "The two companies that report unresolved comments from the SEC staff are:\n\n- **Intel Corporation** [ref_id:0]\n- **Advanced Micro Devices, Inc.** [ref_id:0]"
+    }
+   ]
+  }
+ ],
+ "activity": [
+  {
+   "type": "modelQueryPlanning",
+   "id": 0,
+   "startedAt": "2026-11-27T12:29:01.114467Z",
+   "completedAt": "2026-11-27T12:29:02.4810666Z",
+   "inputTokens": 1436,
+   "outputTokens": 85,
+   "elapsedMs": 1366,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "graphSearch",
+   "id": 1,
+   "startedAt": "2026-11-27T12:29:02.4811467Z",
+   "completedAt": "2026-11-27T12:29:05.5438967Z",
+   "knowledgeSourceName": "kg31-graph2-ks",
+   "queryTime": "2026-11-27T12:29:05.5437953Z",
+   "count": 2,
+   "elapsedMs": 3062,
+   "graphSearchArguments": {
+    "naturalLanguageQuery": "Across the eight companies in the annual-report corpus, which companies report unresolved comments from the SEC staff? Return the companies and the relevant disclosure, if any.",
+    "graphIndexName": "kg31-graph2-ks-graph-index",
+    "outcome": "Success",
+    "attempts": 1,
+    "inputTokens": 13614,
+    "outputTokens": 269,
+    "modelElapsedMs": 2898,
+    "modelName": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "modelAnswerSynthesis",
+   "id": 2,
+   "startedAt": "2026-11-27T12:29:05.5445526Z",
+   "completedAt": "2026-11-27T12:29:06.6918045Z",
+   "inputTokens": 1641,
+   "outputTokens": 82,
+   "elapsedMs": 1146,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "agenticReasoning",
+   "id": 3,
+   "startedAt": "2026-11-27T12:29:06.6920183Z",
+   "completedAt": "2026-11-27T12:29:06.6920183Z",
+   "reasoningTokens": 0,
+   "retrievalReasoningEffort": {
+    "kind": "low"
+   },
+   "logicalReasoningEffort": {
+    "kind": "low"
+   }
+  }
+ ],
+ "references": [
+  {
+   "type": "graphSearch",
+   "id": "0",
+   "activitySource": 1,
+   "graphIndexName": "kg31-graph2-ks-graph-index",
+   "sourceData": null
+  }
+ ]
+}

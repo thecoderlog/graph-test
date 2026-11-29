@@ -1,0 +1,83 @@
+{
+ "@odata.context": "https://kg31-search.search.windows.net/$metadata#Microsoft.WindowsAzure.Search.Core.Models.V2026_11_01_Preview.Agents.AgentRetrievalResponse",
+ "response": [
+  {
+   "content": [
+    {
+     "type": "text",
+     "text": "**Apple Inc.** reports the most, with **five reportable segments**. [ref_id:0]"
+    }
+   ]
+  }
+ ],
+ "activity": [
+  {
+   "type": "modelQueryPlanning",
+   "id": 0,
+   "startedAt": "2026-11-27T12:27:36.8637447Z",
+   "completedAt": "2026-11-27T12:27:38.1510994Z",
+   "inputTokens": 1442,
+   "outputTokens": 86,
+   "elapsedMs": 1287,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "graphSearch",
+   "id": 1,
+   "startedAt": "2026-11-27T12:27:38.151176Z",
+   "completedAt": "2026-11-27T12:27:39.9250173Z",
+   "knowledgeSourceName": "kg31-graph2-ks",
+   "queryTime": "2026-11-27T12:27:39.9249155Z",
+   "count": 13,
+   "elapsedMs": 1773,
+   "graphSearchArguments": {
+    "naturalLanguageQuery": "Across the eight companies in this annual-report corpus, identify the number of reportable segments disclosed by each company, compare them, and state which company reports the most and how many.",
+    "graphIndexName": "kg31-graph2-ks-graph-index",
+    "outcome": "Success",
+    "attempts": 1,
+    "inputTokens": 13598,
+    "outputTokens": 134,
+    "modelElapsedMs": 1687,
+    "modelName": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "modelAnswerSynthesis",
+   "id": 2,
+   "startedAt": "2026-11-27T12:27:39.9257108Z",
+   "completedAt": "2026-11-27T12:27:41.4436332Z",
+   "inputTokens": 1842,
+   "outputTokens": 106,
+   "elapsedMs": 1517,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "agenticReasoning",
+   "id": 3,
+   "startedAt": "2026-11-27T12:27:41.4439065Z",
+   "completedAt": "2026-11-27T12:27:41.4439065Z",
+   "reasoningTokens": 0,
+   "retrievalReasoningEffort": {
+    "kind": "low"
+   },
+   "logicalReasoningEffort": {
+    "kind": "low"
+   }
+  }
+ ],
+ "references": [
+  {
+   "type": "graphSearch",
+   "id": "0",
+   "activitySource": 1,
+   "graphIndexName": "kg31-graph2-ks-graph-index",
+   "sourceData": null
+  }
+ ]
+}

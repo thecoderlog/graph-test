@@ -1,0 +1,83 @@
+{
+ "@odata.context": "https://kg31-search.search.windows.net/$metadata#Microsoft.WindowsAzure.Search.Core.Models.V2026_11_01_Preview.Agents.AgentRetrievalResponse",
+ "response": [
+  {
+   "content": [
+    {
+     "type": "text",
+     "text": "The companies that do **not** end their fiscal year in December are:\n\n- **Apple Inc.** \u2014 fiscal year ends **September 26, 2026**. [ref_id:0]\n- **Microsoft Corporation** \u2014 fiscal year ends **June 30, 2026**. [ref_id:0]\n- **NVIDIA Corporation** \u2014 fiscal year ends **January 25, 2026**. [ref_id:0]"
+    }
+   ]
+  }
+ ],
+ "activity": [
+  {
+   "type": "modelQueryPlanning",
+   "id": 0,
+   "startedAt": "2026-11-27T13:02:26.3920803Z",
+   "completedAt": "2026-11-27T13:02:27.7111349Z",
+   "inputTokens": 1339,
+   "outputTokens": 90,
+   "elapsedMs": 1318,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "graphSearch",
+   "id": 1,
+   "startedAt": "2026-11-27T13:02:27.7112181Z",
+   "completedAt": "2026-11-27T13:02:30.0558754Z",
+   "knowledgeSourceName": "kg31-graph2-ks",
+   "queryTime": "2026-11-27T13:02:30.0557739Z",
+   "count": 8,
+   "elapsedMs": 2344,
+   "graphSearchArguments": {
+    "naturalLanguageQuery": "Among the eight companies in this set of 10-K annual reports, identify which companies do not end their fiscal year in December, and state the fiscal year-end date for each company.",
+    "graphIndexName": "kg31-graph2-ks-graph-index",
+    "outcome": "Success",
+    "attempts": 1,
+    "inputTokens": 13644,
+    "outputTokens": 202,
+    "modelElapsedMs": 2178,
+    "modelName": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "modelAnswerSynthesis",
+   "id": 2,
+   "startedAt": "2026-11-27T13:02:30.0565471Z",
+   "completedAt": "2026-11-27T13:02:32.1006579Z",
+   "inputTokens": 1712,
+   "outputTokens": 223,
+   "elapsedMs": 2043,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "agenticReasoning",
+   "id": 3,
+   "startedAt": "2026-11-27T13:02:32.1008803Z",
+   "completedAt": "2026-11-27T13:02:32.1008803Z",
+   "reasoningTokens": 0,
+   "retrievalReasoningEffort": {
+    "kind": "low"
+   },
+   "logicalReasoningEffort": {
+    "kind": "low"
+   }
+  }
+ ],
+ "references": [
+  {
+   "type": "graphSearch",
+   "id": "0",
+   "activitySource": 1,
+   "graphIndexName": "kg31-graph2-ks-graph-index",
+   "sourceData": null
+  }
+ ]
+}

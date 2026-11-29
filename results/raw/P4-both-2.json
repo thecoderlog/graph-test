@@ -1,0 +1,83 @@
+{
+ "@odata.context": "https://kg31-search.search.windows.net/$metadata#Microsoft.WindowsAzure.Search.Core.Models.V2026_11_01_Preview.Agents.AgentRetrievalResponse",
+ "response": [
+  {
+   "content": [
+    {
+     "type": "text",
+     "text": "The companies whose principal executive offices are **not in California** are:\n\n- **Amazon.com, Inc.** \u2014 Seattle. [ref_id:0]\n- **Microsoft Corporation** \u2014 Redmond, Washington. [ref_id:0]"
+    }
+   ]
+  }
+ ],
+ "activity": [
+  {
+   "type": "modelQueryPlanning",
+   "id": 0,
+   "startedAt": "2026-11-27T12:50:01.5964402Z",
+   "completedAt": "2026-11-27T12:50:02.7703194Z",
+   "inputTokens": 1445,
+   "outputTokens": 84,
+   "elapsedMs": 1173,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "graphSearch",
+   "id": 1,
+   "startedAt": "2026-11-27T12:50:02.770402Z",
+   "completedAt": "2026-11-27T12:50:05.0586044Z",
+   "knowledgeSourceName": "kg31-graph2-ks",
+   "queryTime": "2026-11-27T12:50:05.058438Z",
+   "count": 11,
+   "elapsedMs": 2287,
+   "graphSearchArguments": {
+    "naturalLanguageQuery": "Across the eight annual reports, list each company and the state/location of its principal executive offices, and identify which companies are not in California.",
+    "graphIndexName": "kg31-graph2-ks-graph-index",
+    "outcome": "Success",
+    "attempts": 1,
+    "inputTokens": 13603,
+    "outputTokens": 204,
+    "modelElapsedMs": 2214,
+    "modelName": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "modelAnswerSynthesis",
+   "id": 2,
+   "startedAt": "2026-11-27T12:50:05.0596024Z",
+   "completedAt": "2026-11-27T12:50:07.386758Z",
+   "inputTokens": 1862,
+   "outputTokens": 215,
+   "elapsedMs": 2326,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "agenticReasoning",
+   "id": 3,
+   "startedAt": "2026-11-27T12:50:07.3869954Z",
+   "completedAt": "2026-11-27T12:50:07.3869954Z",
+   "reasoningTokens": 0,
+   "retrievalReasoningEffort": {
+    "kind": "low"
+   },
+   "logicalReasoningEffort": {
+    "kind": "low"
+   }
+  }
+ ],
+ "references": [
+  {
+   "type": "graphSearch",
+   "id": "0",
+   "activitySource": 1,
+   "graphIndexName": "kg31-graph2-ks-graph-index",
+   "sourceData": null
+  }
+ ]
+}

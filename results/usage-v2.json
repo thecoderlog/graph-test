@@ -1,0 +1,126 @@
+{
+ "builds": {
+  "rag2": {
+   "luna_prompt": 0,
+   "luna_generated": 0,
+   "embedding": 711488.0,
+   "usd_at_list": 0.0157
+  },
+  "graph2": {
+   "luna_prompt": 1254007.0,
+   "luna_generated": 352954.0,
+   "embedding": 748502.0,
+   "usd_at_list": 0.6908
+  }
+ },
+ "blocks": [
+  {
+   "side": "rag",
+   "run": 1,
+   "start_utc": "2026-11-27T12:13:18Z",
+   "questions": 42,
+   "end_utc": "2026-11-27T12:17:49Z",
+   "monitor_prompt": 340764.0,
+   "monitor_generated": 10761.0,
+   "api_in": 513510,
+   "api_out": 15595
+  },
+  {
+   "side": "graph",
+   "run": 1,
+   "start_utc": "2026-11-27T12:18:54Z",
+   "questions": 42,
+   "end_utc": "2026-11-27T12:25:36Z",
+   "monitor_prompt": 787427.0,
+   "monitor_generated": 25385.0,
+   "api_in": 839788,
+   "api_out": 29555
+  },
+  {
+   "side": "both",
+   "run": 1,
+   "start_utc": "2026-11-27T12:26:41Z",
+   "questions": 42,
+   "end_utc": "2026-11-27T12:33:31Z",
+   "monitor_prompt": 916765.0,
+   "monitor_generated": 28664.0,
+   "api_in": 1056788,
+   "api_out": 36106
+  },
+  {
+   "side": "rag",
+   "run": 2,
+   "start_utc": "2026-11-27T12:34:36Z",
+   "questions": 42,
+   "end_utc": "2026-11-27T12:38:57Z",
+   "monitor_prompt": 382775.0,
+   "monitor_generated": 10315.0,
+   "api_in": 515721,
+   "api_out": 14136
+  },
+  {
+   "side": "graph",
+   "run": 2,
+   "start_utc": "2026-11-27T12:40:02Z",
+   "questions": 42,
+   "end_utc": "2026-11-27T12:45:45Z",
+   "monitor_prompt": 587935.0,
+   "monitor_generated": 16999.0,
+   "api_in": 777384,
+   "api_out": 27154
+  },
+  {
+   "side": "both",
+   "run": 2,
+   "start_utc": "2026-11-27T12:46:50Z",
+   "questions": 42,
+   "end_utc": "2026-11-27T12:53:10Z",
+   "monitor_prompt": 876773.0,
+   "monitor_generated": 28830.0,
+   "api_in": 904253,
+   "api_out": 29679
+  },
+  {
+   "side": "rag",
+   "run": 3,
+   "start_utc": "2026-11-27T12:54:15Z",
+   "questions": 42,
+   "end_utc": "2026-11-27T12:58:40Z",
+   "monitor_prompt": 364671.0,
+   "monitor_generated": 9405.0,
+   "api_in": 509656,
+   "api_out": 15231
+  },
+  {
+   "side": "graph",
+   "run": 3,
+   "start_utc": "2026-11-27T12:59:45Z",
+   "questions": 42,
+   "end_utc": "2026-11-27T13:05:51Z",
+   "monitor_prompt": 669438.0,
+   "monitor_generated": 21927.0,
+   "api_in": 805713,
+   "api_out": 29668
+  },
+  {
+   "side": "both",
+   "run": 3,
+   "start_utc": "2026-11-27T13:06:56Z",
+   "questions": 42,
+   "end_utc": "2026-11-27T13:14:18Z",
+   "monitor_prompt": 1053746.0,
+   "monitor_generated": 35140.0,
+   "api_in": 1037728,
+   "api_out": 34315
+  }
+ ],
+ "probe_ask": {
+  "start": "2026-11-27T10:31:38Z",
+  "end": "2026-11-27T10:38:11Z",
+  "monitor_prompt": 623301.0,
+  "monitor_generated": 20160.0,
+  "api_all_in": 744771,
+  "api_all_out": 25776,
+  "probe_kit_counted_in": 425627
+ }
+}

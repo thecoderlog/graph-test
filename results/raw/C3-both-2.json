@@ -1,0 +1,75 @@
+{
+ "@odata.context": "https://kg31-search.search.windows.net/$metadata#Microsoft.WindowsAzure.Search.Core.Models.V2026_11_01_Preview.Agents.AgentRetrievalResponse",
+ "response": [
+  {
+   "content": [
+    {
+     "type": "text",
+     "text": "I\u2019m unable to verify this comparison from the available records in this turn."
+    }
+   ]
+  }
+ ],
+ "activity": [
+  {
+   "type": "modelQueryPlanning",
+   "id": 0,
+   "startedAt": "2026-11-27T12:47:39.7423685Z",
+   "completedAt": "2026-11-27T12:47:40.9152268Z",
+   "inputTokens": 1461,
+   "outputTokens": 103,
+   "elapsedMs": 1172,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "graphSearch",
+   "id": 1,
+   "startedAt": "2026-11-27T12:47:40.9152989Z",
+   "completedAt": "2026-11-27T12:47:49.1095219Z",
+   "knowledgeSourceName": "kg31-graph2-ks",
+   "queryTime": "2026-11-27T12:47:49.1094123Z",
+   "count": 0,
+   "elapsedMs": 8193,
+   "graphSearchArguments": {
+    "naturalLanguageQuery": "Among Microsoft, Alphabet, Amazon, Apple, Meta, Nvidia, AMD, and Intel, compare the auditor or independent registered public accounting firm disclosed in each company's annual reports and determine which company has used the same audit firm for the longest period, including the start year.",
+    "graphIndexName": "kg31-graph2-ks-graph-index",
+    "outcome": "EmptyResults",
+    "attempts": 2,
+    "inputTokens": 27811,
+    "outputTokens": 868,
+    "modelElapsedMs": 7939,
+    "modelName": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "modelAnswerSynthesis",
+   "id": 2,
+   "startedAt": "2026-11-27T12:47:49.1101402Z",
+   "completedAt": "2026-11-27T12:47:50.6290157Z",
+   "inputTokens": 1561,
+   "outputTokens": 91,
+   "elapsedMs": 1518,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "agenticReasoning",
+   "id": 3,
+   "startedAt": "2026-11-27T12:47:50.6291252Z",
+   "completedAt": "2026-11-27T12:47:50.6291252Z",
+   "reasoningTokens": 0,
+   "retrievalReasoningEffort": {
+    "kind": "low"
+   },
+   "logicalReasoningEffort": {
+    "kind": "low"
+   }
+  }
+ ],
+ "references": []
+}

@@ -1,0 +1,83 @@
+{
+ "@odata.context": "https://kg31-search.search.windows.net/$metadata#Microsoft.WindowsAzure.Search.Core.Models.V2026_11_01_Preview.Agents.AgentRetrievalResponse",
+ "response": [
+  {
+   "content": [
+    {
+     "type": "text",
+     "text": "Apple Inc. spent the most on buying back its own shares: **$85.8 billion** in its fiscal year ended **September 26, 2026**. [ref_id:0]\n\nThe larger figures shown for Intel ($110.0 billion), Alphabet ($70.0 billion), and others are described as **share-repurchase programs or authorizations**, not necessarily amounts actually spent. [ref_id:0]"
+    }
+   ]
+  }
+ ],
+ "activity": [
+  {
+   "type": "modelQueryPlanning",
+   "id": 0,
+   "startedAt": "2026-11-27T13:08:12.9013939Z",
+   "completedAt": "2026-11-27T13:08:14.1855382Z",
+   "inputTokens": 1447,
+   "outputTokens": 95,
+   "elapsedMs": 1283,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "graphSearch",
+   "id": 1,
+   "startedAt": "2026-11-27T13:08:14.1856177Z",
+   "completedAt": "2026-11-27T13:08:16.5865236Z",
+   "knowledgeSourceName": "kg31-graph2-ks",
+   "queryTime": "2026-11-27T13:08:16.5864215Z",
+   "count": 31,
+   "elapsedMs": 2400,
+   "graphSearchArguments": {
+    "naturalLanguageQuery": "Across the eight companies in this dataset, compare the amount each company spent on repurchasing or buying back its own shares in its latest fiscal year, identify the company with the highest amount, and provide the amount and fiscal year.",
+    "graphIndexName": "kg31-graph2-ks-graph-index",
+    "outcome": "Success",
+    "attempts": 1,
+    "inputTokens": 13608,
+    "outputTokens": 212,
+    "modelElapsedMs": 2282,
+    "modelName": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "modelAnswerSynthesis",
+   "id": 2,
+   "startedAt": "2026-11-27T13:08:16.587408Z",
+   "completedAt": "2026-11-27T13:08:19.5374114Z",
+   "inputTokens": 2710,
+   "outputTokens": 291,
+   "elapsedMs": 2949,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "agenticReasoning",
+   "id": 3,
+   "startedAt": "2026-11-27T13:08:19.5377659Z",
+   "completedAt": "2026-11-27T13:08:19.5377659Z",
+   "reasoningTokens": 0,
+   "retrievalReasoningEffort": {
+    "kind": "low"
+   },
+   "logicalReasoningEffort": {
+    "kind": "low"
+   }
+  }
+ ],
+ "references": [
+  {
+   "type": "graphSearch",
+   "id": "0",
+   "activitySource": 1,
+   "graphIndexName": "kg31-graph2-ks-graph-index",
+   "sourceData": null
+  }
+ ]
+}

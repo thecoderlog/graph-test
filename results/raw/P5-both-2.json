@@ -1,0 +1,83 @@
+{
+ "@odata.context": "https://kg31-search.search.windows.net/$metadata#Microsoft.WindowsAzure.Search.Core.Models.V2026_11_01_Preview.Agents.AgentRetrievalResponse",
+ "response": [
+  {
+   "content": [
+    {
+     "type": "text",
+     "text": "The retrieved information identifies commercial paper programs at **Alphabet Inc.** (up to **$25.0 billion**) and **Amazon.com, Inc.** (used for general corporate purposes). [ref_id:0]\n\nHowever, it does **not state which company had commercial paper outstanding at fiscal year-end or the amount outstanding**."
+    }
+   ]
+  }
+ ],
+ "activity": [
+  {
+   "type": "modelQueryPlanning",
+   "id": 0,
+   "startedAt": "2026-11-27T12:50:08.316229Z",
+   "completedAt": "2026-11-27T12:50:09.6587677Z",
+   "inputTokens": 1461,
+   "outputTokens": 92,
+   "elapsedMs": 1342,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "graphSearch",
+   "id": 1,
+   "startedAt": "2026-11-27T12:50:09.6588494Z",
+   "completedAt": "2026-11-27T12:50:12.2005458Z",
+   "knowledgeSourceName": "kg31-graph2-ks",
+   "queryTime": "2026-11-27T12:50:12.2004429Z",
+   "count": 2,
+   "elapsedMs": 2541,
+   "graphSearchArguments": {
+    "naturalLanguageQuery": "Among the eight companies in the annual reports, identify which companies had commercial paper programs and determine which company had commercial paper outstanding at its fiscal year end, including the amount outstanding. Compare all companies' year-end commercial paper balances.",
+    "graphIndexName": "kg31-graph2-ks-graph-index",
+    "outcome": "Success",
+    "attempts": 1,
+    "inputTokens": 13619,
+    "outputTokens": 210,
+    "modelElapsedMs": 2358,
+    "modelName": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "modelAnswerSynthesis",
+   "id": 2,
+   "startedAt": "2026-11-27T12:50:12.2012149Z",
+   "completedAt": "2026-11-27T12:50:14.1716841Z",
+   "inputTokens": 1703,
+   "outputTokens": 162,
+   "elapsedMs": 1970,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "agenticReasoning",
+   "id": 3,
+   "startedAt": "2026-11-27T12:50:14.1719126Z",
+   "completedAt": "2026-11-27T12:50:14.1719126Z",
+   "reasoningTokens": 0,
+   "retrievalReasoningEffort": {
+    "kind": "low"
+   },
+   "logicalReasoningEffort": {
+    "kind": "low"
+   }
+  }
+ ],
+ "references": [
+  {
+   "type": "graphSearch",
+   "id": "0",
+   "activitySource": 1,
+   "graphIndexName": "kg31-graph2-ks-graph-index",
+   "sourceData": null
+  }
+ ]
+}

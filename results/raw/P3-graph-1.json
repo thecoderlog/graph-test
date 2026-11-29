@@ -1,0 +1,83 @@
+{
+ "@odata.context": "https://kg31-search.search.windows.net/$metadata#Microsoft.WindowsAzure.Search.Core.Models.V2026_11_01_Preview.Agents.AgentRetrievalResponse",
+ "response": [
+  {
+   "content": [
+    {
+     "type": "text",
+     "text": "The companies **not audited by Ernst & Young LLP**, the majority firm, are:\n\n- **Microsoft Corporation** \u2014 audited by **Deloitte & Touche LLP**. [ref_id:0]\n- **NVIDIA Corporation** \u2014 audited by **PricewaterhouseCoopers LLP**. [ref_id:0]\n\nThe other companies listed\u2014Advanced Micro Devices, Amazon.com, Alphabet, Apple, Intel, and Meta\u2014are associated with Ernst & Young in the retrieved records. [ref_id:0]"
+    }
+   ]
+  }
+ ],
+ "activity": [
+  {
+   "type": "modelQueryPlanning",
+   "id": 0,
+   "startedAt": "2026-11-27T12:22:36.5508215Z",
+   "completedAt": "2026-11-27T12:22:38.0038899Z",
+   "inputTokens": 1337,
+   "outputTokens": 88,
+   "elapsedMs": 1452,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "graphSearch",
+   "id": 1,
+   "startedAt": "2026-11-27T12:22:38.0039674Z",
+   "completedAt": "2026-11-27T12:22:41.5854506Z",
+   "knowledgeSourceName": "kg31-graph2-ks",
+   "queryTime": "2026-11-27T12:22:41.5852863Z",
+   "count": 10,
+   "elapsedMs": 3581,
+   "graphSearchArguments": {
+    "naturalLanguageQuery": "Across the eight companies in this dataset, identify each company's independent registered public accounting firm/auditor, group companies by audit firm, and determine which companies are not audited by the majority (most common) firm.",
+    "graphIndexName": "kg31-graph2-ks-graph-index",
+    "outcome": "Success",
+    "attempts": 1,
+    "inputTokens": 13604,
+    "outputTokens": 341,
+    "modelElapsedMs": 3479,
+    "modelName": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "modelAnswerSynthesis",
+   "id": 2,
+   "startedAt": "2026-11-27T12:22:41.5863998Z",
+   "completedAt": "2026-11-27T12:22:43.4885233Z",
+   "inputTokens": 1707,
+   "outputTokens": 214,
+   "elapsedMs": 1901,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "agenticReasoning",
+   "id": 3,
+   "startedAt": "2026-11-27T12:22:43.4887823Z",
+   "completedAt": "2026-11-27T12:22:43.4887823Z",
+   "reasoningTokens": 0,
+   "retrievalReasoningEffort": {
+    "kind": "low"
+   },
+   "logicalReasoningEffort": {
+    "kind": "low"
+   }
+  }
+ ],
+ "references": [
+  {
+   "type": "graphSearch",
+   "id": "0",
+   "activitySource": 1,
+   "graphIndexName": "kg31-graph2-ks-graph-index",
+   "sourceData": null
+  }
+ ]
+}

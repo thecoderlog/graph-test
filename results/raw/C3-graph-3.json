@@ -1,0 +1,83 @@
+{
+ "@odata.context": "https://kg31-search.search.windows.net/$metadata#Microsoft.WindowsAzure.Search.Core.Models.V2026_11_01_Preview.Agents.AgentRetrievalResponse",
+ "response": [
+  {
+   "content": [
+    {
+     "type": "text",
+     "text": "The retrieved data does not provide enough historical information to determine which company has retained its audit firm the longest. It identifies the current auditors\u2014such as Ernst & Young for Alphabet, Amazon, Apple, Meta, and Intel; Deloitte & Touche for Microsoft; and PricewaterhouseCoopers for Nvidia\u2014but does not state when each relationship began. [ref_id:0]\n\nTherefore, the longest-serving audit firm and the starting year cannot be established from the available information."
+    }
+   ]
+  }
+ ],
+ "activity": [
+  {
+   "type": "modelQueryPlanning",
+   "id": 0,
+   "startedAt": "2026-11-27T13:00:28.1084979Z",
+   "completedAt": "2026-11-27T13:00:30.4286822Z",
+   "inputTokens": 1352,
+   "outputTokens": 107,
+   "elapsedMs": 2319,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "graphSearch",
+   "id": 1,
+   "startedAt": "2026-11-27T13:00:30.4287566Z",
+   "completedAt": "2026-11-27T13:00:37.9484677Z",
+   "knowledgeSourceName": "kg31-graph2-ks",
+   "queryTime": "2026-11-27T13:00:37.9483646Z",
+   "count": 9,
+   "elapsedMs": 7519,
+   "graphSearchArguments": {
+    "naturalLanguageQuery": "Among Microsoft, Alphabet, Amazon, Apple, Meta, Nvidia, AMD, and Intel, compare the auditor/audit firm named in each company's annual reports and determine which company has retained the same audit firm for the longest period; provide the company, audit firm, and the earliest year stated for that auditor relationship.",
+    "graphIndexName": "kg31-graph2-ks-graph-index",
+    "outcome": "Success",
+    "attempts": 2,
+    "inputTokens": 27829,
+    "outputTokens": 794,
+    "modelElapsedMs": 7301,
+    "modelName": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "modelAnswerSynthesis",
+   "id": 2,
+   "startedAt": "2026-11-27T13:00:37.9491979Z",
+   "completedAt": "2026-11-27T13:00:40.1965352Z",
+   "inputTokens": 1881,
+   "outputTokens": 207,
+   "elapsedMs": 2247,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "agenticReasoning",
+   "id": 3,
+   "startedAt": "2026-11-27T13:00:40.196801Z",
+   "completedAt": "2026-11-27T13:00:40.196801Z",
+   "reasoningTokens": 0,
+   "retrievalReasoningEffort": {
+    "kind": "low"
+   },
+   "logicalReasoningEffort": {
+    "kind": "low"
+   }
+  }
+ ],
+ "references": [
+  {
+   "type": "graphSearch",
+   "id": "0",
+   "activitySource": 1,
+   "graphIndexName": "kg31-graph2-ks-graph-index",
+   "sourceData": null
+  }
+ ]
+}

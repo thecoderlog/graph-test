@@ -1,0 +1,75 @@
+{
+ "@odata.context": "https://kg31-search.search.windows.net/$metadata#Microsoft.WindowsAzure.Search.Core.Models.V2026_11_01_Preview.Agents.AgentRetrievalResponse",
+ "response": [
+  {
+   "content": [
+    {
+     "type": "text",
+     "text": "I couldn\u2019t reliably determine which companies bought back no shares during the final three months of their fiscal year because the available search returned no results."
+    }
+   ]
+  }
+ ],
+ "activity": [
+  {
+   "type": "modelQueryPlanning",
+   "id": 0,
+   "startedAt": "2026-11-27T13:01:43.783509Z",
+   "completedAt": "2026-11-27T13:01:45.2259876Z",
+   "inputTokens": 1335,
+   "outputTokens": 107,
+   "elapsedMs": 1442,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "graphSearch",
+   "id": 1,
+   "startedAt": "2026-11-27T13:01:45.2260699Z",
+   "completedAt": "2026-11-27T13:01:53.0947926Z",
+   "knowledgeSourceName": "kg31-graph2-ks",
+   "queryTime": "2026-11-27T13:01:53.0946841Z",
+   "count": 0,
+   "elapsedMs": 7868,
+   "graphSearchArguments": {
+    "naturalLanguageQuery": "Among the eight companies in this knowledge source, which companies repurchased zero shares or made no share repurchases during the last three months of their fiscal year? Return each company and the disclosed share repurchase activity for the final three fiscal months, with the fiscal year end/date.",
+    "graphIndexName": "kg31-graph2-ks-graph-index",
+    "outcome": "EmptyResults",
+    "attempts": 2,
+    "inputTokens": 27775,
+    "outputTokens": 799,
+    "modelElapsedMs": 7668,
+    "modelName": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "modelAnswerSynthesis",
+   "id": 2,
+   "startedAt": "2026-11-27T13:01:53.0954571Z",
+   "completedAt": "2026-11-27T13:01:55.0352726Z",
+   "inputTokens": 1437,
+   "outputTokens": 136,
+   "elapsedMs": 1939,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "agenticReasoning",
+   "id": 3,
+   "startedAt": "2026-11-27T13:01:55.0353617Z",
+   "completedAt": "2026-11-27T13:01:55.0353617Z",
+   "reasoningTokens": 0,
+   "retrievalReasoningEffort": {
+    "kind": "low"
+   },
+   "logicalReasoningEffort": {
+    "kind": "low"
+   }
+  }
+ ],
+ "references": []
+}

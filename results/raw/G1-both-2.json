@@ -1,0 +1,83 @@
+{
+ "@odata.context": "https://kg31-search.search.windows.net/$metadata#Microsoft.WindowsAzure.Search.Core.Models.V2026_11_01_Preview.Agents.AgentRetrievalResponse",
+ "response": [
+  {
+   "content": [
+    {
+     "type": "text",
+     "text": "The retrieved listing data explicitly identifies seven companies whose common stock is listed on Nasdaq: Alphabet, Meta Platforms, NVIDIA, Intel, Amazon, Apple, and Advanced Micro Devices (AMD). [ref_id:0]\n\nThe eighth company is not clearly identifiable from the retrieved results, so I cannot reliably determine which company does not have its common stock listed on Nasdaq."
+    }
+   ]
+  }
+ ],
+ "activity": [
+  {
+   "type": "modelQueryPlanning",
+   "id": 0,
+   "startedAt": "2026-11-27T12:51:35.2736468Z",
+   "completedAt": "2026-11-27T12:51:36.632305Z",
+   "inputTokens": 1438,
+   "outputTokens": 102,
+   "elapsedMs": 1358,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "graphSearch",
+   "id": 1,
+   "startedAt": "2026-11-27T12:51:36.6323847Z",
+   "completedAt": "2026-11-27T12:51:43.1207874Z",
+   "knowledgeSourceName": "kg31-graph2-ks",
+   "queryTime": "2026-11-27T12:51:43.1206813Z",
+   "count": 144,
+   "elapsedMs": 6488,
+   "graphSearchArguments": {
+    "naturalLanguageQuery": "Identify the eight companies covered by these annual reports, and for each company determine whether its common stock is listed on Nasdaq. Return the companies whose common stock is not listed on Nasdaq, with the stated exchange or listing status.",
+    "graphIndexName": "kg31-graph2-ks-graph-index",
+    "outcome": "Success",
+    "attempts": 1,
+    "inputTokens": 13546,
+    "outputTokens": 608,
+    "modelElapsedMs": 5999,
+    "modelName": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "modelAnswerSynthesis",
+   "id": 2,
+   "startedAt": "2026-11-27T12:51:43.1220606Z",
+   "completedAt": "2026-11-27T12:51:48.7748656Z",
+   "inputTokens": 4001,
+   "outputTokens": 592,
+   "elapsedMs": 5652,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "agenticReasoning",
+   "id": 3,
+   "startedAt": "2026-11-27T12:51:48.7754426Z",
+   "completedAt": "2026-11-27T12:51:48.7754426Z",
+   "reasoningTokens": 0,
+   "retrievalReasoningEffort": {
+    "kind": "low"
+   },
+   "logicalReasoningEffort": {
+    "kind": "low"
+   }
+  }
+ ],
+ "references": [
+  {
+   "type": "graphSearch",
+   "id": "0",
+   "activitySource": 1,
+   "graphIndexName": "kg31-graph2-ks-graph-index",
+   "sourceData": null
+  }
+ ]
+}

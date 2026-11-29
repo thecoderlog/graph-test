@@ -1,0 +1,83 @@
+{
+ "@odata.context": "https://kg31-search.search.windows.net/$metadata#Microsoft.WindowsAzure.Search.Core.Models.V2026_11_01_Preview.Agents.AgentRetrievalResponse",
+ "response": [
+  {
+   "content": [
+    {
+     "type": "text",
+     "text": "I couldn\u2019t determine which company had the most common stock outstanding from the retrieved information. The available result identifies the companies and reporting dates\u2014including Alphabet, AMD, Amazon, Apple, Intel, Meta, Microsoft, and NVIDIA\u2014but does not provide their share counts. [ref_id:0]"
+    }
+   ]
+  }
+ ],
+ "activity": [
+  {
+   "type": "modelQueryPlanning",
+   "id": 0,
+   "startedAt": "2026-11-27T12:47:51.5577597Z",
+   "completedAt": "2026-11-27T12:47:53.1921188Z",
+   "inputTokens": 1442,
+   "outputTokens": 101,
+   "elapsedMs": 1634,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "graphSearch",
+   "id": 1,
+   "startedAt": "2026-11-27T12:47:53.1922006Z",
+   "completedAt": "2026-11-27T12:47:55.5746746Z",
+   "knowledgeSourceName": "kg31-graph2-ks",
+   "queryTime": "2026-11-27T12:47:55.5745707Z",
+   "count": 11,
+   "elapsedMs": 2382,
+   "graphSearchArguments": {
+    "naturalLanguageQuery": "Among the eight companies in the annual-report corpus, compare the number of shares of common stock outstanding reported for each company, and identify which company has the highest amount and approximately how many shares. Include the reporting date or fiscal year for each figure if available.",
+    "graphIndexName": "kg31-graph2-ks-graph-index",
+    "outcome": "Success",
+    "attempts": 1,
+    "inputTokens": 13625,
+    "outputTokens": 203,
+    "modelElapsedMs": 2232,
+    "modelName": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "modelAnswerSynthesis",
+   "id": 2,
+   "startedAt": "2026-11-27T12:47:55.5753746Z",
+   "completedAt": "2026-11-27T12:47:57.3902203Z",
+   "inputTokens": 1890,
+   "outputTokens": 145,
+   "elapsedMs": 1814,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "agenticReasoning",
+   "id": 3,
+   "startedAt": "2026-11-27T12:47:57.3904514Z",
+   "completedAt": "2026-11-27T12:47:57.3904514Z",
+   "reasoningTokens": 0,
+   "retrievalReasoningEffort": {
+    "kind": "low"
+   },
+   "logicalReasoningEffort": {
+    "kind": "low"
+   }
+  }
+ ],
+ "references": [
+  {
+   "type": "graphSearch",
+   "id": "0",
+   "activitySource": 1,
+   "graphIndexName": "kg31-graph2-ks-graph-index",
+   "sourceData": null
+  }
+ ]
+}

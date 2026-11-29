@@ -1,0 +1,83 @@
+{
+ "@odata.context": "https://kg31-search.search.windows.net/$metadata#Microsoft.WindowsAzure.Search.Core.Models.V2026_11_01_Preview.Agents.AgentRetrievalResponse",
+ "response": [
+  {
+   "content": [
+    {
+     "type": "text",
+     "text": "**Santa Clara** is home to the principal executive offices of more than one company:\n\n- **NVIDIA Corporation** \u2014 Santa Clara, California [ref_id:0]\n- **Advanced Micro Devices, Inc.** \u2014 Santa Clara [ref_id:0]\n- **Intel Corporation** \u2014 Santa Clara [ref_id:0]"
+    }
+   ]
+  }
+ ],
+ "activity": [
+  {
+   "type": "modelQueryPlanning",
+   "id": 0,
+   "startedAt": "2026-11-27T12:30:41.5815033Z",
+   "completedAt": "2026-11-27T12:30:43.2244622Z",
+   "inputTokens": 1447,
+   "outputTokens": 109,
+   "elapsedMs": 1642,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "graphSearch",
+   "id": 1,
+   "startedAt": "2026-11-27T12:30:43.2245468Z",
+   "completedAt": "2026-11-27T12:30:45.0098184Z",
+   "knowledgeSourceName": "kg31-graph2-ks",
+   "queryTime": "2026-11-27T12:30:45.0096707Z",
+   "count": 11,
+   "elapsedMs": 1784,
+   "graphSearchArguments": {
+    "naturalLanguageQuery": "Across the eight companies in the annual-report corpus, group companies by the city where each company's principal executive offices are located, and identify any city shared by more than one company. Provide the companies in each shared city and the office address evidence.",
+    "graphIndexName": "kg31-graph2-ks-graph-index",
+    "outcome": "Success",
+    "attempts": 1,
+    "inputTokens": 13610,
+    "outputTokens": 142,
+    "modelElapsedMs": 1718,
+    "modelName": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "modelAnswerSynthesis",
+   "id": 2,
+   "startedAt": "2026-11-27T12:30:45.0107456Z",
+   "completedAt": "2026-11-27T12:30:46.89505Z",
+   "inputTokens": 1812,
+   "outputTokens": 133,
+   "elapsedMs": 1884,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "agenticReasoning",
+   "id": 3,
+   "startedAt": "2026-11-27T12:30:46.8952733Z",
+   "completedAt": "2026-11-27T12:30:46.8952733Z",
+   "reasoningTokens": 0,
+   "retrievalReasoningEffort": {
+    "kind": "low"
+   },
+   "logicalReasoningEffort": {
+    "kind": "low"
+   }
+  }
+ ],
+ "references": [
+  {
+   "type": "graphSearch",
+   "id": "0",
+   "activitySource": 1,
+   "graphIndexName": "kg31-graph2-ks-graph-index",
+   "sourceData": null
+  }
+ ]
+}

@@ -1,0 +1,83 @@
+{
+ "@odata.context": "https://kg31-search.search.windows.net/$metadata#Microsoft.WindowsAzure.Search.Core.Models.V2026_11_01_Preview.Agents.AgentRetrievalResponse",
+ "response": [
+  {
+   "content": [
+    {
+     "type": "text",
+     "text": "The retrieved content is insufficient to determine which companies paid no cash dividend. It identifies **Advanced Micro Devices, Inc.** (latest fiscal year shown as December 27, 2025) and **Amazon.com, Inc.** (December 31, 2025), but does not provide their dividend-payment status or cover all eight companies. [ref_id:0]"
+    }
+   ]
+  }
+ ],
+ "activity": [
+  {
+   "type": "modelQueryPlanning",
+   "id": 0,
+   "startedAt": "2026-11-27T12:48:12.0764305Z",
+   "completedAt": "2026-11-27T12:48:13.2472238Z",
+   "inputTokens": 1438,
+   "outputTokens": 85,
+   "elapsedMs": 1170,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "graphSearch",
+   "id": 1,
+   "startedAt": "2026-11-27T12:48:13.2472988Z",
+   "completedAt": "2026-11-27T12:48:17.3653025Z",
+   "knowledgeSourceName": "kg31-graph2-ks",
+   "queryTime": "2026-11-27T12:48:17.3651988Z",
+   "count": 5,
+   "elapsedMs": 4117,
+   "graphSearchArguments": {
+    "naturalLanguageQuery": "Across the eight companies in this knowledge source, identify which companies paid no cash dividend in their latest fiscal year. Return each company's name and the relevant latest fiscal year dividend/cash dividend fact.",
+    "graphIndexName": "kg31-graph2-ks-graph-index",
+    "outcome": "Success",
+    "attempts": 1,
+    "inputTokens": 13600,
+    "outputTokens": 486,
+    "modelElapsedMs": 3997,
+    "modelName": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "modelAnswerSynthesis",
+   "id": 2,
+   "startedAt": "2026-11-27T12:48:17.3659687Z",
+   "completedAt": "2026-11-27T12:48:19.4441724Z",
+   "inputTokens": 1750,
+   "outputTokens": 198,
+   "elapsedMs": 2077,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "agenticReasoning",
+   "id": 3,
+   "startedAt": "2026-11-27T12:48:19.4444233Z",
+   "completedAt": "2026-11-27T12:48:19.4444233Z",
+   "reasoningTokens": 0,
+   "retrievalReasoningEffort": {
+    "kind": "low"
+   },
+   "logicalReasoningEffort": {
+    "kind": "low"
+   }
+  }
+ ],
+ "references": [
+  {
+   "type": "graphSearch",
+   "id": "0",
+   "activitySource": 1,
+   "graphIndexName": "kg31-graph2-ks-graph-index",
+   "sourceData": null
+  }
+ ]
+}

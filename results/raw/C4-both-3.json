@@ -1,0 +1,83 @@
+{
+ "@odata.context": "https://kg31-search.search.windows.net/$metadata#Microsoft.WindowsAzure.Search.Core.Models.V2026_11_01_Preview.Agents.AgentRetrievalResponse",
+ "response": [
+  {
+   "content": [
+    {
+     "type": "text",
+     "text": "I couldn\u2019t determine which company had the most common shares outstanding because the retrieved comparison lists the companies and reporting dates but does not provide the corresponding share counts. [ref_id:0]"
+    }
+   ]
+  }
+ ],
+ "activity": [
+  {
+   "type": "modelQueryPlanning",
+   "id": 0,
+   "startedAt": "2026-11-27T13:07:59.2728878Z",
+   "completedAt": "2026-11-27T13:08:01.118117Z",
+   "inputTokens": 1442,
+   "outputTokens": 109,
+   "elapsedMs": 1845,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "graphSearch",
+   "id": 1,
+   "startedAt": "2026-11-27T13:08:01.1181879Z",
+   "completedAt": "2026-11-27T13:08:03.4134819Z",
+   "knowledgeSourceName": "kg31-graph2-ks",
+   "queryTime": "2026-11-27T13:08:03.4133465Z",
+   "count": 11,
+   "elapsedMs": 2294,
+   "graphSearchArguments": {
+    "naturalLanguageQuery": "Across the eight companies in the annual-report corpus, compare the number of shares of common stock outstanding reported for each company, identify the company with the highest amount, and give the approximate number and reporting date.",
+    "graphIndexName": "kg31-graph2-ks-graph-index",
+    "outcome": "Success",
+    "attempts": 1,
+    "inputTokens": 13603,
+    "outputTokens": 198,
+    "modelElapsedMs": 2184,
+    "modelName": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "modelAnswerSynthesis",
+   "id": 2,
+   "startedAt": "2026-11-27T13:08:03.4143805Z",
+   "completedAt": "2026-11-27T13:08:05.2426668Z",
+   "inputTokens": 1880,
+   "outputTokens": 121,
+   "elapsedMs": 1828,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "agenticReasoning",
+   "id": 3,
+   "startedAt": "2026-11-27T13:08:05.2429216Z",
+   "completedAt": "2026-11-27T13:08:05.2429216Z",
+   "reasoningTokens": 0,
+   "retrievalReasoningEffort": {
+    "kind": "low"
+   },
+   "logicalReasoningEffort": {
+    "kind": "low"
+   }
+  }
+ ],
+ "references": [
+  {
+   "type": "graphSearch",
+   "id": "0",
+   "activitySource": 1,
+   "graphIndexName": "kg31-graph2-ks-graph-index",
+   "sourceData": null
+  }
+ ]
+}

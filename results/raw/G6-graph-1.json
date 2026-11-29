@@ -1,0 +1,75 @@
+{
+ "@odata.context": "https://kg31-search.search.windows.net/$metadata#Microsoft.WindowsAzure.Search.Core.Models.V2026_11_01_Preview.Agents.AgentRetrievalResponse",
+ "response": [
+  {
+   "content": [
+    {
+     "type": "text",
+     "text": "I\u2019m unable to verify this from the available annual-report sources right now."
+    }
+   ]
+  }
+ ],
+ "activity": [
+  {
+   "type": "modelQueryPlanning",
+   "id": 0,
+   "startedAt": "2026-11-27T12:25:24.3414614Z",
+   "completedAt": "2026-11-27T12:25:25.869485Z",
+   "inputTokens": 1342,
+   "outputTokens": 99,
+   "elapsedMs": 1527,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "graphSearch",
+   "id": 1,
+   "startedAt": "2026-11-27T12:25:25.8695721Z",
+   "completedAt": "2026-11-27T12:25:34.6873156Z",
+   "knowledgeSourceName": "kg31-graph2-ks",
+   "queryTime": "2026-11-27T12:25:34.687181Z",
+   "count": 0,
+   "elapsedMs": 8817,
+   "graphSearchArguments": {
+    "naturalLanguageQuery": "Among Microsoft, Alphabet, and Amazon, which companies' annual reports mention at least one of the other two companies by name? Return each company's annual report and the named competitor(s), with the exact surrounding context if available.",
+    "graphIndexName": "kg31-graph2-ks-graph-index",
+    "outcome": "EmptyResults",
+    "attempts": 2,
+    "inputTokens": 27757,
+    "outputTokens": 972,
+    "modelElapsedMs": 8601,
+    "modelName": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "modelAnswerSynthesis",
+   "id": 2,
+   "startedAt": "2026-11-27T12:25:34.6879337Z",
+   "completedAt": "2026-11-27T12:25:36.0218976Z",
+   "inputTokens": 1433,
+   "outputTokens": 83,
+   "elapsedMs": 1333,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "agenticReasoning",
+   "id": 3,
+   "startedAt": "2026-11-27T12:25:36.0219921Z",
+   "completedAt": "2026-11-27T12:25:36.0219921Z",
+   "reasoningTokens": 0,
+   "retrievalReasoningEffort": {
+    "kind": "low"
+   },
+   "logicalReasoningEffort": {
+    "kind": "low"
+   }
+  }
+ ],
+ "references": []
+}

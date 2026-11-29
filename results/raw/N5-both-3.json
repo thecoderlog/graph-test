@@ -1,0 +1,75 @@
+{
+ "@odata.context": "https://kg31-search.search.windows.net/$metadata#Microsoft.WindowsAzure.Search.Core.Models.V2026_11_01_Preview.Agents.AgentRetrievalResponse",
+ "response": [
+  {
+   "content": [
+    {
+     "type": "text",
+     "text": "I couldn\u2019t identify which of the eight companies reported unresolved comments from the SEC staff because the available search returned no relevant results."
+    }
+   ]
+  }
+ ],
+ "activity": [
+  {
+   "type": "modelQueryPlanning",
+   "id": 0,
+   "startedAt": "2026-11-27T13:09:06.8073441Z",
+   "completedAt": "2026-11-27T13:09:08.0127679Z",
+   "inputTokens": 1436,
+   "outputTokens": 91,
+   "elapsedMs": 1205,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "graphSearch",
+   "id": 1,
+   "startedAt": "2026-11-27T13:09:08.0128433Z",
+   "completedAt": "2026-11-27T13:09:17.7062208Z",
+   "knowledgeSourceName": "kg31-graph2-ks",
+   "queryTime": "2026-11-27T13:09:17.7061118Z",
+   "count": 0,
+   "elapsedMs": 9693,
+   "graphSearchArguments": {
+    "naturalLanguageQuery": "Across the eight companies in the annual-report corpus, which companies report unresolved comments from the SEC staff? Return each company and the relevant disclosure, and distinguish companies that report no unresolved comments.",
+    "graphIndexName": "kg31-graph2-ks-graph-index",
+    "outcome": "EmptyResults",
+    "attempts": 2,
+    "inputTokens": 27844,
+    "outputTokens": 1206,
+    "modelElapsedMs": 9438,
+    "modelName": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "modelAnswerSynthesis",
+   "id": 2,
+   "startedAt": "2026-11-27T13:09:17.7068231Z",
+   "completedAt": "2026-11-27T13:09:19.3162818Z",
+   "inputTokens": 1520,
+   "outputTokens": 91,
+   "elapsedMs": 1609,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "agenticReasoning",
+   "id": 3,
+   "startedAt": "2026-11-27T13:09:19.3163806Z",
+   "completedAt": "2026-11-27T13:09:19.3163806Z",
+   "reasoningTokens": 0,
+   "retrievalReasoningEffort": {
+    "kind": "low"
+   },
+   "logicalReasoningEffort": {
+    "kind": "low"
+   }
+  }
+ ],
+ "references": []
+}

@@ -1,0 +1,83 @@
+{
+ "@odata.context": "https://kg31-search.search.windows.net/$metadata#Microsoft.WindowsAzure.Search.Core.Models.V2026_11_01_Preview.Agents.AgentRetrievalResponse",
+ "response": [
+  {
+   "content": [
+    {
+     "type": "text",
+     "text": "**Meta Platforms, Inc.** was the company identified as having no share-repurchase activity during the last three months of its fiscal year. [ref_id:0]"
+    }
+   ]
+  }
+ ],
+ "activity": [
+  {
+   "type": "modelQueryPlanning",
+   "id": 0,
+   "startedAt": "2026-11-27T12:29:07.6054104Z",
+   "completedAt": "2026-11-27T12:29:09.1248438Z",
+   "inputTokens": 1444,
+   "outputTokens": 108,
+   "elapsedMs": 1519,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "graphSearch",
+   "id": 1,
+   "startedAt": "2026-11-27T12:29:09.1249272Z",
+   "completedAt": "2026-11-27T12:29:12.2741991Z",
+   "knowledgeSourceName": "kg31-graph2-ks",
+   "queryTime": "2026-11-27T12:29:12.2740969Z",
+   "count": 1,
+   "elapsedMs": 3148,
+   "graphSearchArguments": {
+    "naturalLanguageQuery": "Among the eight companies in this annual-report dataset, which companies reported buying back no shares at all during the last three months of their fiscal year? Return the company names and the relevant last-three-months share repurchase amounts or quantities.",
+    "graphIndexName": "kg31-graph2-ks-graph-index",
+    "outcome": "Success",
+    "attempts": 1,
+    "inputTokens": 13621,
+    "outputTokens": 335,
+    "modelElapsedMs": 3084,
+    "modelName": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "modelAnswerSynthesis",
+   "id": 2,
+   "startedAt": "2026-11-27T12:29:12.2748374Z",
+   "completedAt": "2026-11-27T12:29:13.9527665Z",
+   "inputTokens": 1659,
+   "outputTokens": 136,
+   "elapsedMs": 1677,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "agenticReasoning",
+   "id": 3,
+   "startedAt": "2026-11-27T12:29:13.9529669Z",
+   "completedAt": "2026-11-27T12:29:13.9529669Z",
+   "reasoningTokens": 0,
+   "retrievalReasoningEffort": {
+    "kind": "low"
+   },
+   "logicalReasoningEffort": {
+    "kind": "low"
+   }
+  }
+ ],
+ "references": [
+  {
+   "type": "graphSearch",
+   "id": "0",
+   "activitySource": 1,
+   "graphIndexName": "kg31-graph2-ks-graph-index",
+   "sourceData": null
+  }
+ ]
+}

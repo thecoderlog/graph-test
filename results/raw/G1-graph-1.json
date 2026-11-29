@@ -1,0 +1,83 @@
+{
+ "@odata.context": "https://kg31-search.search.windows.net/$metadata#Microsoft.WindowsAzure.Search.Core.Models.V2026_11_01_Preview.Agents.AgentRetrievalResponse",
+ "response": [
+  {
+   "content": [
+    {
+     "type": "text",
+     "text": "None. All eight companies have common stock listed on Nasdaq or a Nasdaq market:\n\n- Alphabet Inc.\n- Meta Platforms, Inc.\n- NVIDIA Corporation\n- Microsoft Corporation\n- Intel Corporation\n- Amazon.com, Inc.\n- Apple Inc.\n- Advanced Micro Devices, Inc. [ref_id:0]"
+    }
+   ]
+  }
+ ],
+ "activity": [
+  {
+   "type": "modelQueryPlanning",
+   "id": 0,
+   "startedAt": "2026-11-27T12:24:17.6098774Z",
+   "completedAt": "2026-11-27T12:24:18.843089Z",
+   "inputTokens": 1329,
+   "outputTokens": 80,
+   "elapsedMs": 1232,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "graphSearch",
+   "id": 1,
+   "startedAt": "2026-11-27T12:24:18.8431673Z",
+   "completedAt": "2026-11-27T12:24:20.5322735Z",
+   "knowledgeSourceName": "kg31-graph2-ks",
+   "queryTime": "2026-11-27T12:24:20.5320929Z",
+   "count": 11,
+   "elapsedMs": 1688,
+   "graphSearchArguments": {
+    "naturalLanguageQuery": "Identify the eight companies represented in this knowledge source, and for each company determine the stock exchange where its common stock is listed. Return the companies whose common stock is not listed on Nasdaq.",
+    "graphIndexName": "kg31-graph2-ks-graph-index",
+    "outcome": "Success",
+    "attempts": 1,
+    "inputTokens": 13539,
+    "outputTokens": 143,
+    "modelElapsedMs": 1566,
+    "modelName": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "modelAnswerSynthesis",
+   "id": 2,
+   "startedAt": "2026-11-27T12:24:20.5333543Z",
+   "completedAt": "2026-11-27T12:24:22.3820285Z",
+   "inputTokens": 1717,
+   "outputTokens": 159,
+   "elapsedMs": 1848,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "agenticReasoning",
+   "id": 3,
+   "startedAt": "2026-11-27T12:24:22.382278Z",
+   "completedAt": "2026-11-27T12:24:22.382278Z",
+   "reasoningTokens": 0,
+   "retrievalReasoningEffort": {
+    "kind": "low"
+   },
+   "logicalReasoningEffort": {
+    "kind": "low"
+   }
+  }
+ ],
+ "references": [
+  {
+   "type": "graphSearch",
+   "id": "0",
+   "activitySource": 1,
+   "graphIndexName": "kg31-graph2-ks-graph-index",
+   "sourceData": null
+  }
+ ]
+}

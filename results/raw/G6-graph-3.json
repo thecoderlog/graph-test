@@ -1,0 +1,75 @@
+{
+ "@odata.context": "https://kg31-search.search.windows.net/$metadata#Microsoft.WindowsAzure.Search.Core.Models.V2026_11_01_Preview.Agents.AgentRetrievalResponse",
+ "response": [
+  {
+   "content": [
+    {
+     "type": "text",
+     "text": "I couldn\u2019t reliably determine this from the available annual-report records because the relationship search returned no results, and I wasn\u2019t able to inspect the underlying filings for confirmation."
+    }
+   ]
+  }
+ ],
+ "activity": [
+  {
+   "type": "modelQueryPlanning",
+   "id": 0,
+   "startedAt": "2026-11-27T13:05:39.8161591Z",
+   "completedAt": "2026-11-27T13:05:41.1323133Z",
+   "inputTokens": 1342,
+   "outputTokens": 99,
+   "elapsedMs": 1315,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "graphSearch",
+   "id": 1,
+   "startedAt": "2026-11-27T13:05:41.1323892Z",
+   "completedAt": "2026-11-27T13:05:49.4692577Z",
+   "knowledgeSourceName": "kg31-graph2-ks",
+   "queryTime": "2026-11-27T13:05:49.4691528Z",
+   "count": 0,
+   "elapsedMs": 8336,
+   "graphSearchArguments": {
+    "naturalLanguageQuery": "Among Microsoft, Alphabet, and Amazon, which companies' annual reports mention at least one of the other two companies by name? Return each company's annual report and the named competitor(s), with the exact surrounding context if available.",
+    "graphIndexName": "kg31-graph2-ks-graph-index",
+    "outcome": "EmptyResults",
+    "attempts": 2,
+    "inputTokens": 27720,
+    "outputTokens": 685,
+    "modelElapsedMs": 8155,
+    "modelName": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "modelAnswerSynthesis",
+   "id": 2,
+   "startedAt": "2026-11-27T13:05:49.4698642Z",
+   "completedAt": "2026-11-27T13:05:51.3884011Z",
+   "inputTokens": 1433,
+   "outputTokens": 136,
+   "elapsedMs": 1918,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "agenticReasoning",
+   "id": 3,
+   "startedAt": "2026-11-27T13:05:51.3884917Z",
+   "completedAt": "2026-11-27T13:05:51.3884917Z",
+   "reasoningTokens": 0,
+   "retrievalReasoningEffort": {
+    "kind": "low"
+   },
+   "logicalReasoningEffort": {
+    "kind": "low"
+   }
+  }
+ ],
+ "references": []
+}

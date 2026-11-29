@@ -1,0 +1,83 @@
+{
+ "@odata.context": "https://kg31-search.search.windows.net/$metadata#Microsoft.WindowsAzure.Search.Core.Models.V2026_11_01_Preview.Agents.AgentRetrievalResponse",
+ "response": [
+  {
+   "content": [
+    {
+     "type": "text",
+     "text": "The companies that are **not incorporated in Delaware** are:\n\n- **NVIDIA Corporation** \u2014 incorporated in **California**. [ref_id:0]\n- **Apple Inc.** \u2014 incorporated in **California**. [ref_id:0]\n- **Microsoft Corporation** \u2014 incorporated in **Washington**. [ref_id:0]"
+    }
+   ]
+  }
+ ],
+ "activity": [
+  {
+   "type": "modelQueryPlanning",
+   "id": 0,
+   "startedAt": "2026-11-27T12:22:31.124594Z",
+   "completedAt": "2026-11-27T12:22:32.3632721Z",
+   "inputTokens": 1335,
+   "outputTokens": 77,
+   "elapsedMs": 1238,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "graphSearch",
+   "id": 1,
+   "startedAt": "2026-11-27T12:22:32.3633598Z",
+   "completedAt": "2026-11-27T12:22:34.0407442Z",
+   "knowledgeSourceName": "kg31-graph2-ks",
+   "queryTime": "2026-11-27T12:22:34.0406446Z",
+   "count": 5,
+   "elapsedMs": 1677,
+   "graphSearchArguments": {
+    "naturalLanguageQuery": "Among the eight companies in this dataset, identify every company that is not incorporated in Delaware, and state the jurisdiction where each non-Delaware company is incorporated.",
+    "graphIndexName": "kg31-graph2-ks-graph-index",
+    "outcome": "Success",
+    "attempts": 1,
+    "inputTokens": 13621,
+    "outputTokens": 122,
+    "modelElapsedMs": 1555,
+    "modelName": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "modelAnswerSynthesis",
+   "id": 2,
+   "startedAt": "2026-11-27T12:22:34.0413931Z",
+   "completedAt": "2026-11-27T12:22:35.6279309Z",
+   "inputTokens": 1575,
+   "outputTokens": 133,
+   "elapsedMs": 1586,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "agenticReasoning",
+   "id": 3,
+   "startedAt": "2026-11-27T12:22:35.6281486Z",
+   "completedAt": "2026-11-27T12:22:35.6281486Z",
+   "reasoningTokens": 0,
+   "retrievalReasoningEffort": {
+    "kind": "low"
+   },
+   "logicalReasoningEffort": {
+    "kind": "low"
+   }
+  }
+ ],
+ "references": [
+  {
+   "type": "graphSearch",
+   "id": "0",
+   "activitySource": 1,
+   "graphIndexName": "kg31-graph2-ks-graph-index",
+   "sourceData": null
+  }
+ ]
+}

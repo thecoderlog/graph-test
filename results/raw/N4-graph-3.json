@@ -1,0 +1,83 @@
+{
+ "@odata.context": "https://kg31-search.search.windows.net/$metadata#Microsoft.WindowsAzure.Search.Core.Models.V2026_11_01_Preview.Agents.AgentRetrievalResponse",
+ "response": [
+  {
+   "content": [
+    {
+     "type": "text",
+     "text": "The retrieved data is insufficient to determine this reliably. It identifies three major Intel customers\u2014Customer A, Customer B, and Customer C\u2014for the fiscal year ending December 27, 2025, but does not provide the relevant 10% revenue statement or comparable data for Nvidia and AMD. [ref_id:0]"
+    }
+   ]
+  }
+ ],
+ "activity": [
+  {
+   "type": "modelQueryPlanning",
+   "id": 0,
+   "startedAt": "2026-11-27T13:01:26.0899735Z",
+   "completedAt": "2026-11-27T13:01:27.628885Z",
+   "inputTokens": 1342,
+   "outputTokens": 113,
+   "elapsedMs": 1538,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "graphSearch",
+   "id": 1,
+   "startedAt": "2026-11-27T13:01:27.6289677Z",
+   "completedAt": "2026-11-27T13:01:33.6483064Z",
+   "knowledgeSourceName": "kg31-graph2-ks",
+   "queryTime": "2026-11-27T13:01:33.6482043Z",
+   "count": 3,
+   "elapsedMs": 6019,
+   "graphSearchArguments": {
+    "naturalLanguageQuery": "Among Nvidia, AMD, and Intel, identify for each company's latest fiscal year whether its annual report says that no single customer accounted for 10% or more of revenue. Return the company, fiscal year, and exact customer concentration statement or percentage.",
+    "graphIndexName": "kg31-graph2-ks-graph-index",
+    "outcome": "Success",
+    "attempts": 1,
+    "inputTokens": 13605,
+    "outputTokens": 632,
+    "modelElapsedMs": 5893,
+    "modelName": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "modelAnswerSynthesis",
+   "id": 2,
+   "startedAt": "2026-11-27T13:01:33.6489647Z",
+   "completedAt": "2026-11-27T13:01:35.3224249Z",
+   "inputTokens": 1609,
+   "outputTokens": 147,
+   "elapsedMs": 1673,
+   "model": {
+    "modelName": "gpt-5.6-luna",
+    "deploymentId": "gpt-5.6-luna"
+   }
+  },
+  {
+   "type": "agenticReasoning",
+   "id": 3,
+   "startedAt": "2026-11-27T13:01:35.3226472Z",
+   "completedAt": "2026-11-27T13:01:35.3226472Z",
+   "reasoningTokens": 0,
+   "retrievalReasoningEffort": {
+    "kind": "low"
+   },
+   "logicalReasoningEffort": {
+    "kind": "low"
+   }
+  }
+ ],
+ "references": [
+  {
+   "type": "graphSearch",
+   "id": "0",
+   "activitySource": 1,
+   "graphIndexName": "kg31-graph2-ks-graph-index",
+   "sourceData": null
+  }
+ ]
+}
